@@ -33,7 +33,7 @@ These keep their own licenses, all compatible with GPLv3:
 | Component | Where | License |
 |---|---|---|
 | Couch artwork — Twemoji couch emoji ([source](https://github.com/twitter/twemoji)) | `art/couchy-launcher.svg`, `res/drawable/ic_couch.xml`, app icon & banner | **MIT** |
-| Material Design icon path data — Google | `ui/Icons.kt` (vector path strings) | Apache-2.0 |
+| Tabler Icons outline path data — Paweł Kuna ([source](https://github.com/tabler/tabler-icons)) | `ui/theme/Icons.kt` (vector path strings) | **MIT** |
 | Cookie font — Ania Kruk (Google Fonts) | `res/font/cookie.ttf` (the "Buy me a coffee" heading) | **SIL OFL 1.1** |
 | AndroidX / Jetpack Compose, `androidx.tv`, DataStore | framework / UI | Apache-2.0 |
 | AndroidX Media3 (ExoPlayer) + OkHttp data source | video wallpaper | Apache-2.0 |
