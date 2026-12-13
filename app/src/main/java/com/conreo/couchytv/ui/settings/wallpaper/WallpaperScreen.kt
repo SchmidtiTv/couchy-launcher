@@ -42,11 +42,6 @@ internal fun WallpaperScreen(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(
-            stringResource(R.string.item_wallpaper),
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.padding(bottom = 12.dp, start = 8.dp),
-        )
         val f = initialFocus()
         val staticActive = !config.useBuiltinAerials &&
             !config.useVideoWallpaper && !config.useCustomWallpaper

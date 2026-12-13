@@ -53,6 +53,8 @@
     <string name="toast_config_bad">Tệp sao lưu không hợp lệ</string>
     <string name="item_android_settings">Cài đặt Android</string>
     <string name="item_android_settings_sub">Mở cài đặt hệ thống của thiết bị này</string>
+    <string name="item_stock_home">Màn hình chính của TV</string>
+    <string name="item_stock_home_sub">Mở màn hình chính gốc của TV</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>
@@ -167,7 +169,7 @@
     <string name="wizard_vpn_none">Không phát hiện ứng dụng VPN nào trên thiết bị này.</string>
     <string name="wizard_vpn_skip">Bỏ qua — ẩn nút VPN</string>
     <string name="wizard_done_title">Tất cả đã sẵn sàng</string>
-    <string name="wizard_tips">Mẹo:\n• Giữ OK trên ứng dụng bất kỳ để xem tùy chọn — di chuyển, ẩn, thông tin ứng dụng, buộc dừng, gỡ cài đặt\n• Nhấn Lên từ hàng trên cùng để truy cập đồng hồ và cài đặt\n• Biểu tượng bánh răng mở cài đặt: Wi-Fi, Bluetooth, hình nền, mục, hiển thị và hơn thế nữa</string>
+    <string name="wizard_tips">Mẹo:\n• Giữ OK trên ứng dụng bất kỳ để xem tùy chọn — di chuyển, ẩn, thông tin ứng dụng, buộc dừng, gỡ cài đặt\n• Nhấn Lên từ hàng trên cùng để truy cập đồng hồ và cài đặt\n• Đồng hồ mở cài đặt: Wi-Fi, Bluetooth, hình nền, mục, hiển thị và hơn thế nữa</string>
     <string name="wizard_rerun_note">Bạn có thể chạy lại trình hướng dẫn này bất cứ lúc nào từ Cài đặt &gt; Thông tin.</string>
     <string name="wizard_start">Bắt đầu dùng Couchy</string>
     <string name="wizard_no_chooser">Thiết bị này không có bộ chọn màn hình chính — dùng phương pháp ADB hiển thị ở trên</string>

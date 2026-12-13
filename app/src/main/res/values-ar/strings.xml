@@ -53,6 +53,8 @@
     <string name="toast_config_bad">ملف النسخ الاحتياطي غير صالح أو تالف</string>
     <string name="item_android_settings">إعدادات Android</string>
     <string name="item_android_settings_sub">فتح إعدادات النظام لهذا الجهاز</string>
+    <string name="item_stock_home">الشاشة الرئيسية للتلفزيون</string>
+    <string name="item_stock_home_sub">فتح الشاشة الرئيسية الأصلية للتلفزيون</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">بلوتوث</string>
     <string name="item_vpn">VPN</string>
@@ -167,7 +169,7 @@
     <string name="wizard_vpn_none">لم يتم اكتشاف أي تطبيق VPN على هذا الجهاز.</string>
     <string name="wizard_vpn_skip">تخطي — إخفاء زر VPN</string>
     <string name="wizard_done_title">كل شيء جاهز</string>
-    <string name="wizard_tips">نصائح:\n• اضغط مطولاً على OK على أي تطبيق للخيارات — نقل، إخفاء، معلومات التطبيق، إيقاف إجباري، إلغاء التثبيت\n• اضغط أعلى من الصف العلوي للوصول إلى الساعة والإعدادات\n• الترس يفتح الإعدادات: Wi-Fi، البلوتوث، الخلفية، الأقسام، العرض والمزيد</string>
+    <string name="wizard_tips">نصائح:\n• اضغط مطولاً على OK على أي تطبيق للخيارات — نقل، إخفاء، معلومات التطبيق، إيقاف إجباري، إلغاء التثبيت\n• اضغط أعلى من الصف العلوي للوصول إلى الساعة والإعدادات\n• الساعة تفتح الإعدادات: Wi-Fi، البلوتوث، الخلفية، الأقسام، العرض والمزيد</string>
     <string name="wizard_rerun_note">يمكنك إعادة تشغيل هذا المعالج في أي وقت من الإعدادات &gt; حول.</string>
     <string name="wizard_start">ابدأ باستخدام Couchy</string>
     <string name="wizard_no_chooser">لا يحتوي هذا الجهاز على محدّد الشاشة الرئيسية — استخدم طريقة ADB الموضحة أعلاه</string>

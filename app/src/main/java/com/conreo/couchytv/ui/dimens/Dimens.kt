@@ -1,15 +1,14 @@
 package com.conreo.couchytv.ui.dimens
 
-import android.content.res.Configuration
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 
 val ICON_SIZES = listOf(120.dp, 150.dp, 190.dp, 230.dp, 270.dp)
@@ -34,12 +33,22 @@ fun uiScaleFactor(index: Int, screenWidthDp: Int): Float =
 
 val EDGE_MARGINS = listOf(0f, 0.01f, 0.02f, 0.03f, 0.04f, 0.05f)
 
+/** Window size in dp at the current density, so inside [ScaledUi] it is already scaled. */
+@Composable
+fun windowSizeDp(): DpSize {
+    val px = LocalWindowInfo.current.containerSize
+    return with(LocalDensity.current) { DpSize(px.width.toDp(), px.height.toDp()) }
+}
+
+@Composable
+fun windowWidthDp(): Int = windowSizeDp().width.value.toInt()
+
 @Composable
 fun edgeMarginPadding(index: Int): PaddingValues {
-    val cfg = LocalConfiguration.current
+    val size = windowSizeDp()
     return PaddingValues(
-        horizontal = edgeMargin(index, cfg.screenWidthDp),
-        vertical = edgeMargin(index, cfg.screenHeightDp),
+        horizontal = edgeMargin(index, size.width.value.toInt()),
+        vertical = edgeMargin(index, size.height.value.toInt()),
     )
 }
 
@@ -53,18 +62,9 @@ const val FONT_BOOST = 1f
 @Composable
 fun ScaledUi(scale: Float, content: @Composable () -> Unit) {
     val base = LocalDensity.current
-    val cfg = LocalConfiguration.current
-    val scaledCfg = remember(cfg, scale) {
-        Configuration(cfg).apply {
-            screenWidthDp = scaledWidthDp(cfg.screenWidthDp, scale)
-            screenHeightDp = (cfg.screenHeightDp / scale).toInt()
-            smallestScreenWidthDp = (cfg.smallestScreenWidthDp / scale).toInt()
-        }
-    }
     CompositionLocalProvider(
         LocalDensity provides
             Density(base.density * scale, base.fontScale * FONT_BOOST),
-        LocalConfiguration provides scaledCfg,
     ) { content() }
 }
 

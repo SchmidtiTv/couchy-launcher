@@ -53,6 +53,8 @@
     <string name="toast_config_bad">잘못된 백업 파일</string>
     <string name="item_android_settings">Android 설정</string>
     <string name="item_android_settings_sub">이 기기의 시스템 설정 열기</string>
+    <string name="item_stock_home">TV 홈 화면</string>
+    <string name="item_stock_home_sub">TV의 기본 홈 화면 열기</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">블루투스</string>
     <string name="item_vpn">VPN</string>
@@ -167,7 +169,7 @@
     <string name="wizard_vpn_none">이 기기에서 VPN 앱이 감지되지 않았습니다.</string>
     <string name="wizard_vpn_skip">건너뛰기 — VPN 버튼 숨기기</string>
     <string name="wizard_done_title">모두 준비되었습니다</string>
-    <string name="wizard_tips">팁:\n• 앱에서 OK를 길게 누르면 옵션 — 이동, 숨기기, 앱 정보, 강제 중지, 삭제\n• 맨 위 행에서 위 키를 누르면 시계 및 설정에 접근\n• 기어 아이콘으로 설정 열기: Wi-Fi, 블루투스, 배경화면, 섹션, 디스플레이 등</string>
+    <string name="wizard_tips">팁:\n• 앱에서 OK를 길게 누르면 옵션 — 이동, 숨기기, 앱 정보, 강제 중지, 삭제\n• 맨 위 행에서 위 키를 누르면 시계 및 설정에 접근\n• 시계로 설정 열기: Wi-Fi, 블루투스, 배경화면, 섹션, 디스플레이 등</string>
     <string name="wizard_rerun_note">이 마법사는 설정 &gt; 정보에서 언제든지 다시 실행할 수 있습니다.</string>
     <string name="wizard_start">Couchy 사용 시작</string>
     <string name="wizard_no_chooser">이 기기에는 홈 선택기가 없습니다 — 위에 표시된 ADB 방법을 사용하세요</string>

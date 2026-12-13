@@ -18,7 +18,7 @@ class HomeRedirectService : AccessibilityService() {
         if (event.className?.toString() !in STOCK_HOMES) return
 
         val now = SystemClock.elapsedRealtime()
-        if (now < pausedUntil) return
+        if (now < pausedUntil || now < stockHomeAllowedUntil) return
         if (isSameHomePress(now)) return
         if (isRedirectLoop(now)) {
             recent.clear()
@@ -51,6 +51,14 @@ class HomeRedirectService : AccessibilityService() {
         private const val BURST_WINDOW_MS = 20_000L
         private const val BURST_MAX = 5
         private const val BURST_PAUSE_MS = 60_000L
+        private const val STOCK_HOME_GRACE_MS = 5_000L
+
+        @Volatile private var stockHomeAllowedUntil = 0L
+
+        /** Keeps the redirect from bouncing the stock home straight back to Couchy when the user opens it on purpose. */
+        fun allowStockHome() {
+            stockHomeAllowedUntil = SystemClock.elapsedRealtime() + STOCK_HOME_GRACE_MS
+        }
 
         fun isEnabled(context: Context): Boolean {
             val self = ComponentName(context, HomeRedirectService::class.java)

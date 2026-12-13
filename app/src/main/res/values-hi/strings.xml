@@ -53,6 +53,8 @@
     <string name="toast_config_bad">अमान्य बैकअप फ़ाइल</string>
     <string name="item_android_settings">Android सेटिंग्स</string>
     <string name="item_android_settings_sub">इस डिवाइस की सिस्टम सेटिंग्स खोलें</string>
+    <string name="item_stock_home">टीवी होम स्क्रीन</string>
+    <string name="item_stock_home_sub">टीवी की मूल होम स्क्रीन खोलें</string>
     <string name="item_wifi">वाई-फ़ाई</string>
     <string name="item_bluetooth">ब्लूटूथ</string>
     <string name="item_vpn">VPN</string>
@@ -167,7 +169,7 @@
     <string name="wizard_vpn_none">इस डिवाइस पर कोई VPN ऐप नहीं पाया गया।</string>
     <string name="wizard_vpn_skip">छोड़ें — VPN बटन छिपाएँ</string>
     <string name="wizard_done_title">सब तैयार है</string>
-    <string name="wizard_tips">सुझाव:\n• विकल्पों के लिए किसी भी ऐप पर OK दबाकर रखें — स्थानांतरित करें, छिपाएँ, ऐप की जानकारी, बलपूर्वक रोकें, अनइंस्टॉल करें\n• घड़ी और सेटिंग्स तक पहुँचने के लिए ऊपरी पंक्ति से ऊपर दबाएँ\n• गियर आइकन सेटिंग्स खोलता है: वाई-फ़ाई, ब्लूटूथ, वॉलपेपर, अनुभाग, डिस्प्ले और अधिक</string>
+    <string name="wizard_tips">सुझाव:\n• विकल्पों के लिए किसी भी ऐप पर OK दबाकर रखें — स्थानांतरित करें, छिपाएँ, ऐप की जानकारी, बलपूर्वक रोकें, अनइंस्टॉल करें\n• घड़ी और सेटिंग्स तक पहुँचने के लिए ऊपरी पंक्ति से ऊपर दबाएँ\n• घड़ी सेटिंग्स खोलती है: वाई-फ़ाई, ब्लूटूथ, वॉलपेपर, अनुभाग, डिस्प्ले और अधिक</string>
     <string name="wizard_rerun_note">आप इस विज़ार्ड को कभी भी सेटिंग्स &gt; के बारे में से फिर से चला सकते हैं।</string>
     <string name="wizard_start">Couchy का उपयोग शुरू करें</string>
     <string name="wizard_no_chooser">इस डिवाइस पर कोई होम चयनकर्ता नहीं है — ऊपर दिखाई गई ADB विधि का उपयोग करें</string>

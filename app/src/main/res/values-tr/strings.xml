@@ -53,6 +53,8 @@
     <string name="toast_config_bad">Geçersiz yedek dosyası</string>
     <string name="item_android_settings">Android ayarları</string>
     <string name="item_android_settings_sub">Bu cihazın sistem ayarlarını aç</string>
+    <string name="item_stock_home">TV ana ekranı</string>
+    <string name="item_stock_home_sub">TV\'nin orijinal ana ekranını aç</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>
@@ -167,7 +169,7 @@
     <string name="wizard_vpn_none">Bu cihazda VPN uygulaması algılanmadı.</string>
     <string name="wizard_vpn_skip">Atla — VPN düğmesini gizle</string>
     <string name="wizard_done_title">Her şey hazır</string>
-    <string name="wizard_tips">İpuçları:\n• Seçenekler için herhangi bir uygulamada OK\'ye basılı tutun — taşı, gizle, uygulama bilgisi, zorla durdur, kaldır\n• Saat ve ayarlara ulaşmak için üst satırdan Yukarı basın\n• Dişli çark ayarları açar: Wi-Fi, Bluetooth, duvar kağıdı, bölümler, ekran ve daha fazlası</string>
+    <string name="wizard_tips">İpuçları:\n• Seçenekler için herhangi bir uygulamada OK\'ye basılı tutun — taşı, gizle, uygulama bilgisi, zorla durdur, kaldır\n• Saat ve ayarlara ulaşmak için üst satırdan Yukarı basın\n• Saat ayarları açar: Wi-Fi, Bluetooth, duvar kağıdı, bölümler, ekran ve daha fazlası</string>
     <string name="wizard_rerun_note">Bu sihirbazı istediğiniz zaman Ayarlar &gt; Hakkında\'dan tekrar çalıştırabilirsiniz.</string>
     <string name="wizard_start">Couchy\'yi kullanmaya başla</string>
     <string name="wizard_no_chooser">Bu cihazda ana ekran seçici yok — yukarıda gösterilen ADB yöntemini kullanın</string>

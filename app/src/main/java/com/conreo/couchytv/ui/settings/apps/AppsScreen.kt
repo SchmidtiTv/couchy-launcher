@@ -47,11 +47,6 @@ internal fun AppsScreen(
 
     Column(Modifier.fillMaxSize().padding(20.dp)) {
         Text(
-            stringResource(R.string.item_app),
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.padding(bottom = 4.dp, start = 8.dp),
-        )
-        Text(
             stringResource(R.string.app_hint),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

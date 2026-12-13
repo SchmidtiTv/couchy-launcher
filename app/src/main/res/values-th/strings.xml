@@ -53,6 +53,8 @@
     <string name="toast_config_bad">ไฟล์สำรองข้อมูลไม่ถูกต้อง</string>
     <string name="item_android_settings">การตั้งค่า Android</string>
     <string name="item_android_settings_sub">เปิดการตั้งค่าระบบของอุปกรณ์นี้</string>
+    <string name="item_stock_home">หน้าจอหลักของทีวี</string>
+    <string name="item_stock_home_sub">เปิดหน้าจอหลักดั้งเดิมของทีวี</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">บลูทูธ</string>
     <string name="item_vpn">VPN</string>
@@ -167,7 +169,7 @@
     <string name="wizard_vpn_none">ไม่พบแอป VPN บนอุปกรณ์นี้</string>
     <string name="wizard_vpn_skip">ข้าม — ซ่อนปุ่ม VPN</string>
     <string name="wizard_done_title">ทุกอย่างพร้อมแล้ว</string>
-    <string name="wizard_tips">เคล็ดลับ:\n• กด OK ค้างบนแอปใดก็ได้เพื่อดูตัวเลือก — ย้าย ซ่อน ข้อมูลแอป บังคับหยุด ถอนการติดตั้ง\n• กดขึ้นจากแถวบนสุดเพื่อเข้าถึงนาฬิกาและการตั้งค่า\n• ไอคอนเฟืองเปิดการตั้งค่า: Wi-Fi บลูทูธ วอลเปเปอร์ หมวดหมู่ การแสดงผล และอื่นๆ</string>
+    <string name="wizard_tips">เคล็ดลับ:\n• กด OK ค้างบนแอปใดก็ได้เพื่อดูตัวเลือก — ย้าย ซ่อน ข้อมูลแอป บังคับหยุด ถอนการติดตั้ง\n• กดขึ้นจากแถวบนสุดเพื่อเข้าถึงนาฬิกาและการตั้งค่า\n• นาฬิกาเปิดการตั้งค่า: Wi-Fi บลูทูธ วอลเปเปอร์ หมวดหมู่ การแสดงผล และอื่นๆ</string>
     <string name="wizard_rerun_note">คุณสามารถเรียกใช้ตัวช่วยนี้ใหม่ได้ทุกเมื่อจากการตั้งค่า &gt; เกี่ยวกับ</string>
     <string name="wizard_start">เริ่มใช้ Couchy</string>
     <string name="wizard_no_chooser">อุปกรณ์นี้ไม่มีตัวเลือกหน้าจอหลัก — ใช้วิธี ADB ที่แสดงด้านบน</string>

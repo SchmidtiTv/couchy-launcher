@@ -54,6 +54,8 @@
     <string name="item_launcher_settings_sub">Language, VPN button, save and restore</string>
     <string name="item_android_settings">Android settings</string>
     <string name="item_android_settings_sub">Open the system settings of this device</string>
+    <string name="item_stock_home">TV home screen</string>
+    <string name="item_stock_home_sub">Open the TV\'s original home screen</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>
@@ -193,7 +195,7 @@
     <string name="wizard_vpn_none">No VPN app detected on this device.</string>
     <string name="wizard_vpn_skip">Skip — hide VPN button</string>
     <string name="wizard_done_title">You\'re all set</string>
-    <string name="wizard_tips">Tips:\n• Hold OK on any app for options — move, hide, app info, force stop, uninstall\n• Press Up from the top row to reach the clock and settings\n• The gear opens settings: Wi-Fi, Bluetooth, wallpaper, sections, display and more</string>
+    <string name="wizard_tips">Tips:\n• Hold OK on any app for options — move, hide, app info, force stop, uninstall\n• Press Up from the top row to reach the clock and settings\n• The clock opens settings: Wi-Fi, Bluetooth, wallpaper, sections, display and more</string>
     <string name="wizard_rerun_note">You can rerun this wizard anytime from Settings &gt; About.</string>
     <string name="wizard_start">Start using Couchy</string>
     <string name="wizard_no_chooser">This device has no home chooser — use the ADB method shown</string>

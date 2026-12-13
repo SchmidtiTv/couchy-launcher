@@ -31,7 +31,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
@@ -48,6 +47,7 @@ import com.conreo.couchytv.ui.dimens.ScaledUi
 import com.conreo.couchytv.ui.dimens.edgeMargin
 import com.conreo.couchytv.ui.dimens.edgeMarginPadding
 import com.conreo.couchytv.ui.dimens.uiScaleFactor
+import com.conreo.couchytv.ui.dimens.windowWidthDp
 import com.conreo.couchytv.ui.home.dock.DockArea
 import com.conreo.couchytv.ui.home.layout.awaitFrames
 import com.conreo.couchytv.ui.home.layout.homeMetrics
@@ -57,6 +57,7 @@ import com.conreo.couchytv.ui.home.statusbar.StatusBar
 import com.conreo.couchytv.ui.home.statusbar.StatusBarSlot
 import com.conreo.couchytv.ui.home.statusbar.rememberClock
 import com.conreo.couchytv.ui.settings.SettingsSheet
+import com.conreo.couchytv.ui.settings.SheetAnchor
 import com.conreo.couchytv.ui.setup.FirstRunSetup
 import com.conreo.couchytv.ui.theme.ACCENTS
 import com.conreo.couchytv.ui.theme.LiteTvTheme
@@ -77,10 +78,7 @@ fun LauncherApp(rescanTick: Int) {
     val config = state.config
     val activeProfileId = state.activeProfileId
 
-    val uiScale = uiScaleFactor(
-        config.uiScale,
-        LocalConfiguration.current.screenWidthDp,
-    )
+    val uiScale = uiScaleFactor(config.uiScale, windowWidthDp())
 
     SystemEffects(language = config.language, transparentWindow = config.hasVideoWallpaper)
 
@@ -139,14 +137,19 @@ fun LauncherApp(rescanTick: Int) {
                 label = "introTop",
             )
 
+            val activeProfile = state.profiles?.entries?.find { it.id == activeProfileId }
+            val sheetAnchor = remember { SheetAnchor() }
+
             Column(Modifier.fillMaxSize().padding(edgeMarginPadding(config.edgeMargin))) {
                 StatusBarSlot(alwaysShown = config.showStatusBar, intro = { introTop }) {
                     StatusBar(
                         time = clock.time,
                         date = clock.date,
+                        profile = activeProfile,
                         glass = config.statusBarGlass,
                         cornerIndex = config.statusBarCorner,
-                        onSettingsClick = { showSettings = true },
+                        anchor = sheetAnchor,
+                        onClick = { showSettings = true },
                     )
                 }
                 when (config.layout) {
@@ -201,12 +204,16 @@ fun LauncherApp(rescanTick: Int) {
                     activeProfileId = activeProfileId,
                     apps = apps,
                     store = store,
+                    anchor = sheetAnchor,
                     onDismiss = { showSettings = false },
                     onWallpaperChanged = { wallpaperReloads++ },
                     onRerunWizard = {
                         showSettings = false
                         scope.launch { store.update { it.copy(setupDone = false) } }
                     },
+                    time = clock.time,
+                    date = clock.date,
+                    profile = activeProfile,
                 )
             }
         }

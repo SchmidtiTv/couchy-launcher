@@ -53,6 +53,8 @@
     <string name="toast_config_bad">Неверный файл резервной копии</string>
     <string name="item_android_settings">Настройки Android</string>
     <string name="item_android_settings_sub">Открыть системные настройки устройства</string>
+    <string name="item_stock_home">Главный экран ТВ</string>
+    <string name="item_stock_home_sub">Открыть стандартный главный экран телевизора</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>
@@ -167,7 +169,7 @@
     <string name="wizard_vpn_none">VPN-приложений на этом устройстве не обнаружено.</string>
     <string name="wizard_vpn_skip">Пропустить — скрыть кнопку VPN</string>
     <string name="wizard_done_title">Всё готово</string>
-    <string name="wizard_tips">Советы:\n• Удерживайте OK на любом приложении для опций — переместить, скрыть, о приложении, остановить, удалить\n• Нажмите Вверх из верхнего ряда для доступа к часам и настройкам\n• Шестерёнка открывает настройки: Wi-Fi, Bluetooth, обои, разделы, экран и другое</string>
+    <string name="wizard_tips">Советы:\n• Удерживайте OK на любом приложении для опций — переместить, скрыть, о приложении, остановить, удалить\n• Нажмите Вверх из верхнего ряда для доступа к часам и настройкам\n• Часы открывают настройки: Wi-Fi, Bluetooth, обои, разделы, экран и другое</string>
     <string name="wizard_rerun_note">Вы можете перезапустить этот мастер в любое время через Настройки &gt; О программе.</string>
     <string name="wizard_start">Начать использовать Couchy</string>
     <string name="wizard_no_chooser">На этом устройстве нет выбора домашнего экрана — используйте метод ADB, показанный выше</string>

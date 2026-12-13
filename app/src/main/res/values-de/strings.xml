@@ -53,6 +53,8 @@
     <string name="toast_config_bad">Ungültige oder beschädigte Backup-Datei</string>
     <string name="item_android_settings">Android-Einstellungen</string>
     <string name="item_android_settings_sub">Systemeinstellungen dieses Geräts öffnen</string>
+    <string name="item_stock_home">TV-Startbildschirm</string>
+    <string name="item_stock_home_sub">Den ursprünglichen Startbildschirm des Fernsehers öffnen</string>
     <string name="item_wifi">WLAN</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>
@@ -167,7 +169,7 @@
     <string name="wizard_vpn_none">Keine VPN-App auf diesem Gerät erkannt.</string>
     <string name="wizard_vpn_skip">Überspringen — VPN-Taste ausblenden</string>
     <string name="wizard_done_title">Alles bereit</string>
-    <string name="wizard_tips">Tipps:\n• OK auf einer App lange drücken für Optionen — verschieben, ausblenden, App-Info, Stoppen erzwingen, deinstallieren\n• Von der obersten Zeile Hoch drücken für Uhr und Einstellungen\n• Das Zahnrad öffnet die Einstellungen: WLAN, Bluetooth, Hintergrund, Abschnitte, Anzeige und mehr</string>
+    <string name="wizard_tips">Tipps:\n• OK auf einer App lange drücken für Optionen — verschieben, ausblenden, App-Info, Stoppen erzwingen, deinstallieren\n• Von der obersten Zeile Hoch drücken für Uhr und Einstellungen\n• Die Uhr öffnet die Einstellungen: WLAN, Bluetooth, Hintergrund, Abschnitte, Anzeige und mehr</string>
     <string name="wizard_rerun_note">Sie können diesen Assistenten jederzeit unter Einstellungen &gt; Über erneut ausführen.</string>
     <string name="wizard_start">Mit Couchy starten</string>
     <string name="wizard_no_chooser">Dieses Gerät hat keine Home-Auswahl — verwenden Sie die oben gezeigte ADB-Methode</string>
