@@ -9,6 +9,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -81,22 +82,26 @@ fun SettingsSheet(
     ) {
         FillDialogWindow()
         ScaledUi(uiScale) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterEnd) {
+        val edge = edgeMarginPadding(config.edgeMargin)
+        val layoutDir = LocalLayoutDirection.current
+        Box(
+            Modifier
+                .fillMaxSize()
+                .padding(
+                    top = edge.calculateTopPadding() + SheetGap,
+                    bottom = edge.calculateBottomPadding() + SheetGap,
+                    end = edge.calculateEndPadding(layoutDir) + SheetGap,
+                ),
+            contentAlignment = Alignment.CenterEnd,
+        ) {
             Surface(
-                shape = RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = SurfaceDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
                 modifier = Modifier
                     .width(440.dp)
                     .fillMaxHeight(),
             ) {
-                val edge = edgeMarginPadding(config.edgeMargin)
-                val layoutDir = LocalLayoutDirection.current
                 AnimatedContent(
-                    modifier = Modifier.padding(
-                        top = edge.calculateTopPadding(),
-                        bottom = edge.calculateBottomPadding(),
-                        end = edge.calculateRightPadding(layoutDir),
-                    ),
                     targetState = screen,
                     transitionSpec = {
                         val forward = targetState != SettingsScreen.Main
@@ -186,3 +191,6 @@ private fun FillDialogWindow() {
         )
     }
 }
+
+/** Space between the settings sheet and the screen edges, on top of the edge margin. */
+private val SheetGap = 14.dp
