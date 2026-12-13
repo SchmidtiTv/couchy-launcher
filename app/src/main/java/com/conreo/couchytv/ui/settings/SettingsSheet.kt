@@ -1,9 +1,6 @@
 package com.conreo.couchytv.ui.settings
 
-import android.content.Intent
 import android.view.WindowManager
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -23,7 +20,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,8 +36,8 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
 import androidx.tv.material3.Text
 import com.conreo.couchytv.Actions
-import com.conreo.couchytv.R
 import com.conreo.couchytv.data.AppEntry
+import com.conreo.couchytv.data.ConfigEdit
 import com.conreo.couchytv.data.ConfigStore
 import com.conreo.couchytv.data.LauncherConfig
 import com.conreo.couchytv.ui.dimens.ScaledUi
@@ -55,10 +51,8 @@ import com.conreo.couchytv.ui.settings.launcher.LauncherSettingsSubscreen
 import com.conreo.couchytv.ui.settings.profiles.ProfilesScreen
 import com.conreo.couchytv.ui.settings.statusbar.StatusBarScreen
 import com.conreo.couchytv.ui.settings.wallpaper.WallpaperScreen
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
+import com.conreo.couchytv.ui.settings.wallpaper.rememberWallpaperPickers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 private enum class SettingsScreen { Main, Wallpaper, Display, StatusBar, Apps, Categories, Profiles, Launcher, About }
 
@@ -80,64 +74,8 @@ fun SettingsSheet(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var screen by remember { mutableStateOf(SettingsScreen.Main) }
-    var mediaOwner by rememberSaveable { mutableStateOf(activeProfileId) }
-
-    // Same document-picker flow as videos: opens the system file manager,
-    // works with USB drives and network storage providers.
-    val photoPicker = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument()
-    ) { uri ->
-        if (uri != null) {
-            scope.launch {
-                val owner = mediaOwner
-                val (photoId, file) = store.newPhotoFile()
-                try {
-                    runCatching {
-                        withContext(Dispatchers.IO) {
-                            requireNotNull(context.contentResolver.openInputStream(uri)).use { input ->
-                                file.outputStream().use { out -> input.copyTo(out) }
-                            }
-                        }
-                        store.update(expectedProfileId = owner) {
-                            it.copy(photoId = photoId, useCustomWallpaper = true, useVideoWallpaper = false, useBuiltinAerials = false)
-                        }
-                    }.onSuccess { onWallpaperChanged() }.onFailure {
-                        if (it is CancellationException) throw it
-                        withContext(Dispatchers.IO) { file.delete() }
-                        Actions.toast(context, context.getString(R.string.profile_action_failed))
-                    }
-                } finally {
-                    store.releasePhoto(photoId)
-                }
-                // Each pick writes a new file; drop the ones nothing refers to any more.
-                store.collectUnusedPhotos()
-            }
-        }
-    }
-
-    // Video wallpaper: keep a persistable read grant and stream in place —
-    // aerial files are hundreds of MB, never copied.
-    val videoPicker = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument()
-    ) { uri ->
-        if (uri != null) {
-            runCatching {
-                context.contentResolver.takePersistableUriPermission(
-                    uri, Intent.FLAG_GRANT_READ_URI_PERMISSION
-                )
-            }
-            scope.launch {
-                runCatching { store.update(expectedProfileId = mediaOwner) {
-                    it.copy(
-                        videoUri = uri.toString(),
-                        useVideoWallpaper = true,
-                        useCustomWallpaper = false,
-                        useBuiltinAerials = false,
-                    )
-                } }.onFailure { Actions.toast(context, context.getString(R.string.profile_action_failed)) }
-            }
-        }
-    }
+    val pickers = rememberWallpaperPickers(store, activeProfileId, onWallpaperChanged)
+    val edit: (ConfigEdit) -> Unit = { transform -> scope.launch { store.update(transform = transform) } }
 
     Dialog(
         onDismissRequest = {
@@ -205,48 +143,9 @@ fun SettingsSheet(
                     )
                     SettingsScreen.Wallpaper -> WallpaperScreen(
                         config = config,
-                        onSelectBuiltinAerials = {
-                            scope.launch {
-                                store.update {
-                                    it.copy(
-                                        useBuiltinAerials = true,
-                                        useVideoWallpaper = false,
-                                        useCustomWallpaper = false,
-                                    )
-                                }
-                            }
-                        },
-                        onSelectBuiltinSource = { v ->
-                            scope.launch { store.update { it.copy(builtinSource = v) } }
-                        },
-                        onSetScrim = { v ->
-                            scope.launch { store.update { it.copy(scrimMode = v) } }
-                        },
-                        onSetSpeed = { v ->
-                            scope.launch { store.update { it.copy(videoSpeed = v) } }
-                        },
-                        onPreset = { i ->
-                            scope.launch {
-                                store.update {
-                                    it.copy(
-                                        wallpaper = i,
-                                        useCustomWallpaper = false,
-                                        useVideoWallpaper = false,
-                                        useBuiltinAerials = false,
-                                    )
-                                }
-                            }
-                        },
-                        onPickPhoto = {
-                            mediaOwner = activeProfileId
-                            runCatching { photoPicker.launch(arrayOf("image/*")) }
-                                .onFailure { Actions.toast(context, context.getString(R.string.toast_no_picker)) }
-                        },
-                        onPickVideo = {
-                            mediaOwner = activeProfileId
-                            runCatching { videoPicker.launch(arrayOf("video/*")) }
-                                .onFailure { Actions.toast(context, context.getString(R.string.toast_no_picker)) }
-                        },
+                        onEdit = edit,
+                        onPickPhoto = pickers.pickPhoto,
+                        onPickVideo = pickers.pickVideo,
                     )
                     SettingsScreen.Display -> DisplayScreen(
                         config = config,
@@ -263,16 +162,7 @@ fun SettingsSheet(
                         apps = apps,
                         config = config,
                         onBack = { screen = SettingsScreen.Main },
-                        onLaunch = { pkg -> Actions.launchApp(context, pkg) },
-                        onAppInfo = { pkg -> Actions.openAppInfo(context, pkg) },
-                        onUninstall = { pkg -> Actions.uninstall(context, pkg) },
-                        onToggleHide = { pkg ->
-                            scope.launch {
-                                store.update { c ->
-                                    c.copy(hidden = if (pkg in c.hidden) c.hidden - pkg else c.hidden + pkg)
-                                }
-                            }
-                        },
+                        onEdit = edit,
                     )
                     SettingsScreen.Categories -> CategoriesScreen(
                         config = config,

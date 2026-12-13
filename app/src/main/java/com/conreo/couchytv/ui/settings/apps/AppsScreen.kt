@@ -17,14 +17,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.conreo.couchytv.Actions
 import com.conreo.couchytv.R
 import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.data.AppRepository
+import com.conreo.couchytv.data.ConfigEdit
 import com.conreo.couchytv.data.LauncherConfig
+import com.conreo.couchytv.data.withHiddenToggled
 import com.conreo.couchytv.ui.settings.components.AppThumb
 import com.conreo.couchytv.ui.settings.components.SettingsItem
 import com.conreo.couchytv.ui.settings.components.SmallIconButton
@@ -36,11 +40,9 @@ internal fun AppsScreen(
     apps: List<AppEntry>,
     config: LauncherConfig,
     onBack: () -> Unit,
-    onLaunch: (String) -> Unit,
-    onAppInfo: (String) -> Unit,
-    onUninstall: (String) -> Unit,
-    onToggleHide: (String) -> Unit,
+    onEdit: (ConfigEdit) -> Unit,
 ) {
+    val context = LocalContext.current
     val catNames = remember(config.categories) { config.categories.associate { it.id to it.name } }
 
     Column(Modifier.fillMaxSize().padding(20.dp)) {
@@ -70,7 +72,7 @@ internal fun AppsScreen(
                     Box(Modifier.weight(1f)) {
                         SettingsItem(
                             selected = false,
-                            onClick = { onLaunch(app.pkg) },
+                            onClick = { Actions.launchApp(context, app.pkg) },
                             modifier = if (i == 0) Modifier.focusRequester(f) else Modifier,
                             headlineContent = { Text(app.label) },
                             supportingContent = {
@@ -86,9 +88,9 @@ internal fun AppsScreen(
                     SmallIconButton(
                         if (isHidden) AppIcons.Hide else AppIcons.Show,
                         stringResource(if (isHidden) R.string.menu_unhide else R.string.menu_hide),
-                    ) { onToggleHide(app.pkg) }
-                    SmallIconButton(AppIcons.Info, stringResource(R.string.menu_app_info)) { onAppInfo(app.pkg) }
-                    SmallIconButton(AppIcons.Delete, stringResource(R.string.menu_uninstall)) { onUninstall(app.pkg) }
+                    ) { onEdit { it.withHiddenToggled(app.pkg) } }
+                    SmallIconButton(AppIcons.Info, stringResource(R.string.menu_app_info)) { Actions.openAppInfo(context, app.pkg) }
+                    SmallIconButton(AppIcons.Delete, stringResource(R.string.menu_uninstall)) { Actions.uninstall(context, app.pkg) }
                 }
             }
         }

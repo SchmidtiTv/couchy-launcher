@@ -92,6 +92,18 @@ data class LauncherConfig(
 val LauncherConfig.hasVideoWallpaper: Boolean
     get() = useBuiltinAerials || (useVideoWallpaper && videoUri.isNotEmpty())
 
+fun LauncherConfig.withPresetWallpaper(index: Int) =
+    copy(wallpaper = index, useCustomWallpaper = false, useVideoWallpaper = false, useBuiltinAerials = false)
+
+fun LauncherConfig.withPhotoWallpaper(photoId: String) =
+    copy(photoId = photoId, useCustomWallpaper = true, useVideoWallpaper = false, useBuiltinAerials = false)
+
+fun LauncherConfig.withVideoWallpaper(uri: String) =
+    copy(videoUri = uri, useVideoWallpaper = true, useCustomWallpaper = false, useBuiltinAerials = false)
+
+fun LauncherConfig.withBuiltinAerials() =
+    copy(useBuiltinAerials = true, useVideoWallpaper = false, useCustomWallpaper = false)
+
 const val LAYOUT_CAROUSEL = 0
 const val LAYOUT_GRID = 1
 const val LAYOUT_DOCK = 2

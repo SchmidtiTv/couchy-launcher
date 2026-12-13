@@ -21,7 +21,10 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.conreo.couchytv.R
+import com.conreo.couchytv.data.ConfigEdit
 import com.conreo.couchytv.data.LauncherConfig
+import com.conreo.couchytv.data.withBuiltinAerials
+import com.conreo.couchytv.data.withPresetWallpaper
 import com.conreo.couchytv.ui.settings.components.CheckMark
 import com.conreo.couchytv.ui.settings.components.SectionLabel
 import com.conreo.couchytv.ui.settings.components.SelectorRow
@@ -37,11 +40,7 @@ import com.conreo.couchytv.ui.theme.WALLPAPERS
 @Composable
 internal fun WallpaperScreen(
     config: LauncherConfig,
-    onSelectBuiltinAerials: () -> Unit,
-    onSelectBuiltinSource: (Int) -> Unit,
-    onSetScrim: (Int) -> Unit,
-    onSetSpeed: (Int) -> Unit,
-    onPreset: (Int) -> Unit,
+    onEdit: (ConfigEdit) -> Unit,
     onPickPhoto: () -> Unit,
     onPickVideo: () -> Unit,
 ) {
@@ -75,7 +74,7 @@ internal fun WallpaperScreen(
                 value = names[idx],
                 steps = names.size,
                 current = idx,
-                onSelect = { v -> onSetScrim(v) },
+                onSelect = { v -> onEdit { it.copy(scrimMode = v) } },
             )
         }
 
@@ -86,7 +85,7 @@ internal fun WallpaperScreen(
         // below appears once it's active (mirrors the aerial collection row).
         val presetIdx = config.wallpaper.coerceIn(0, WALLPAPERS.size - 1)
         SettingsItem(
-            selected = false, onClick = { onPreset(presetIdx) },
+            selected = false, onClick = { onEdit { it.withPresetWallpaper(presetIdx) } },
             headlineContent = { Text(stringResource(R.string.color_gradient)) },
             leadingContent = { Icon(AppIcons.Palette, contentDescription = null) },
             trailingContent = { CheckMark(checked = staticActive) },
@@ -104,7 +103,7 @@ internal fun WallpaperScreen(
                 value = presetNames[presetIdx],
                 steps = WALLPAPERS.size,
                 current = presetIdx,
-                onSelect = { v -> onPreset(v) },
+                onSelect = { v -> onEdit { it.withPresetWallpaper(v) } },
             )
         }
 
@@ -122,7 +121,7 @@ internal fun WallpaperScreen(
 
         // Built-in aerial videos
         SettingsItem(
-            selected = false, onClick = onSelectBuiltinAerials,
+            selected = false, onClick = { onEdit { it.withBuiltinAerials() } },
             headlineContent = { Text(stringResource(R.string.builtin_aerials)) },
             supportingContent = { Text(stringResource(R.string.builtin_aerials_sub)) },
             leadingContent = { Icon(AppIcons.Play, contentDescription = null) },
@@ -142,7 +141,7 @@ internal fun WallpaperScreen(
                 value = sourceNames[idx],
                 steps = sourceNames.size,
                 current = idx,
-                onSelect = { v -> onSelectBuiltinSource(v) },
+                onSelect = { v -> onEdit { it.copy(builtinSource = v) } },
             )
         }
 
@@ -164,7 +163,7 @@ internal fun WallpaperScreen(
                 value = labels[idx],
                 steps = labels.size,
                 current = idx,
-                onSelect = { v -> onSetSpeed(v) },
+                onSelect = { v -> onEdit { it.copy(videoSpeed = v) } },
             )
         }
     }
