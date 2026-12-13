@@ -21,8 +21,6 @@
     <string name="off">Tắt</string>
     <string name="minutes_short">%1$d phút</string>
 
-    <string name="cd_vpn">VPN</string>
-    <string name="cd_network">Mạng</string>
     <string name="cd_settings">Cài đặt</string>
 
     <string name="menu_open">Mở</string>
@@ -45,7 +43,7 @@
     <string name="item_app">Ứng dụng</string>
     <string name="item_app_sub">Khởi chạy ứng dụng bất kỳ, mở trang thông tin</string>
     <string name="item_launcher_settings">Cài đặt Launcher</string>
-    <string name="item_launcher_settings_sub">Ngôn ngữ, lưu và khôi phục cấu hình</string>
+    <string name="item_launcher_settings_sub">Ngôn ngữ, nút VPN, lưu và khôi phục</string>
     <string name="item_save_config">Lưu cấu hình</string>
     <string name="item_save_config_sub">Xuất cài đặt, danh mục và bố cục ra tệp</string>
     <string name="item_load_config">Tải cấu hình</string>
@@ -55,6 +53,9 @@
     <string name="toast_config_bad">Tệp sao lưu không hợp lệ</string>
     <string name="item_android_settings">Cài đặt Android</string>
     <string name="item_android_settings_sub">Mở cài đặt hệ thống của thiết bị này</string>
+    <string name="item_wifi">Wi-Fi</string>
+    <string name="item_bluetooth">Bluetooth</string>
+    <string name="item_vpn">VPN</string>
     <string name="item_sections">Mục</string>
     <string name="item_sections_sub">Chọn ứng dụng theo mục, đổi tên, sắp xếp lại</string>
     <string name="item_display">Hiển thị</string>
@@ -62,7 +63,7 @@
     <string name="item_wallpaper">Hình nền</string>
     <string name="item_wallpaper_sub">Màu tĩnh hoặc ảnh, hoặc video động</string>
     <string name="item_statusbar">Thanh trạng thái</string>
-    <string name="item_statusbar_sub">Hiển thị, định dạng giờ, ứng dụng VPN</string>
+    <string name="item_statusbar_sub">Hiển thị, định dạng giờ và ngày</string>
     <string name="item_about">Thông tin</string>
 
     <string name="section_layout">Bố cục</string>
@@ -132,6 +133,7 @@
     <string name="statusbar_corner">Độ bo tròn bảng</string>
     <string name="statusbar_corner_dock">Giống dock</string>
     <string name="show_vpn_button">Hiện nút VPN</string>
+    <string name="show_vpn_button_sub">Thêm nút VPN bên cạnh Wi-Fi và Bluetooth</string>
     <string name="vpn_opens">Nút VPN mở</string>
     <string name="vpn_system">Cài đặt VPN hệ thống</string>
     <string name="vpn_dialog_title">Nút VPN mở…</string>
@@ -145,7 +147,7 @@
     <string name="rerun_wizard_sub">Thiết lập launcher mặc định và mẹo lần đầu</string>
 
     <string name="wizard_welcome_title">Chào mừng đến với Couchy Launcher</string>
-    <string name="wizard_welcome_body">Launcher một màn hình nhẹ: ứng dụng của bạn được nhóm theo mục, hình nền của riêng bạn, và thanh trạng thái gọn gàng với đồng hồ, mạng và VPN.</string>
+    <string name="wizard_welcome_body">Launcher một màn hình nhẹ: ứng dụng của bạn được nhóm theo mục, hình nền của riêng bạn, và thanh trạng thái gọn gàng với đồng hồ và ngày.</string>
     <string name="wizard_privacy_body">Lưu ý quyền riêng tư — không cần cấp quyền gì: Couchy không yêu cầu vị trí, micrô và không chạy dịch vụ nền. Mọi thứ cần thiết đã được cấp khi cài đặt.</string>
     <string name="wizard_home_title">Đặt làm màn hình chính</string>
     <string name="wizard_already_default">✓ Xong — Couchy đã là launcher mặc định của bạn trên thiết bị này.</string>
@@ -161,11 +163,11 @@
     <string name="wizard_set_default">Đặt làm launcher mặc định</string>
     <string name="wizard_no_dialog_hint">Nếu không có hộp thoại xuất hiện: Cài đặt Android &gt; Ứng dụng &gt; Ứng dụng mặc định &gt; Ứng dụng màn hình chính &gt; Couchy Launcher. Hoặc chỉ cần nhấn nút Home — Android sẽ hỏi dùng launcher nào.</string>
     <string name="wizard_vpn_title">Nút VPN</string>
-    <string name="wizard_vpn_body">Nếu bạn dùng ứng dụng VPN, hãy chọn nó — nút VPN trên thanh trạng thái sẽ mở nó. Bỏ qua và nút VPN vẫn bị ẩn (bạn có thể bật sau trong Cài đặt › Thanh trạng thái).</string>
+    <string name="wizard_vpn_body">Nếu bạn dùng ứng dụng VPN, hãy chọn nó — nút VPN ở đầu phần cài đặt sẽ mở nó. Bỏ qua và nút VPN vẫn bị ẩn (bạn có thể bật sau trong Cài đặt › Cài đặt Launcher).</string>
     <string name="wizard_vpn_none">Không phát hiện ứng dụng VPN nào trên thiết bị này.</string>
     <string name="wizard_vpn_skip">Bỏ qua — ẩn nút VPN</string>
     <string name="wizard_done_title">Tất cả đã sẵn sàng</string>
-    <string name="wizard_tips">Mẹo:\n• Giữ OK trên ứng dụng bất kỳ để xem tùy chọn — di chuyển, ẩn, thông tin ứng dụng, buộc dừng, gỡ cài đặt\n• Nhấn Lên từ hàng trên cùng để truy cập VPN, mạng, đồng hồ và cài đặt\n• Biểu tượng bánh răng mở cài đặt launcher: hình nền, mục, hiển thị và hơn thế nữa</string>
+    <string name="wizard_tips">Mẹo:\n• Giữ OK trên ứng dụng bất kỳ để xem tùy chọn — di chuyển, ẩn, thông tin ứng dụng, buộc dừng, gỡ cài đặt\n• Nhấn Lên từ hàng trên cùng để truy cập đồng hồ và cài đặt\n• Biểu tượng bánh răng mở cài đặt: Wi-Fi, Bluetooth, hình nền, mục, hiển thị và hơn thế nữa</string>
     <string name="wizard_rerun_note">Bạn có thể chạy lại trình hướng dẫn này bất cứ lúc nào từ Cài đặt &gt; Thông tin.</string>
     <string name="wizard_start">Bắt đầu dùng Couchy</string>
     <string name="wizard_no_chooser">Thiết bị này không có bộ chọn màn hình chính — dùng phương pháp ADB hiển thị ở trên</string>

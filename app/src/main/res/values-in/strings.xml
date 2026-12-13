@@ -21,8 +21,6 @@
     <string name="off">Mati</string>
     <string name="minutes_short">%1$d mnt</string>
 
-    <string name="cd_vpn">VPN</string>
-    <string name="cd_network">Jaringan</string>
     <string name="cd_settings">Pengaturan</string>
 
     <string name="menu_open">Buka</string>
@@ -45,7 +43,7 @@
     <string name="item_app">Aplikasi</string>
     <string name="item_app_sub">Luncurkan aplikasi apa pun, buka halaman infonya</string>
     <string name="item_launcher_settings">Pengaturan Launcher</string>
-    <string name="item_launcher_settings_sub">Bahasa, simpan &amp; pulihkan konfigurasi</string>
+    <string name="item_launcher_settings_sub">Bahasa, tombol VPN, simpan &amp; pulihkan</string>
     <string name="item_save_config">Simpan konfigurasi</string>
     <string name="item_save_config_sub">Ekspor pengaturan, kategori, dan tata letak ke file</string>
     <string name="item_load_config">Muat konfigurasi</string>
@@ -55,6 +53,9 @@
     <string name="toast_config_bad">File cadangan tidak valid atau rusak</string>
     <string name="item_android_settings">Pengaturan Android</string>
     <string name="item_android_settings_sub">Buka pengaturan sistem perangkat ini</string>
+    <string name="item_wifi">Wi-Fi</string>
+    <string name="item_bluetooth">Bluetooth</string>
+    <string name="item_vpn">VPN</string>
     <string name="item_sections">Bagian</string>
     <string name="item_sections_sub">Pilih aplikasi per bagian, ganti nama, urutkan ulang</string>
     <string name="item_display">Tampilan</string>
@@ -62,7 +63,7 @@
     <string name="item_wallpaper">Wallpaper</string>
     <string name="item_wallpaper_sub">Warna statis atau foto, atau video hidup</string>
     <string name="item_statusbar">Status bar</string>
-    <string name="item_statusbar_sub">Visibilitas, format jam, aplikasi VPN</string>
+    <string name="item_statusbar_sub">Visibilitas, format jam dan tanggal</string>
     <string name="item_about">Tentang</string>
 
     <string name="section_layout">Tata letak</string>
@@ -132,6 +133,7 @@
     <string name="statusbar_corner">Kelengkungan panel</string>
     <string name="statusbar_corner_dock">Sama seperti dock</string>
     <string name="show_vpn_button">Tampilkan tombol VPN</string>
+    <string name="show_vpn_button_sub">Menambahkan tombol VPN di samping Wi-Fi dan Bluetooth</string>
     <string name="vpn_opens">Tombol VPN membuka</string>
     <string name="vpn_system">Pengaturan VPN sistem</string>
     <string name="vpn_dialog_title">Tombol VPN membuka…</string>
@@ -145,7 +147,7 @@
     <string name="rerun_wizard_sub">Penyiapan launcher default dan tips pertama kali</string>
 
     <string name="wizard_welcome_title">Selamat datang di Couchy Launcher</string>
-    <string name="wizard_welcome_body">Launcher ringan satu layar: aplikasi Anda dikelompokkan berdasarkan bagian, wallpaper Anda sendiri, dan status bar bersih dengan jam, jaringan, dan VPN.</string>
+    <string name="wizard_welcome_body">Launcher ringan satu layar: aplikasi Anda dikelompokkan berdasarkan bagian, wallpaper Anda sendiri, dan status bar bersih dengan jam dan tanggal.</string>
     <string name="wizard_privacy_body">Catatan privasi — tidak ada yang perlu diberikan: Couchy tidak meminta lokasi, mikrofon, dan tidak menjalankan layanan latar belakang. Semua yang dibutuhkan telah diberikan saat instalasi.</string>
     <string name="wizard_home_title">Atur sebagai layar utama</string>
     <string name="wizard_already_default">✓ Selesai — Couchy sudah menjadi launcher default Anda di perangkat ini.</string>
@@ -161,11 +163,11 @@
     <string name="wizard_set_default">Atur sebagai launcher default</string>
     <string name="wizard_no_dialog_hint">Jika tidak ada dialog muncul: Pengaturan Android &gt; Aplikasi &gt; Aplikasi default &gt; Aplikasi utama &gt; Couchy Launcher. Atau cukup tekan tombol Home — Android akan menanyakan launcher mana yang akan digunakan.</string>
     <string name="wizard_vpn_title">Tombol VPN</string>
-    <string name="wizard_vpn_body">Jika Anda menggunakan aplikasi VPN, pilih — tombol VPN di status bar akan membukanya. Lewati dan tombol VPN tetap tersembunyi (Anda dapat mengaktifkannya nanti di Pengaturan › Status bar).</string>
+    <string name="wizard_vpn_body">Jika Anda menggunakan aplikasi VPN, pilih — tombol VPN di bagian atas pengaturan akan membukanya. Lewati dan tombol VPN tetap tersembunyi (Anda dapat mengaktifkannya nanti di Pengaturan › Pengaturan Launcher).</string>
     <string name="wizard_vpn_none">Tidak ada aplikasi VPN terdeteksi di perangkat ini.</string>
     <string name="wizard_vpn_skip">Lewati — sembunyikan tombol VPN</string>
     <string name="wizard_done_title">Semua siap</string>
-    <string name="wizard_tips">Tips:\n• Tahan OK pada aplikasi apa pun untuk opsi — pindahkan, sembunyikan, info aplikasi, paksa berhenti, copot pemasangan\n• Tekan Atas dari baris teratas untuk mengakses VPN, jaringan, jam, dan pengaturan\n• Ikon roda gigi membuka pengaturan launcher: wallpaper, bagian, tampilan, dan lainnya</string>
+    <string name="wizard_tips">Tips:\n• Tahan OK pada aplikasi apa pun untuk opsi — pindahkan, sembunyikan, info aplikasi, paksa berhenti, copot pemasangan\n• Tekan Atas dari baris teratas untuk mengakses jam dan pengaturan\n• Ikon roda gigi membuka pengaturan: Wi-Fi, Bluetooth, wallpaper, bagian, tampilan, dan lainnya</string>
     <string name="wizard_rerun_note">Anda dapat menjalankan wizard ini lagi kapan saja dari Pengaturan &gt; Tentang.</string>
     <string name="wizard_start">Mulai menggunakan Couchy</string>
     <string name="wizard_no_chooser">Perangkat ini tidak memiliki pemilih layar utama — gunakan metode ADB yang ditunjukkan di atas</string>

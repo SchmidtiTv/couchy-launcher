@@ -32,6 +32,7 @@ import androidx.tv.material3.Text
 import com.conreo.couchytv.Actions
 import com.conreo.couchytv.HomeRedirectService
 import com.conreo.couchytv.R
+import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.data.ConfigBackup
 import com.conreo.couchytv.data.ConfigStore
 import com.conreo.couchytv.data.LauncherConfig
@@ -49,6 +50,7 @@ import kotlinx.coroutines.withContext
 internal fun LauncherSettingsSubscreen(
     config: LauncherConfig,
     activeProfileId: String,
+    apps: List<AppEntry>,
     store: ConfigStore,
     onBack: () -> Unit,
     onRerunWizard: () -> Unit,
@@ -132,6 +134,7 @@ internal fun LauncherSettingsSubscreen(
             supportingContent = { Text(stringResource(R.string.item_language_sub)) },
             leadingContent = { Icon(AppIcons.Language, contentDescription = null) },
         )
+        VpnButtonItems(config = config, apps = apps, store = store)
         HomeRedirectItem()
         SettingsItem(
             selected = false,

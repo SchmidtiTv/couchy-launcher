@@ -43,7 +43,7 @@ One screen, remote-driven, for 1080p and 4K TVs. No network requests out of the 
 - **Save & load** your configuration as a versioned JSON file, review before restoring, and undo the last settings change.
 - **18 languages** with a dedicated language picker in Launcher settings.
 - **Adjustable** icon size, spacing, corner roundness, interface scale, dimming, and an optional glass status-bar panel.
-- **Status row** — clock, network state, optional VPN button.
+- **Status row** — clock, date and the settings button. Wi-Fi, Bluetooth and an optional VPN button sit at the top of the settings.
 - **D-pad only** — text entry happens only inside dialogs.
 - **17 languages** (+ English), auto-selected from your system language:
   العربية · Deutsch · Español · Français · हिन्दी · Bahasa Indonesia · Italiano · 日本語 · 한국어 · Nederlands · Polski · Português · Русский · ไทย · Türkçe · Tiếng Việt · 中文.

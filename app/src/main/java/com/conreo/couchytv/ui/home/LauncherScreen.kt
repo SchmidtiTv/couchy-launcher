@@ -142,17 +142,10 @@ fun LauncherApp(rescanTick: Int) {
             Column(Modifier.fillMaxSize().padding(edgeMarginPadding(config.edgeMargin))) {
                 StatusBarSlot(alwaysShown = config.showStatusBar, intro = { introTop }) {
                     StatusBar(
-                        net = net,
                         time = clock.time,
                         date = clock.date,
-                        showVpn = config.showVpnButton,
                         glass = config.statusBarGlass,
                         cornerIndex = config.statusBarCorner,
-                        onVpnClick = {
-                            if (config.vpnApp.isNotEmpty()) Actions.launchApp(context, config.vpnApp)
-                            else Actions.openVpnSettings(context)
-                        },
-                        onNetworkClick = { Actions.openNetworkSettings(context) },
                         onSettingsClick = { showSettings = true },
                     )
                 }

@@ -21,8 +21,6 @@
     <string name="off">끄기</string>
     <string name="minutes_short">%1$d분</string>
 
-    <string name="cd_vpn">VPN</string>
-    <string name="cd_network">네트워크</string>
     <string name="cd_settings">설정</string>
 
     <string name="menu_open">열기</string>
@@ -45,7 +43,7 @@
     <string name="item_app">앱</string>
     <string name="item_app_sub">모든 앱 실행, 정보 페이지 열기</string>
     <string name="item_launcher_settings">런처 설정</string>
-    <string name="item_launcher_settings_sub">언어, 설정 저장 및 복원</string>
+    <string name="item_launcher_settings_sub">언어, VPN 버튼, 저장 및 복원</string>
     <string name="item_save_config">설정 저장</string>
     <string name="item_save_config_sub">설정, 카테고리, 레이아웃을 파일로 내보내기</string>
     <string name="item_load_config">설정 불러오기</string>
@@ -55,6 +53,9 @@
     <string name="toast_config_bad">잘못된 백업 파일</string>
     <string name="item_android_settings">Android 설정</string>
     <string name="item_android_settings_sub">이 기기의 시스템 설정 열기</string>
+    <string name="item_wifi">Wi-Fi</string>
+    <string name="item_bluetooth">블루투스</string>
+    <string name="item_vpn">VPN</string>
     <string name="item_sections">섹션</string>
     <string name="item_sections_sub">섹션별 앱 선택, 이름 변경, 순서 조정</string>
     <string name="item_display">디스플레이</string>
@@ -62,7 +63,7 @@
     <string name="item_wallpaper">배경화면</string>
     <string name="item_wallpaper_sub">정적 색상 또는 사진, 혹은 동영상</string>
     <string name="item_statusbar">상태 표시줄</string>
-    <string name="item_statusbar_sub">표시 여부, 시계 형식, VPN 앱</string>
+    <string name="item_statusbar_sub">표시 여부, 시계 및 날짜 형식</string>
     <string name="item_about">정보</string>
 
     <string name="section_layout">레이아웃</string>
@@ -132,6 +133,7 @@
     <string name="statusbar_corner">패널 둥글기</string>
     <string name="statusbar_corner_dock">독과 동일</string>
     <string name="show_vpn_button">VPN 버튼 표시</string>
+    <string name="show_vpn_button_sub">Wi-Fi와 블루투스 옆에 VPN 버튼 추가</string>
     <string name="vpn_opens">VPN 버튼으로 열기</string>
     <string name="vpn_system">시스템 VPN 설정</string>
     <string name="vpn_dialog_title">VPN 버튼으로 열기…</string>
@@ -145,7 +147,7 @@
     <string name="rerun_wizard_sub">기본 런처 설정 및 첫 실행 팁</string>
 
     <string name="wizard_welcome_title">Couchy Launcher에 오신 것을 환영합니다</string>
-    <string name="wizard_welcome_body">가벼운 단일 화면 런처: 앱을 섹션별로 그룹화하고, 나만의 배경화면, 시계, 네트워크 및 VPN이 있는 깔끔한 상태 표시줄.</string>
+    <string name="wizard_welcome_body">가벼운 단일 화면 런처: 앱을 섹션별로 그룹화하고, 나만의 배경화면, 시계와 날짜가 있는 깔끔한 상태 표시줄.</string>
     <string name="wizard_privacy_body">개인정보 보호 — 허용할 사항 없음: Couchy는 위치, 마이크를 요청하지 않으며 백그라운드 서비스를 실행하지 않습니다. 필요한 모든 것은 설치 시 허용되었습니다.</string>
     <string name="wizard_home_title">홈 화면으로 설정</string>
     <string name="wizard_already_default">✓ 완료 — Couchy가 이미 이 기기의 기본 런처입니다.</string>
@@ -161,11 +163,11 @@
     <string name="wizard_set_default">기본 런처로 설정</string>
     <string name="wizard_no_dialog_hint">대화상자가 나타나지 않으면: Android 설정 &gt; 앱 &gt; 기본 앱 &gt; 홈 앱 &gt; Couchy Launcher. 또는 홈 버튼을 누르기만 하면 Android에서 어떤 런처를 사용할지 물어봅니다.</string>
     <string name="wizard_vpn_title">VPN 버튼</string>
-    <string name="wizard_vpn_body">VPN 앱을 사용하는 경우 선택하세요 — 상태 표시줄의 VPN 버튼이 해당 앱을 엽니다. 건너뛰면 VPN 버튼이 숨겨집니다 (나중에 설정 › 상태 표시줄에서 활성화 가능).</string>
+    <string name="wizard_vpn_body">VPN 앱을 사용하는 경우 선택하세요 — 설정 상단의 VPN 버튼이 해당 앱을 엽니다. 건너뛰면 VPN 버튼이 숨겨집니다 (나중에 설정 › 런처 설정에서 활성화 가능).</string>
     <string name="wizard_vpn_none">이 기기에서 VPN 앱이 감지되지 않았습니다.</string>
     <string name="wizard_vpn_skip">건너뛰기 — VPN 버튼 숨기기</string>
     <string name="wizard_done_title">모두 준비되었습니다</string>
-    <string name="wizard_tips">팁:\n• 앱에서 OK를 길게 누르면 옵션 — 이동, 숨기기, 앱 정보, 강제 중지, 삭제\n• 맨 위 행에서 위 키를 누르면 VPN, 네트워크, 시계 및 설정에 접근\n• 기어 아이콘으로 런처 설정 열기: 배경화면, 섹션, 디스플레이 등</string>
+    <string name="wizard_tips">팁:\n• 앱에서 OK를 길게 누르면 옵션 — 이동, 숨기기, 앱 정보, 강제 중지, 삭제\n• 맨 위 행에서 위 키를 누르면 시계 및 설정에 접근\n• 기어 아이콘으로 설정 열기: Wi-Fi, 블루투스, 배경화면, 섹션, 디스플레이 등</string>
     <string name="wizard_rerun_note">이 마법사는 설정 &gt; 정보에서 언제든지 다시 실행할 수 있습니다.</string>
     <string name="wizard_start">Couchy 사용 시작</string>
     <string name="wizard_no_chooser">이 기기에는 홈 선택기가 없습니다 — 위에 표시된 ADB 방법을 사용하세요</string>
