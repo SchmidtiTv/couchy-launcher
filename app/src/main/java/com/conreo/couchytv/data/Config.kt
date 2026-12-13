@@ -69,8 +69,8 @@ data class LauncherConfig(
     /** index into DATE_FORMATS; 0 = no date shown */
     val dateFormat: Int = 0,
     // ----- display options -----
-    /** wallpaper dimming: 0 = top & bottom, 1 = top, 2 = bottom, 3 = full, 4 = off */
-    val scrimMode: Int = 1, // Top
+    /** wallpaper dimming: one of the SCRIM_* modes */
+    val scrimMode: Int = SCRIM_TOP,
     val showCategoryNames: Boolean = true,
     val showAppLabels: Boolean = true,
     /** spacing step 0..4 (see GAP_SIZES) */
@@ -92,6 +92,12 @@ data class LauncherConfig(
 const val LAYOUT_CAROUSEL = 0
 const val LAYOUT_GRID = 1
 const val LAYOUT_DOCK = 2
+
+const val SCRIM_TOP_BOTTOM = 0
+const val SCRIM_TOP = 1
+const val SCRIM_BOTTOM = 2
+const val SCRIM_FULL = 3
+const val SCRIM_OFF = 4
 
 /** Status bar date formats (SimpleDateFormat patterns); index 0 = off. */
 val DATE_FORMATS = listOf("", "EEE d", "EEE d MMM", "d MMM yyyy", "dd/MM", "MM/dd", "yyyy-MM-dd")

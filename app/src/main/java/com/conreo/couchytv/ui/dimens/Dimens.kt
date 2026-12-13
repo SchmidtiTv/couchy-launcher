@@ -12,42 +12,28 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** Icon size steps (card width) — 5 levels for fine control. */
 val ICON_SIZES = listOf(120.dp, 150.dp, 190.dp, 230.dp, 270.dp)
 
-/** Spacing steps between cards — 5 levels. */
 val GAP_SIZES = listOf(4.dp, 10.dp, 16.dp, 24.dp, 32.dp)
-/** Video wallpaper playback speeds (index stored in config.videoSpeed). */
+
 val VIDEO_SPEEDS = listOf(0.25f, 0.5f, 0.75f, 1f)
-/** Icon corner roundness steps (index stored in config.cornerRadius). */
+
 val CORNER_RADII = listOf(0.dp, 4.dp, 10.dp, 18.dp, 28.dp)
 
-/** Corner radius of the dock's glass panel: a bit rounder than the icons it holds. */
 fun dockPanelRadius(iconCorner: Dp): Dp = iconCorner + 14.dp
 
-/** Corner radius of the status pill (config.statusBarCorner): 0 mirrors the
- *  dock panel, 1..5 pick a fixed step from [CORNER_RADII]. */
 fun statusPillRadius(index: Int, iconCorner: Dp): Dp =
     if (index <= 0) dockPanelRadius(iconCorner)
     else CORNER_RADII[(index - 1).coerceIn(0, CORNER_RADII.size - 1)]
-/** Manual whole-UI scale steps (config.uiScale 1..5). <1 = more compact. */
+
 val UI_SCALES = listOf(0.75f, 0.9f, 1.0f, 1.15f, 1.3f)
 
-/** The effective UI scale: 0 = Auto (compact high-DPI TVs down to ~1200dp of
- *  width so every device reads the same, never enlarging roomy ones); 1..5 pick
- *  a fixed value from [UI_SCALES]. */
 fun uiScaleFactor(index: Int, screenWidthDp: Int): Float =
     if (index <= 0) (screenWidthDp / 1200f).coerceIn(0.6f, 1.0f)
     else UI_SCALES[(index - 1).coerceIn(0, UI_SCALES.size - 1)]
 
-/** Screen edge margin steps (config.edgeMargin 0..5): share of the screen kept
- *  free on every side. TVs that overscan crop a percentage of the picture, so
- *  the margin is a percentage too: left/right of the width, top/bottom of the
- *  height. */
 val EDGE_MARGINS = listOf(0f, 0.01f, 0.02f, 0.03f, 0.04f, 0.05f)
 
-/** Padding that keeps UI inside the part of the screen the TV actually shows.
- *  Reads the (scaled) Configuration, so it matches the current [ScaledUi]. */
 @Composable
 fun edgeMarginPadding(index: Int): PaddingValues {
     val cfg = LocalConfiguration.current
@@ -57,20 +43,13 @@ fun edgeMarginPadding(index: Int): PaddingValues {
     )
 }
 
-/** The edge margin on one side, for a screen extent of [extentDp]. */
 fun edgeMargin(index: Int, extentDp: Int): Dp =
     (extentDp * EDGE_MARGINS[index.coerceIn(0, EDGE_MARGINS.size - 1)]).dp
 
-/** Screen width in dp as seen inside [ScaledUi] at [scale]. */
 fun scaledWidthDp(widthDp: Int, scale: Float): Int = (widthDp / scale).toInt()
 
-/** Global text boost (sp only, not dp): 1 = off. Raise to enlarge every label
- *  without touching icons or layout. */
 const val FONT_BOOST = 1f
 
-/** Renders [content] at [scale]× the device density — one knob shrinks/grows
- *  every dp and sp uniformly (icons, text, settings, wizard). Also rescales the
- *  Configuration so width-derived layout (dock/grid columns) stays correct. */
 @Composable
 fun ScaledUi(scale: Float, content: @Composable () -> Unit) {
     val base = LocalDensity.current
@@ -88,16 +67,9 @@ fun ScaledUi(scale: Float, content: @Composable () -> Unit) {
         LocalConfiguration provides scaledCfg,
     ) { content() }
 }
-// compositionLocalOf (not static): roundness changes at runtime and must
-// recompose every reader, including those inside subcompositions like the
-// dock's BoxWithConstraints (its 2nd-row peek) — static wouldn't reach them.
+
 val LocalCornerRadius = compositionLocalOf { 10.dp }
 
-/**
- * How many full-size cards fit in [available] width, and the spacing to use.
- * Icons NEVER shrink: if the requested gap doesn't fit, the gap is squeezed
- * instead so every icon keeps its exact size.
- */
 fun fitRow(available: Dp, cardWidth: Dp, gap: Dp): Pair<Int, Dp> {
     val cols = (((available + gap) / (cardWidth + gap)).toInt()).coerceAtLeast(1)
     val leftover = available - cardWidth * cols

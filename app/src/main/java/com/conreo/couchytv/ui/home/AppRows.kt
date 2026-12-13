@@ -37,8 +37,6 @@ import com.conreo.couchytv.ui.AppCard
 import com.conreo.couchytv.ui.dimens.fitRow
 import kotlin.math.hypot
 
-/* --------------------- carousel: fixed selection --------------------- */
-
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun CarouselSection(
@@ -53,11 +51,6 @@ internal fun CarouselSection(
     onMenu: (AppEntry) -> Unit,
 ) {
     val state = rememberLazyListState()
-    // Pivot scrolling done RIGHT: instead of letting the default
-    // bring-into-view scroll minimally and then re-pinning by hand (two
-    // fighting animations = the janky feel), we replace the scroll spec so
-    // the ONLY scroll that ever happens places the focused card at the
-    // fixed pivot (the 44dp start padding) in one smooth motion.
     val padPx = with(LocalDensity.current) { 44.dp.toPx() }
     val pivotSpec = rememberPivotSpec(padPx)
     CompositionLocalProvider(
@@ -87,7 +80,6 @@ internal fun CarouselSection(
     }
 }
 
-/** Scroll spec that always scrolls the focused item to [pivotPx] from the start. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun rememberPivotSpec(pivotPx: Float): BringIntoViewSpec = remember(pivotPx) {
@@ -97,16 +89,11 @@ internal fun rememberPivotSpec(pivotPx: Float): BringIntoViewSpec = remember(piv
     }
 }
 
-/* ------------------- grid: everything on screen ------------------- */
-
 private val GridMargin = 44.dp
 
-/** Grid columns for a content area [contentWidth] wide. */
 internal fun gridColumns(contentWidth: Dp, cardWidth: Dp, gap: Dp): Int =
     fitRow(contentWidth - GridMargin * 2, cardWidth, gap).first
 
-/** Columns are derived from the available width, card size and spacing —
- *  a row can never overflow, so the last icon is never squeezed. */
 @Composable
 internal fun GridSection(
     catApps: List<AppEntry>,
@@ -125,17 +112,11 @@ internal fun GridSection(
         Modifier.fillMaxWidth().padding(horizontal = GridMargin, vertical = 8.dp),
         contentAlignment = Alignment.TopStart,
     ) {
-        // fitRow only decides how MANY columns fit; the gap is then expanded so the
-        // row fills the width exactly — left margin == right margin (both 44dp) for
-        // any icon size / spacing, and every section lines up column-for-column.
         val width = contentWidth - GridMargin * 2
         val cols = gridColumns(contentWidth, cardWidth, gap)
         val gapUsed = if (cols > 1) (width - cardWidth * cols) / (cols - 1) else 0.dp
         val blockWidth = cardWidth * cols + gapUsed * (cols - 1)
         val rows = catApps.chunked(cols)
-        // Launch entrance: icons bloom out from the section's centre — the middle
-        // tiles pop first (scale + fade), outer ones stagger by distance. One-shot
-        // via `intro`; sections composed later (scroll) start settled, no replay.
         val centerR = (rows.size - 1) / 2f
         val centerC = (cols - 1) / 2f
         val maxDist = hypot(centerC.toDouble(), centerR.toDouble())
