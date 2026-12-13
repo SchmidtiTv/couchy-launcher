@@ -222,4 +222,9 @@
     <string name="profile_copy_notice">Starts as a copy of this profile. Select it from the list when ready.</string>
     <string name="profile_easy">Easy view: larger icons, labels and wider spacing</string>
     <string name="profile_delete">Delete profile</string>
+
+    <!-- Home button redirect (accessibility service) -->
+    <string name="home_redirect">Open Couchy with Home</string>
+    <string name="home_redirect_sub">For Google TV, which ignores the default home app. Turn on Couchy Launcher in Accessibility.</string>
+    <string name="home_redirect_service_desc">Opens Couchy whenever the Home button shows the built-in Google TV home screen. Only notices which screen opens; reads no screen content and collects no data.</string>
 </resources>

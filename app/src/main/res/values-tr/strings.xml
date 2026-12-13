@@ -205,4 +205,9 @@
     <string name="profile_copy_notice">Geçerli profilin kopyasıyla başlar. Hazır olduğunda listeden seçin.</string>
     <string name="profile_easy">Kolay görünüm: büyük simgeler, etiketler ve geniş aralıklar</string>
     <string name="profile_delete">Profili sil</string>
+
+    <!-- Home button redirect (accessibility service) -->
+    <string name="home_redirect">Ana Sayfa tuşuyla Couchy\'yi aç</string>
+    <string name="home_redirect_sub">Varsayılan ana ekran uygulamasını yok sayan Google TV için. Erişilebilirlik bölümünde Couchy Launcher\'ı açın.</string>
+    <string name="home_redirect_service_desc">Ana Sayfa tuşu yerleşik Google TV ana ekranını gösterdiğinde Couchy\'yi açar. Yalnızca hangi ekranın açıldığını algılar; ekran içeriğini okumaz ve veri toplamaz.</string>
 </resources>

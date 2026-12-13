@@ -205,4 +205,9 @@
     <string name="profile_copy_notice">เริ่มจากสำเนาโปรไฟล์ปัจจุบัน เมื่อพร้อมแล้วให้เลือกจากรายการ</string>
     <string name="profile_easy">มุมมองง่าย: ไอคอนใหญ่ ชื่อแอป และระยะห่างมากขึ้น</string>
     <string name="profile_delete">ลบโปรไฟล์</string>
+
+    <!-- Home button redirect (accessibility service) -->
+    <string name="home_redirect">เปิด Couchy ด้วยปุ่มโฮม</string>
+    <string name="home_redirect_sub">สำหรับ Google TV ที่ไม่สนใจแอปหน้าหลักเริ่มต้น เปิด Couchy Launcher ในการช่วยเหลือพิเศษ</string>
+    <string name="home_redirect_service_desc">เปิด Couchy ทุกครั้งที่ปุ่มโฮมแสดงหน้าหลักในตัวของ Google TV ตรวจจับเพียงว่าหน้าจอใดเปิดขึ้น ไม่อ่านเนื้อหาบนหน้าจอและไม่เก็บข้อมูลใดๆ</string>
 </resources>

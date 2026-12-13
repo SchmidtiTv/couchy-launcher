@@ -205,4 +205,9 @@
     <string name="profile_copy_notice">Copia o perfil atual. Selecione-o na lista quando estiver pronto.</string>
     <string name="profile_easy">Vista simples: ícones maiores, legendas e mais espaço</string>
     <string name="profile_delete">Eliminar perfil</string>
+
+    <!-- Home button redirect (accessibility service) -->
+    <string name="home_redirect">Abrir o Couchy com Início</string>
+    <string name="home_redirect_sub">Para o Google TV, que ignora o app de início padrão. Ative o Couchy Launcher em Acessibilidade.</string>
+    <string name="home_redirect_service_desc">Abre o Couchy sempre que o botão Início mostra a tela inicial integrada do Google TV. Só detecta qual tela é aberta; não lê o conteúdo da tela nem coleta dados.</string>
 </resources>

@@ -205,4 +205,9 @@
     <string name="profile_copy_notice">現在の設定をコピーします。準備できたら一覧から選択してください。</string>
     <string name="profile_easy">かんたん表示：大きなアイコン、ラベル、広い間隔</string>
     <string name="profile_delete">プロフィールを削除</string>
+
+    <!-- Home button redirect (accessibility service) -->
+    <string name="home_redirect">ホームボタンでCouchyを開く</string>
+    <string name="home_redirect_sub">既定のホームアプリを無視するGoogle TV向け。ユーザー補助でCouchy Launcherをオンにしてください。</string>
+    <string name="home_redirect_service_desc">ホームボタンでGoogle TV標準のホーム画面が表示されたときにCouchyを開きます。開いた画面の種類のみを検出し、画面の内容は読み取らず、データも収集しません。</string>
 </resources>

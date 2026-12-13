@@ -205,4 +205,9 @@
     <string name="profile_copy_notice">Menyalin profil saat ini. Pilih dari daftar setelah siap.</string>
     <string name="profile_easy">Tampilan mudah: ikon besar, label, dan jarak lebih lebar</string>
     <string name="profile_delete">Hapus profil</string>
+
+    <!-- Home button redirect (accessibility service) -->
+    <string name="home_redirect">Buka Couchy dengan tombol Beranda</string>
+    <string name="home_redirect_sub">Untuk Google TV, yang mengabaikan aplikasi layar utama default. Aktifkan Couchy Launcher di Aksesibilitas.</string>
+    <string name="home_redirect_service_desc">Membuka Couchy setiap kali tombol Beranda menampilkan layar utama bawaan Google TV. Hanya mendeteksi layar mana yang terbuka; tidak membaca konten layar dan tidak mengumpulkan data.</string>
 </resources>
