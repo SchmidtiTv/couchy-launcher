@@ -81,6 +81,10 @@ import com.conreo.couchytv.data.DATE_FORMATS
 import com.conreo.couchytv.data.LAYOUT_DOCK
 import com.conreo.couchytv.data.LAYOUT_GRID
 import com.conreo.couchytv.data.LauncherConfig
+import com.conreo.couchytv.ui.dimens.EDGE_MARGINS
+import com.conreo.couchytv.ui.dimens.ScaledUi
+import com.conreo.couchytv.ui.dimens.edgeMarginPadding
+import com.conreo.couchytv.ui.dimens.uiScaleFactor
 import kotlinx.coroutines.Dispatchers
 import androidx.compose.runtime.withFrameNanos
 import kotlinx.coroutines.launch

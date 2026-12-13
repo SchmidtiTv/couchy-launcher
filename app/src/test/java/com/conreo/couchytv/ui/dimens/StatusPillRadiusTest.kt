@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui
+package com.conreo.couchytv.ui.dimens
 
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals

@@ -1,30 +1,22 @@
-package com.conreo.couchytv.ui
+package com.conreo.couchytv.ui.home
 
-import android.graphics.BitmapFactory
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -32,20 +24,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -53,13 +42,12 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
@@ -68,7 +56,6 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
@@ -83,136 +70,45 @@ import com.conreo.couchytv.data.AppRepository
 import com.conreo.couchytv.data.ConfigStore
 import com.conreo.couchytv.data.LAYOUT_DOCK
 import com.conreo.couchytv.data.LAYOUT_GRID
-import com.conreo.couchytv.data.LauncherConfig
 import com.conreo.couchytv.data.NetStatus
 import com.conreo.couchytv.data.networkStatusFlow
+import com.conreo.couchytv.ui.ACCENTS
+import com.conreo.couchytv.ui.AppContextMenu
+import com.conreo.couchytv.ui.LiteTvTheme
+import com.conreo.couchytv.ui.SettingsSheet
+import com.conreo.couchytv.ui.SetupWizard
+import com.conreo.couchytv.ui.StatusBar
+import com.conreo.couchytv.ui.WALLPAPERS
+import com.conreo.couchytv.ui.brush
+import com.conreo.couchytv.ui.dimens.CORNER_RADII
+import com.conreo.couchytv.ui.dimens.GAP_SIZES
+import com.conreo.couchytv.ui.dimens.ICON_SIZES
+import com.conreo.couchytv.ui.dimens.LocalCornerRadius
+import com.conreo.couchytv.ui.dimens.ScaledUi
+import com.conreo.couchytv.ui.dimens.VIDEO_SPEEDS
+import com.conreo.couchytv.ui.dimens.edgeMarginPadding
+import com.conreo.couchytv.ui.dimens.fitRow
+import com.conreo.couchytv.ui.dimens.uiScaleFactor
+import com.conreo.couchytv.ui.wallpaper.EXPANDED_DIM
+import com.conreo.couchytv.ui.wallpaper.EXPANDED_DIM_ARGB
+import com.conreo.couchytv.ui.wallpaper.OVERLAY_HIDDEN
+import com.conreo.couchytv.ui.wallpaper.OVERLAY_OPAQUE
+import com.conreo.couchytv.ui.wallpaper.ScrimBottom
+import com.conreo.couchytv.ui.wallpaper.ScrimFull
+import com.conreo.couchytv.ui.wallpaper.ScrimTop
+import com.conreo.couchytv.ui.wallpaper.ScrimTopBottom
+import com.conreo.couchytv.ui.wallpaper.VideoWallpaper
+import com.conreo.couchytv.ui.wallpaper.decodeDownsampled
+import com.conreo.couchytv.ui.wallpaper.drawCropped
+import com.conreo.couchytv.ui.wallpaper.trustAllHttpClient
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-
-/** Icon size steps (card width) — 5 levels for fine control. */
-val ICON_SIZES = listOf(120.dp, 150.dp, 190.dp, 230.dp, 270.dp)
-
-/** Allocated ONCE — recomposition never rebuilds the scrim brushes. */
-// Full: darkens the whole wallpaper evenly.
-private val ScrimFull = Brush.verticalGradient(
-    listOf(
-        Color.Black.copy(alpha = 0.55f),
-        Color.Black.copy(alpha = 0.25f),
-        Color.Black.copy(alpha = 0.45f),
-    )
-)
-// Top & bottom: dark bands only where the status bar and dock/labels sit; the
-// middle of the wallpaper stays fully clear (video/aerials keep their punch).
-private val ScrimTopBottom = Brush.verticalGradient(
-    0.0f to Color.Black.copy(alpha = 0.6f),
-    0.16f to Color.Black.copy(alpha = 0f),
-    0.82f to Color.Black.copy(alpha = 0f),
-    1.0f to Color.Black.copy(alpha = 0.5f),
-)
-// Top only — dark band under the status bar, rest clear.
-private val ScrimTop = Brush.verticalGradient(
-    0.0f to Color.Black.copy(alpha = 0.6f),
-    0.20f to Color.Black.copy(alpha = 0f),
-    1.0f to Color.Black.copy(alpha = 0f),
-)
-// Bottom only — dark band under the dock/labels, rest clear.
-private val ScrimBottom = Brush.verticalGradient(
-    0.0f to Color.Black.copy(alpha = 0f),
-    0.80f to Color.Black.copy(alpha = 0f),
-    1.0f to Color.Black.copy(alpha = 0.5f),
-)
-/** Spacing steps between cards — 5 levels. */
-val GAP_SIZES = listOf(4.dp, 10.dp, 16.dp, 24.dp, 32.dp)
-/** Video wallpaper playback speeds (index stored in config.videoSpeed). */
-val VIDEO_SPEEDS = listOf(0.25f, 0.5f, 0.75f, 1f)
-/** Icon corner roundness steps (index stored in config.cornerRadius). */
-val CORNER_RADII = listOf(0.dp, 4.dp, 10.dp, 18.dp, 28.dp)
-
-/** Corner radius of the dock's glass panel: a bit rounder than the icons it holds. */
-fun dockPanelRadius(iconCorner: Dp): Dp = iconCorner + 14.dp
-
-/** Corner radius of the status pill (config.statusBarCorner): 0 mirrors the
- *  dock panel, 1..5 pick a fixed step from [CORNER_RADII]. */
-fun statusPillRadius(index: Int, iconCorner: Dp): Dp =
-    if (index <= 0) dockPanelRadius(iconCorner)
-    else CORNER_RADII[(index - 1).coerceIn(0, CORNER_RADII.size - 1)]
-/** Manual whole-UI scale steps (config.uiScale 1..5). <1 = more compact. */
-val UI_SCALES = listOf(0.75f, 0.9f, 1.0f, 1.15f, 1.3f)
-
-/** The effective UI scale: 0 = Auto (compact high-DPI TVs down to ~1200dp of
- *  width so every device reads the same, never enlarging roomy ones); 1..5 pick
- *  a fixed value from [UI_SCALES]. */
-fun uiScaleFactor(index: Int, screenWidthDp: Int): Float =
-    if (index <= 0) (screenWidthDp / 1200f).coerceIn(0.6f, 1.0f)
-    else UI_SCALES[(index - 1).coerceIn(0, UI_SCALES.size - 1)]
-
-/** Screen edge margin steps (config.edgeMargin 0..5): share of the screen kept
- *  free on every side. TVs that overscan crop a percentage of the picture, so
- *  the margin is a percentage too: left/right of the width, top/bottom of the
- *  height. */
-val EDGE_MARGINS = listOf(0f, 0.01f, 0.02f, 0.03f, 0.04f, 0.05f)
-
-/** Padding that keeps UI inside the part of the screen the TV actually shows.
- *  Reads the (scaled) Configuration, so it matches the current [ScaledUi]. */
-@Composable
-fun edgeMarginPadding(index: Int): androidx.compose.foundation.layout.PaddingValues {
-    val share = EDGE_MARGINS[index.coerceIn(0, EDGE_MARGINS.size - 1)]
-    val cfg = androidx.compose.ui.platform.LocalConfiguration.current
-    val h = (cfg.screenWidthDp * share).dp
-    val v = (cfg.screenHeightDp * share).dp
-    return androidx.compose.foundation.layout.PaddingValues(horizontal = h, vertical = v)
-}
-
-/** Global text boost (sp only, not dp): 1 = off. Raise to enlarge every label
- *  without touching icons or layout. */
-const val FONT_BOOST = 1f
-
-/** Renders [content] at [scale]× the device density — one knob shrinks/grows
- *  every dp and sp uniformly (icons, text, settings, wizard). Also rescales the
- *  Configuration so width-derived layout (dock/grid columns) stays correct. */
-@Composable
-fun ScaledUi(scale: Float, content: @Composable () -> Unit) {
-    val base = androidx.compose.ui.platform.LocalDensity.current
-    val cfg = androidx.compose.ui.platform.LocalConfiguration.current
-    val scaledCfg = remember(cfg, scale) {
-        android.content.res.Configuration(cfg).apply {
-            screenWidthDp = (cfg.screenWidthDp / scale).toInt()
-            screenHeightDp = (cfg.screenHeightDp / scale).toInt()
-            smallestScreenWidthDp = (cfg.smallestScreenWidthDp / scale).toInt()
-        }
-    }
-    androidx.compose.runtime.CompositionLocalProvider(
-        androidx.compose.ui.platform.LocalDensity provides
-            androidx.compose.ui.unit.Density(base.density * scale, base.fontScale * FONT_BOOST),
-        androidx.compose.ui.platform.LocalConfiguration provides scaledCfg,
-    ) { content() }
-}
-// compositionLocalOf (not static): roundness changes at runtime and must
-// recompose every reader, including those inside subcompositions like the
-// dock's BoxWithConstraints (its 2nd-row peek) — static wouldn't reach them.
-val LocalCornerRadius = androidx.compose.runtime.compositionLocalOf { 10.dp }
-
-/**
- * How many full-size cards fit in [available] width, and the spacing to use.
- * Icons NEVER shrink: if the requested gap doesn't fit, the gap is squeezed
- * instead so every icon keeps its exact size.
- */
-fun fitRow(available: Dp, cardWidth: Dp, gap: Dp): Pair<Int, Dp> {
-    val cols = (((available + gap) / (cardWidth + gap)).toInt()).coerceAtLeast(1)
-    val leftover = available - cardWidth * cols
-    val used = if (cols > 1 && leftover > 0.dp) {
-        val spread = leftover / (cols - 1)
-        if (spread < gap) spread else gap
-    } else 0.dp
-    return cols to used
-}
 
 /** Unwrap a (possibly wrapped) Context to its host Activity, or null. */
 private fun android.content.Context.findActivity(): android.app.Activity? {
@@ -999,638 +895,6 @@ fun LauncherApp(rescanTick: Int) {
     }
 }
 
-/* --------------------- carousel: fixed selection --------------------- */
-
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
-@Composable
-private fun CarouselSection(
-    catApps: List<AppEntry>,
-    config: LauncherConfig,
-    accent: Color,
-    movePkg: String?,
-    moveFocus: FocusRequester,
-    cardWidth: Dp,
-    gap: Dp,
-    onLaunch: (AppEntry) -> Unit,
-    onMenu: (AppEntry) -> Unit,
-) {
-    val state = rememberLazyListState()
-    // Pivot scrolling done RIGHT: instead of letting the default
-    // bring-into-view scroll minimally and then re-pinning by hand (two
-    // fighting animations = the janky feel), we replace the scroll spec so
-    // the ONLY scroll that ever happens places the focused card at the
-    // fixed pivot (the 44dp start padding) in one smooth motion.
-    val padPx = with(androidx.compose.ui.platform.LocalDensity.current) { 44.dp.toPx() }
-    val pivotSpec = remember(padPx) {
-        object : androidx.compose.foundation.gestures.BringIntoViewSpec {
-            override fun calculateScrollDistance(
-                offset: Float,
-                size: Float,
-                containerSize: Float,
-            ): Float = offset - padPx
-        }
-    }
-    androidx.compose.runtime.CompositionLocalProvider(
-        androidx.compose.foundation.gestures.LocalBringIntoViewSpec provides pivotSpec
-    ) {
-        LazyRow(
-            state = state,
-            contentPadding = PaddingValues(horizontal = 44.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(gap),
-        ) {
-            items(catApps.size, key = { catApps[it].pkg }) { i ->
-                val app = catApps[i]
-                val moving = app.pkg == movePkg
-                AppCard(
-                    app = app,
-                    isMoving = moving,
-                    isHidden = app.pkg in config.hidden,
-                    accent = accent,
-                    cardWidth = cardWidth,
-                    showLabel = config.showAppLabels,
-                    modifier = if (moving) Modifier.focusRequester(moveFocus) else Modifier,
-                    onLaunch = { onLaunch(app) },
-                    onLongPress = { onMenu(app) },
-                )
-            }
-        }
-    }
-}
-
-/* ------------------- grid: everything on screen ------------------- */
-
-/** Columns are derived from the available width, card size and spacing —
- *  a row can never overflow, so the last icon is never squeezed. */
-@Composable
-private fun GridSection(
-    catApps: List<AppEntry>,
-    config: LauncherConfig,
-    accent: Color,
-    movePkg: String?,
-    moveFocus: FocusRequester,
-    cardWidth: Dp,
-    gap: Dp,
-    intro: Boolean,
-    onLaunch: (AppEntry) -> Unit,
-    onMenu: (AppEntry) -> Unit,
-) {
-    BoxWithConstraints(
-        Modifier.fillMaxWidth().padding(horizontal = 44.dp, vertical = 8.dp),
-        contentAlignment = Alignment.TopStart,
-    ) {
-        // fitRow only decides how MANY columns fit; the gap is then expanded so the
-        // row fills the width exactly — left margin == right margin (both 44dp) for
-        // any icon size / spacing, and every section lines up column-for-column.
-        val (cols, _) = fitRow(maxWidth, cardWidth, gap)
-        val gapUsed = if (cols > 1) (maxWidth - cardWidth * cols) / (cols - 1) else 0.dp
-        val blockWidth = cardWidth * cols + gapUsed * (cols - 1)
-        val rows = catApps.chunked(cols)
-        // Launch entrance: icons bloom out from the section's centre — the middle
-        // tiles pop first (scale + fade), outer ones stagger by distance. One-shot
-        // via `intro`; sections composed later (scroll) start settled, no replay.
-        val centerR = (rows.size - 1) / 2f
-        val centerC = (cols - 1) / 2f
-        val maxDist = kotlin.math.hypot(centerC.toDouble(), centerR.toDouble())
-            .toFloat().coerceAtLeast(1f)
-        Column(
-            Modifier.width(blockWidth),
-            verticalArrangement = Arrangement.spacedBy(gap),
-        ) {
-            rows.forEachIndexed { r, rowApps ->
-                Row(horizontalArrangement = Arrangement.spacedBy(gapUsed)) {
-                    rowApps.forEachIndexed { c, app ->
-                        val moving = app.pkg == movePkg
-                        val dist = kotlin.math.hypot((c - centerC).toDouble(), (r - centerR).toDouble()).toFloat()
-                        val bloom by animateFloatAsState(
-                            targetValue = if (intro) 1f else 0f,
-                            animationSpec = tween(
-                                durationMillis = 300,
-                                delayMillis = (dist / maxDist * 240f).toInt(),
-                                easing = FastOutSlowInEasing,
-                            ),
-                            label = "bloom",
-                        )
-                        AppCard(
-                            app = app,
-                            isMoving = moving,
-                            isHidden = app.pkg in config.hidden,
-                            accent = accent,
-                            cardWidth = cardWidth,
-                            showLabel = config.showAppLabels,
-                            modifier = (if (moving) Modifier.focusRequester(moveFocus) else Modifier)
-                                .graphicsLayer {
-                                    alpha = bloom
-                                    val s = 0.8f + 0.2f * bloom
-                                    scaleX = s
-                                    scaleY = s
-                                },
-                            onLaunch = { onLaunch(app) },
-                            onLongPress = { onMenu(app) },
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-/* ----- dock: floating glass panel with one row; Down = full grid over blurred bg ----- */
-
-@Composable
-private fun DockArea(
-    modifier: Modifier,
-    apps: List<AppEntry>,
-    config: LauncherConfig,
-    accent: Color,
-    movePkg: String?,
-    moveFocus: FocusRequester,
-    cardWidth: Dp,
-    gap: Dp,
-    intro: Boolean,
-    expanded: Boolean,
-    onExpandChange: (Boolean) -> Unit,
-    onLaunch: (AppEntry) -> Unit,
-    onMenu: (AppEntry) -> Unit,
-) {
-    val dockFocus = remember { FocusRequester() }
-    val gridFocus = remember { FocusRequester() }
-    // Back closes the open grid (returns to the dock); when closed it falls
-    // through to the activity's no-op, so Back never exits the home screen.
-    androidx.activity.compose.BackHandler(enabled = expanded) { onExpandChange(false) }
-    // Which dock column the user pressed Down from, so the grid opens focused on
-    // that column of the 2nd row — pressing Down moves down, not back to icon #1.
-    var expandFromCol by remember { mutableIntStateOf(0) }
-    // Not gated on `intro`: the dock is composed (near-invisible) before the
-    // entrance, so focusing it now moves the one-time cost of the first focus
-    // (tv-material scale/glow/border setup, ~170ms cold on a Chromecast HD)
-    // into the pre-intro pause instead of the first animation frame.
-    LaunchedEffect(expanded) {
-        // Claim focus over the first few frames (not after a delay): otherwise the
-        // focus, briefly orphaned when the old row's node leaves, snaps to the first
-        // focusable — the status-bar VPN icon — and flashes selected before we grab it.
-        val target = if (expanded) gridFocus else dockFocus
-        repeat(4) {
-            withFrameNanos {}
-            runCatching { target.requestFocus() }
-        }
-    }
-
-    // Size + spacing define how many icons the dock holds; the SAME count
-    // becomes the grid's columns when unfolded, and both states are centered
-    // with the same column math — so icons never shift horizontally.
-    BoxWithConstraints(modifier) {
-        val panelInnerPadding = 18.dp
-        val available = maxWidth - 80.dp - panelInnerPadding * 2
-        val (cols, gapUsed) = fitRow(available, cardWidth, gap)
-        val cardHeight = cardWidth * 9f / 16f
-        val rows = apps.chunked(cols)
-        // The grid opens focused on row 0, same column as the dock icon we came
-        // from (row 0 is those same icons) — focus stays put, it doesn't jump down.
-        val targetRow = 0
-        val targetCol = expandFromCol.coerceIn(0, (rows.getOrNull(targetRow)?.size ?: 1) - 1)
-        // Fixed block width shared by every row: complete rows are centered,
-        // and a partial LAST row stays left-aligned with the columns above.
-        val blockWidth = cardWidth * cols + gapUsed * (cols - 1)
-        val peekH = cardHeight * 0.22f
-        // Distance between the grid's row-0 spot (top, 24dp pad) and the dock's
-        // row-0 spot (bottom): the grid slides straight out of / back into the
-        // dock icons, so the same icons read as one set rising and sinking.
-        val dockRisePx = with(androidx.compose.ui.platform.LocalDensity.current) {
-            (maxHeight - peekH - cardHeight - 52.dp).toPx()
-        }.toInt().coerceAtLeast(0)
-        // Row spacing morphs from a wide "dock" gap down to the tight grid gap as
-        // it opens (rows start far apart, like the dock, then draw together), and
-        // back out on close.
-        // Launch entrance. The dock is composed — and drawn once, near-invisible
-        // (see introFade) — from the very first frame, so building the cards,
-        // uploading textures and compiling GPU shaders all happen during the
-        // pre-intro pause instead of stalling the first animation frames.
-        val panelIntro by animateFloatAsState(
-            targetValue = if (intro) 1f else 0f,
-            animationSpec = tween(340, easing = FastOutSlowInEasing),
-            label = "panelIntro",
-        )
-        val iconsIntro by animateFloatAsState(
-            targetValue = if (intro) 1f else 0f,
-            animationSpec = tween(200, delayMillis = 220),
-            label = "iconsIntro",
-        )
-        val rowGap by animateDpAsState(
-            targetValue = if (expanded) gap else gap + cardHeight * 0.35f,
-            animationSpec = tween(340, easing = FastOutSlowInEasing),
-            label = "rowGap",
-        )
-
-        Column(Modifier.fillMaxSize()) {
-            Spacer(Modifier.weight(1f))
-            // Glass panel + row-0 icons, DISSOCIATED so they animate apart: the
-            // frosted panel slides DOWN and fades out; the icons fade and drift
-            // UP (toward the grid), while the grid rises them into position.
-            Box(
-                Modifier.fillMaxWidth().padding(bottom = 10.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                DockGlassPanel(
-                    visible = !expanded,
-                    panelIntro = { panelIntro },
-                    iconsIntro = { iconsIntro },
-                    rowApps = rows.firstOrNull().orEmpty(),
-                    config = config,
-                    accent = accent,
-                    movePkg = movePkg,
-                    moveFocus = moveFocus,
-                    dockFocus = dockFocus,
-                    cardWidth = cardWidth,
-                    gapUsed = gapUsed,
-                    innerPadding = panelInnerPadding,
-                    onExpandFrom = { i -> expandFromCol = i; onExpandChange(true) },
-                    onLaunch = onLaunch,
-                    onMenu = onMenu,
-                )
-            }
-            // Teaser: the tops of the 2nd row's cards peeking at the bottom edge.
-            // Fades in in SYNC with the dock icons (same delay), so the peek never
-            // appears before row 0 on collapse.
-            AnimatedVisibility(
-                visible = !expanded && rows.size > 1,
-                enter = fadeIn(tween(200, delayMillis = 220)),
-                exit = fadeOut(tween(200)),
-            ) {
-                Box(
-                    Modifier.fillMaxWidth().introFade({ iconsIntro }),
-                    contentAlignment = Alignment.TopCenter,
-                ) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(gapUsed)) {
-                        rows.getOrNull(1).orEmpty().forEach { app ->
-                            PeekStrip(app, cardWidth, cardHeight, peekH)
-                        }
-                    }
-                }
-            }
-        }
-
-        AnimatedVisibility(
-            visible = expanded,
-            // The grid slides straight out of the dock (row 0 aligned with the
-            // dock icons) and sinks back into it — one continuous set of icons,
-            // ease-in-out (S-curve). Fades in fast so it covers the dock row
-            // cleanly instead of double-exposing.
-            enter = fadeIn(tween(150)) +
-                slideInVertically(tween(340, easing = FastOutSlowInEasing)) { dockRisePx },
-            // Closing: sink back into the dock (S-curve) and only fade out at the
-            // very end, so the grid stays solid the whole way down.
-            exit = fadeOut(tween(120, delayMillis = 240)) +
-                slideOutVertically(tween(340, easing = FastOutSlowInEasing)) { dockRisePx },
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            // Panel is gone; ALL icons over the blurred wallpaper, same column
-            // count and same centering as the dock. Up from row 0 returns.
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(vertical = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(rowGap),
-            ) {
-                items(rows.size, key = { rows.getOrNull(it)?.firstOrNull()?.pkg ?: "row$it" }) { r ->
-                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-                        Box(Modifier.width(blockWidth)) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(gapUsed)) {
-                                rows[r].forEachIndexed { c, app ->
-                                    val moving = app.pkg == movePkg
-                                    AppCard(
-                                        app = app,
-                                        isMoving = moving,
-                                        isHidden = app.pkg in config.hidden,
-                                        accent = accent,
-                                        cardWidth = cardWidth,
-                                        showLabel = config.showAppLabels,
-                                        // No Up handler: Up from row 0 falls through to
-                                        // the status bar. The grid closes with Back.
-                                        modifier = when {
-                                            moving -> Modifier.focusRequester(moveFocus)
-                                            r == targetRow && c == targetCol -> Modifier.focusRequester(gridFocus)
-                                            else -> Modifier
-                                        },
-                                        onLaunch = { onLaunch(app) },
-                                        onLongPress = { onMenu(app) },
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-/**
- * The dock's frosted-glass panel with its row-0 icons — DISSOCIATED so they
- * animate independently on expand: the frosted background slides DOWN and fades
- * out fast, while the icons fade and drift UP as the grid rises them into place.
- * Kept in its own (non-Column) composable so AnimatedVisibility resolves to the
- * plain overload, and so LocalCornerRadius updates the corners live.
- */
-@Composable
-private fun DockGlassPanel(
-    visible: Boolean,
-    panelIntro: () -> Float,
-    iconsIntro: () -> Float,
-    rowApps: List<AppEntry>,
-    config: LauncherConfig,
-    accent: Color,
-    movePkg: String?,
-    moveFocus: FocusRequester,
-    dockFocus: FocusRequester,
-    cardWidth: Dp,
-    gapUsed: Dp,
-    innerPadding: Dp,
-    onExpandFrom: (Int) -> Unit,
-    onLaunch: (AppEntry) -> Unit,
-    onMenu: (AppEntry) -> Unit,
-) {
-    Box(contentAlignment = Alignment.Center) {
-        // Frosted background — its exit is the exact mirror of its enter: rises
-        // up + fades in on close, sinks down + fades out on open (same 300ms fade
-        // / 500ms S-curve slide, just reversed).
-        AnimatedVisibility(
-            visible = visible,
-            enter = fadeIn(tween(300)) +
-                slideInVertically(tween(340, easing = FastOutSlowInEasing)) { it },
-            exit = fadeOut(tween(300)) +
-                slideOutVertically(tween(340, easing = FastOutSlowInEasing)) { it },
-            modifier = Modifier.matchParentSize(),
-        ) {
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .introFade(panelIntro, slideUp = true)
-                    .clip(SmoothCornerShape(dockPanelRadius(LocalCornerRadius.current)))
-                    .background(Color(0xB3121418))
-                    .background(Color.White.copy(alpha = 0.06f))
-            )
-        }
-        // Icons — on OPEN they vanish almost instantly (the rising grid takes
-        // over); on CLOSE they wait for the grid to sink back before fading in.
-        AnimatedVisibility(
-            visible = visible,
-            enter = fadeIn(tween(200, delayMillis = 220)),
-            exit = fadeOut(tween(90)),
-        ) {
-            Row(
-                Modifier.introFade(iconsIntro).padding(innerPadding),
-                horizontalArrangement = Arrangement.spacedBy(gapUsed),
-            ) {
-                rowApps.forEachIndexed { i, app ->
-                    val moving = app.pkg == movePkg
-                    AppCard(
-                        app = app,
-                        isMoving = moving,
-                        isHidden = app.pkg in config.hidden,
-                        accent = accent,
-                        cardWidth = cardWidth,
-                        showLabel = config.showAppLabels,
-                        modifier = (when {
-                            moving -> Modifier.focusRequester(moveFocus)
-                            i == 0 -> Modifier.focusRequester(dockFocus)
-                            else -> Modifier
-                        }).onPreviewKeyEvent { e ->
-                            if (movePkg == null &&
-                                e.type == KeyEventType.KeyDown &&
-                                e.key == Key.DirectionDown
-                            ) { onExpandFrom(i); true } else false
-                        },
-                        onLaunch = { onLaunch(app) },
-                        onLongPress = { onMenu(app) },
-                    )
-                }
-            }
-        }
-    }
-}
-
-/**
- * One second-row peek strip: the top slice of a card. It's its OWN composable
- * (not inline) so reading LocalCornerRadius here gives it an independent
- * recomposition scope — roundness changes update it live, exactly like AppCard.
- */
-@Composable
-private fun PeekStrip(app: AppEntry, cardWidth: Dp, cardHeight: Dp, peekH: Dp) {
-    val corner = LocalCornerRadius.current
-    Box(
-        Modifier
-            .width(cardWidth)
-            .height(peekH)
-            .clip(RoundedCornerShape(topStart = corner, topEnd = corner))
-            .background(app.tile),
-    ) {
-        if (app.banner != null) {
-            Image(
-                bitmap = app.banner,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                alignment = Alignment.TopCenter,
-                // full card height, parent clips to peekH → only the top slice shows.
-                modifier = Modifier.width(cardWidth).height(cardHeight),
-            )
-        }
-    }
-}
-
-/**
- * Shared OkHttp client (built once, lazily) that accepts any TLS cert — used
- * ONLY to stream decorative aerial video. Apple's sylvan.apple.com serves a
- * chain many Android-TV trust stores reject, so normal validation kills the
- * wallpaper. No credentials or private data ever go over this client, so
- * skipping validation is acceptable. One instance for the whole app lifetime —
- * OkHttpDataSource never closes it, so sharing is safe.
- */
-private val trustAllHttpClient: okhttp3.OkHttpClient by lazy {
-    val trustAll = object : javax.net.ssl.X509TrustManager {
-        override fun checkClientTrusted(c: Array<java.security.cert.X509Certificate>?, a: String?) {}
-        override fun checkServerTrusted(c: Array<java.security.cert.X509Certificate>?, a: String?) {}
-        override fun getAcceptedIssuers() = arrayOf<java.security.cert.X509Certificate>()
-    }
-    val ctx = javax.net.ssl.SSLContext.getInstance("TLS")
-    ctx.init(null, arrayOf<javax.net.ssl.TrustManager>(trustAll), java.security.SecureRandom())
-    okhttp3.OkHttpClient.Builder()
-        .sslSocketFactory(ctx.socketFactory, trustAll)
-        .hostnameVerifier { _, _ -> true }
-        .connectTimeout(20, java.util.concurrent.TimeUnit.SECONDS)
-        .readTimeout(20, java.util.concurrent.TimeUnit.SECONDS)
-        .build()
-}
-
-/**
- * Live video wallpaper behind the launcher, muted, aspect-filled, via ExoPlayer.
- * [loop] true replays the same clip (a user's own single video); false plays it
- * once then calls [onEnded] so aerials shuffle to the next. Releases the decoder
- * while the launcher is hidden and rebuilds it on return.
- */
-@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-@Composable
-private fun VideoWallpaper(
-    uri: String,
-    speed: Float = 1f,
-    loop: Boolean = true,
-    coverBrush: Brush,
-    onEnded: () -> Unit = {},
-    onError: () -> Unit = {},
-) {
-    val context = LocalContext.current
-    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
-
-    // Slow fondu: a clip is hidden until its FIRST FRAME is actually rendered
-    // (i.e. buffered enough to show), then fades up. On a source change the old
-    // clip fades out first, so rotations are a symmetric fade out → in instead
-    // of a hard cut or a half-buffered pop.
-    val alpha = remember { androidx.compose.animation.core.Animatable(0f) }
-    var firstFrameGen by remember { mutableIntStateOf(0) }
-
-    // The ExoPlayer — and its hardware video decoder, surface and buffers — is
-    // built when the launcher is visible (ON_START) and RELEASED the moment it's
-    // hidden (ON_STOP). Holding a scarce hardware codec for a wallpaper nobody's
-    // watching while another app is foreground is the launcher's biggest
-    // background cost and a needless kill risk; the grid stays warm from cache and
-    // the clip re-prepares in a few hundred ms on return. A released decoder also
-    // can't churn into a false stall while the SurfaceView has no surface.
-    var player by remember { mutableStateOf<androidx.media3.exoplayer.ExoPlayer?>(null) }
-    DisposableEffect(lifecycleOwner) {
-        fun build(): androidx.media3.exoplayer.ExoPlayer {
-            val renderers = androidx.media3.exoplayer.DefaultRenderersFactory(context)
-                .setEnableDecoderFallback(true) // fall back to SW decoder on odd clips
-            // Stream through a trust-all OkHttp client: Apple's sylvan.apple.com
-            // serves a cert chain many TV trust stores can't validate ("Trust
-            // anchor not found"), which fails the TLS handshake → the aerial never
-            // loads (black). Scoped to the wallpaper player only; it fetches
-            // nothing but decorative public video, so there's no data to protect.
-            val http = androidx.media3.datasource.okhttp.OkHttpDataSource.Factory(trustAllHttpClient)
-            val dataSource = androidx.media3.datasource.DefaultDataSource.Factory(context, http)
-            val sourceFactory = androidx.media3.exoplayer.source.DefaultMediaSourceFactory(dataSource)
-            return androidx.media3.exoplayer.ExoPlayer.Builder(context)
-                .setRenderersFactory(renderers)
-                .setMediaSourceFactory(sourceFactory)
-                // A muted, non-interactive wallpaper never seeks, so the default
-                // 50s buffer just pins ~25-30MB of RAM. Trim it — but keep >=15s
-                // max so a slow TV network doesn't rebuffer visibly on the loop.
-                .setLoadControl(
-                    androidx.media3.exoplayer.DefaultLoadControl.Builder()
-                        .setBufferDurationsMs(10_000, 15_000, 2_500, 5_000)
-                        .setPrioritizeTimeOverSizeThresholds(true)
-                        .build()
-                )
-                .build().apply {
-                    repeatMode = if (loop) androidx.media3.common.Player.REPEAT_MODE_ONE
-                        else androidx.media3.common.Player.REPEAT_MODE_OFF
-                    volume = 0f
-                    videoScalingMode =
-                        androidx.media3.common.C.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING
-                    playWhenReady = true
-                    setPlaybackSpeed(speed)
-                }
-        }
-        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            when (event) {
-                androidx.lifecycle.Lifecycle.Event.ON_START ->
-                    if (player == null) player = build()
-                androidx.lifecycle.Lifecycle.Event.ON_STOP -> {
-                    player?.let { runCatching { it.release() } }
-                    player = null
-                }
-                else -> {}
-            }
-        }
-        // Already visible when we enter composition (first launch, config change) →
-        // build now instead of waiting for the next ON_START.
-        if (player == null &&
-            lifecycleOwner.lifecycle.currentState
-                .isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
-        ) {
-            player = build()
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose {
-            lifecycleOwner.lifecycle.removeObserver(observer)
-            player?.let { runCatching { it.release() } }
-            player = null
-        }
-    }
-
-    // On release the cover is snapped back opaque so the NEXT visible state shows
-    // the gradient (not a black hole) until the rebuilt player renders its frame.
-    LaunchedEffect(player == null) { if (player == null) alpha.snapTo(0f) }
-    LaunchedEffect(player, speed) { player?.setPlaybackSpeed(speed) }
-
-    DisposableEffect(player) {
-        val p = player ?: return@DisposableEffect onDispose { }
-        val listener = object : androidx.media3.common.Player.Listener {
-            override fun onRenderedFirstFrame() { firstFrameGen++ }
-            override fun onPlaybackStateChanged(state: Int) {
-                // Clip finished (loop off) → advance to the next aerial.
-                if (state == androidx.media3.common.Player.STATE_ENDED) onEnded()
-            }
-            override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
-                android.util.Log.w("LiteTV", "wallpaper play error ${error.errorCodeName}: $uri")
-                onError()
-            }
-        }
-        p.addListener(listener)
-        onDispose { p.removeListener(listener) }
-    }
-    // Load (or reload, after a rebuild on return) the current clip. Keyed on the
-    // player too, so coming back from the background re-prepares on the fresh one.
-    LaunchedEffect(player, uri) {
-        val p = player ?: return@LaunchedEffect
-        // Fade the current clip out before swapping (skipped on the first load, or
-        // right after a rebuild, when the cover is already up).
-        if (alpha.value > 0f) alpha.animateTo(0f, tween(450))
-        val genBefore = firstFrameGen
-        runCatching {
-            p.setMediaItem(androidx.media3.common.MediaItem.fromUri(uri))
-            p.prepare()
-        }
-        // Stall watchdog: if no frame has rendered in 2.5s (a dead/unreachable
-        // stream), skip to the next clip instead of sitting on the cover. Cancelled
-        // automatically when the uri (or player) changes.
-        delay(2_500L)
-        // Only a real stall counts. While the app isn't RESUMED the SurfaceView may
-        // have no surface, so NO clip can render — tripping here would falsely flag
-        // an error and drop to the gradient. Skip unless resumed.
-        val resumed = lifecycleOwner.lifecycle.currentState
-            .isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
-        if (firstFrameGen == genBefore && resumed) {
-            android.util.Log.w("LiteTV", "wallpaper stalled (no frame in 2.5s), skipping: $uri")
-            onError()
-        }
-    }
-    // The new clip's first frame is on screen → fade it in slowly.
-    LaunchedEffect(firstFrameGen) {
-        if (firstFrameGen > 0) alpha.animateTo(1f, tween(1100))
-    }
-    // SurfaceView, NOT TextureView: it's composited by the system (SurfaceFlinger)
-    // on its own thread, so the video never stutters when the UI thread is busy
-    // (grid scroll, focus animations) — a TextureView composites on the UI thread
-    // and freezes under load. It shows through the transparent window (see
-    // MainActivity.setBackgroundDrawable(null)). A SurfaceView can't alpha-blend,
-    // so the clip fade is a black cover on top instead: opaque when nothing is
-    // shown yet, clear once the frame is up.
-    Box(Modifier.fillMaxSize()) {
-        androidx.compose.ui.viewinterop.AndroidView(
-            modifier = Modifier.fillMaxSize(),
-            factory = { ctx -> android.view.SurfaceView(ctx) },
-            // Bind the surface to whichever player is current. Re-runs when the
-            // player is rebuilt on return (the old, released one needs no cleanup);
-            // a no-op when it's null after release.
-            update = { view -> player?.setVideoSurfaceView(view) },
-        )
-        Box(
-            Modifier
-                .fillMaxSize()
-                .graphicsLayer { this.alpha = 1f - alpha.value }
-                .background(coverBrush)
-        )
-    }
-}
-
 /** Sober startup screen: dark backdrop + a minimal spinning arc, nothing else. */
 @Composable
 private fun LoadingScreen() {
@@ -1659,61 +923,5 @@ private fun LoadingScreen() {
     }
 }
 
-/**
- * Smallest visible-to-the-GPU alpha: content at this alpha is effectively
- * invisible but still DRAWN, so its shaders and textures are ready before the
- * entrance animation starts (alpha 0 would skip drawing entirely).
- */
-private const val PREWARM_ALPHA = 1f / 255f
-
 /** Video wallpaper starts after the launch entrance (450ms wait + ~420ms of animation). */
 private const val VIDEO_START_DELAY_MS = 1_200L
-
-/**
- * Entrance fade (and optional slide up from below) driven by [progress] 0..1,
- * read only in the draw phase. ModulateAlpha applies the alpha to each draw
- * call instead of rendering into an offscreen layer first — that layer pass
- * ("flush layers") was the biggest single cost of the intro on weak TV GPUs.
- */
-private fun Modifier.introFade(progress: () -> Float, slideUp: Boolean = false) = graphicsLayer {
-    val p = progress()
-    alpha = p.coerceAtLeast(PREWARM_ALPHA)
-    if (slideUp) translationY = (1f - p) * size.height
-    compositingStrategy = CompositingStrategy.ModulateAlpha
-}
-
-/** Dim applied over the wallpaper while the dock grid is open. */
-private const val EXPANDED_DIM = 0.45f
-private const val EXPANDED_DIM_ARGB = (EXPANDED_DIM * 255 + 0.5f).toInt() shl 24 // black
-/** Overlay alpha above which the pre-dimmed layer alone covers the screen. */
-private const val OVERLAY_OPAQUE = 0.999f
-private const val OVERLAY_HIDDEN = 0.01f
-
-/** Draws [img] center-cropped to fill the whole draw area (like ContentScale.Crop). */
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCropped(img: ImageBitmap, alpha: Float) {
-    if (size.width <= 0f || size.height <= 0f) return
-    val scale = maxOf(size.width / img.width, size.height / img.height)
-    val srcW = (size.width / scale).toInt().coerceIn(1, img.width)
-    val srcH = (size.height / scale).toInt().coerceIn(1, img.height)
-    drawImage(
-        image = img,
-        srcOffset = androidx.compose.ui.unit.IntOffset((img.width - srcW) / 2, (img.height - srcH) / 2),
-        srcSize = androidx.compose.ui.unit.IntSize(srcW, srcH),
-        dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt()),
-        alpha = alpha,
-    )
-}
-
-/** Decodes a bitmap with an inSampleSize so its width stays near [maxWidth]. */
-private fun decodeDownsampled(file: File, maxWidth: Int): android.graphics.Bitmap? {
-    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-    BitmapFactory.decodeFile(file.absolutePath, bounds)
-    if (bounds.outWidth <= 0) return null
-    var sample = 1
-    while (bounds.outWidth / (sample * 2) >= maxWidth) sample *= 2
-    val opts = BitmapFactory.Options().apply { 
-        inSampleSize = sample
-        inPreferredConfig = android.graphics.Bitmap.Config.RGB_565
-    }
-    return BitmapFactory.decodeFile(file.absolutePath, opts)
-}

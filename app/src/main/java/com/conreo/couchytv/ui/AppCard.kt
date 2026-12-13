@@ -36,6 +36,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.conreo.couchytv.data.AppEntry
+import com.conreo.couchytv.ui.dimens.LocalCornerRadius
 
 
 @Composable

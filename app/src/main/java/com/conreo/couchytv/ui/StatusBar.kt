@@ -23,6 +23,8 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.conreo.couchytv.R
 import com.conreo.couchytv.data.NetStatus
+import com.conreo.couchytv.ui.dimens.LocalCornerRadius
+import com.conreo.couchytv.ui.dimens.statusPillRadius
 
 private val StatusBarInset = 14.dp
 
