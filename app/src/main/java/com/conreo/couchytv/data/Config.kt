@@ -89,6 +89,9 @@ data class LauncherConfig(
     val layout: Int = 2, // Dock
 )
 
+val LauncherConfig.hasVideoWallpaper: Boolean
+    get() = useBuiltinAerials || (useVideoWallpaper && videoUri.isNotEmpty())
+
 const val LAYOUT_CAROUSEL = 0
 const val LAYOUT_GRID = 1
 const val LAYOUT_DOCK = 2

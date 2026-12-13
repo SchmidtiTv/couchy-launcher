@@ -1,9 +1,5 @@
 package com.conreo.couchytv.ui.home
 
-import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
-import android.graphics.drawable.ColorDrawable
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.animateContentSize
@@ -54,7 +50,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -67,7 +62,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.conreo.couchytv.Actions
-import com.conreo.couchytv.MainActivity
 import com.conreo.couchytv.R
 import com.conreo.couchytv.data.AppArrangement
 import com.conreo.couchytv.data.AppEntry
@@ -77,6 +71,7 @@ import com.conreo.couchytv.data.LAYOUT_DOCK
 import com.conreo.couchytv.data.LAYOUT_GRID
 import com.conreo.couchytv.data.LauncherState
 import com.conreo.couchytv.data.NetStatus
+import com.conreo.couchytv.data.hasVideoWallpaper
 import com.conreo.couchytv.data.networkStatusFlow
 import com.conreo.couchytv.ui.dimens.CORNER_RADII
 import com.conreo.couchytv.ui.dimens.GAP_SIZES
@@ -99,15 +94,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
-private fun Context.findActivity(): Activity? {
-    var c: Context? = this
-    while (c is ContextWrapper) {
-        if (c is Activity) return c
-        c = c.baseContext
-    }
-    return null
-}
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
 @Composable
@@ -134,21 +120,7 @@ fun LauncherApp(rescanTick: Int) {
         LocalConfiguration.current.screenWidthDp,
     )
 
-    val activity = remember(context) { context.findActivity() }
-    LaunchedEffect(config.language) {
-        if (MainActivity.currentLocalePref(context) != config.language) {
-            MainActivity.persistLocale(context, config.language)
-            activity?.recreate()
-        }
-    }
-    val videoWallpaper = config.useBuiltinAerials ||
-        (config.useVideoWallpaper && config.videoUri.isNotEmpty())
-    LaunchedEffect(activity, videoWallpaper) {
-        activity?.window?.setBackgroundDrawable(
-            if (videoWallpaper) null
-            else ColorDrawable(Color.Black.toArgb())
-        )
-    }
+    SystemEffects(language = config.language, transparentWindow = config.hasVideoWallpaper)
 
     if (!config.setupDone) {
         ScaledUi(uiScale) {
