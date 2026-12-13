@@ -34,7 +34,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -64,10 +63,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.os.ConfigurationCompat
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -79,7 +74,6 @@ import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.data.AppRepository
 import com.conreo.couchytv.data.BuiltinAerials
 import com.conreo.couchytv.data.ConfigStore
-import com.conreo.couchytv.data.DATE_FORMATS
 import com.conreo.couchytv.data.LAYOUT_DOCK
 import com.conreo.couchytv.data.LAYOUT_GRID
 import com.conreo.couchytv.data.LauncherState
@@ -101,10 +95,6 @@ import com.conreo.couchytv.ui.theme.LiteTvTheme
 import com.conreo.couchytv.ui.theme.brush
 import com.conreo.couchytv.ui.wallpaper.WallpaperBackground
 import com.conreo.couchytv.ui.wallpaper.photoWallpaper
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -192,21 +182,7 @@ fun LauncherApp(rescanTick: Int) {
     val net by remember { networkStatusFlow(context).flowOn(Dispatchers.IO) }
         .collectAsStateWithLifecycle(initialValue = NetStatus())
 
-    val lifecycleOwner = LocalLifecycleOwner.current
-    var resumeTick by remember { mutableIntStateOf(0) }
-    DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) resumeTick++
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
-
-    val locale = ConfigurationCompat
-        .getLocales(LocalConfiguration.current)
-        .get(0) ?: Locale.getDefault()
-    val time = minuteText(if (config.h24) "HH:mm" else "h:mm a", locale, resumeTick)
-    val date = minuteText(DATE_FORMATS.getOrElse(config.dateFormat) { "" }, locale, resumeTick)
+    val clock = rememberClock(config.h24, config.dateFormat)
 
     StoreHousekeeping(store, apps, activeProfileId)
 
@@ -323,8 +299,8 @@ fun LauncherApp(rescanTick: Int) {
                 ) {
                     StatusBar(
                         net = net,
-                        time = time,
-                        date = date,
+                        time = clock.time,
+                        date = clock.date,
                         showVpn = config.showVpnButton,
                         glass = config.statusBarGlass,
                         cornerIndex = config.statusBarCorner,
@@ -493,22 +469,6 @@ fun LauncherApp(rescanTick: Int) {
         modifier = Modifier.fillMaxSize(),
     ) { LoadingScreen() }
     }
-}
-
-private fun untilNextMinute(): Duration =
-    1.minutes - (System.currentTimeMillis() % 60_000).milliseconds + 50.milliseconds
-
-@Composable
-private fun minuteText(pattern: String, locale: Locale, refresh: Int): String {
-    val text by produceState(initialValue = "", pattern, locale, refresh) {
-        if (pattern.isEmpty()) { value = ""; return@produceState }
-        val fmt = SimpleDateFormat(pattern, locale)
-        while (true) {
-            value = fmt.format(Date())
-            delay(untilNextMinute())
-        }
-    }
-    return text
 }
 
 @Composable
