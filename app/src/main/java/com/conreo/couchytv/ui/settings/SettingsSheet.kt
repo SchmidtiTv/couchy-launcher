@@ -1,21 +1,31 @@
 package com.conreo.couchytv.ui.settings
 
+import android.content.Intent
+import android.os.Environment
+import android.util.AtomicFile
+import android.view.WindowManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.togetherWith
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -30,40 +40,56 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Button
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.ListItem
+import androidx.tv.material3.ListItemDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
@@ -74,10 +100,10 @@ import com.conreo.couchytv.R
 import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.data.AppRepository
 import com.conreo.couchytv.data.CategoryCfg
-import com.conreo.couchytv.data.ConfigStore
 import com.conreo.couchytv.data.ConfigBackup
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.conreo.couchytv.data.ConfigStore
 import com.conreo.couchytv.data.DATE_FORMATS
+import com.conreo.couchytv.data.LANGUAGES
 import com.conreo.couchytv.data.LAYOUT_DOCK
 import com.conreo.couchytv.data.LAYOUT_GRID
 import com.conreo.couchytv.data.LauncherConfig
@@ -85,13 +111,16 @@ import com.conreo.couchytv.ui.dimens.EDGE_MARGINS
 import com.conreo.couchytv.ui.dimens.ScaledUi
 import com.conreo.couchytv.ui.dimens.edgeMarginPadding
 import com.conreo.couchytv.ui.dimens.uiScaleFactor
-import com.conreo.couchytv.ui.theme.WALLPAPERS
 import com.conreo.couchytv.ui.theme.AppIcons
+import com.conreo.couchytv.ui.theme.WALLPAPERS
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import androidx.compose.runtime.withFrameNanos
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 
 private enum class SettingsScreen { Main, Wallpaper, Display, StatusBar, Apps, Categories, Profiles, Launcher, About }
 
@@ -113,7 +142,7 @@ fun SettingsSheet(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var screen by remember { mutableStateOf(SettingsScreen.Main) }
-    var mediaOwner by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(activeProfileId) }
+    var mediaOwner by rememberSaveable { mutableStateOf(activeProfileId) }
 
     // Same document-picker flow as videos: opens the system file manager,
     // works with USB drives and network storage providers.
@@ -135,7 +164,7 @@ fun SettingsSheet(
                             it.copy(photoId = photoId, useCustomWallpaper = true, useVideoWallpaper = false, useBuiltinAerials = false)
                         }
                     }.onSuccess { onWallpaperChanged() }.onFailure {
-                        if (it is kotlinx.coroutines.CancellationException) throw it
+                        if (it is CancellationException) throw it
                         withContext(Dispatchers.IO) { file.delete() }
                         Actions.toast(context, context.getString(R.string.profile_action_failed))
                     }
@@ -156,7 +185,7 @@ fun SettingsSheet(
         if (uri != null) {
             runCatching {
                 context.contentResolver.takePersistableUriPermission(
-                    uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    uri, Intent.FLAG_GRANT_READ_URI_PERMISSION
                 )
             }
             scope.launch {
@@ -181,18 +210,18 @@ fun SettingsSheet(
         // Force the dialog window to fill the screen — Compose dialogs otherwise
         // keep a small platform margin, so the panel wouldn't sit flush against
         // the right edge.
-        val dialogView = androidx.compose.ui.platform.LocalView.current
-        androidx.compose.runtime.SideEffect {
-            ((dialogView.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window)
+        val dialogView = LocalView.current
+        SideEffect {
+            ((dialogView.parent as? DialogWindowProvider)?.window)
                 ?.setLayout(
-                    android.view.WindowManager.LayoutParams.MATCH_PARENT,
-                    android.view.WindowManager.LayoutParams.MATCH_PARENT,
+                    WindowManager.LayoutParams.MATCH_PARENT,
+                    WindowManager.LayoutParams.MATCH_PARENT,
                 )
         }
         // A Dialog spawns its own window that re-provides the platform density,
         // so the launcher's ScaledUi doesn't reach here — re-apply it. The
         // dialog's LocalConfiguration is the real (unscaled) device width.
-        ScaledUi(uiScaleFactor(config.uiScale, androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp)) {
+        ScaledUi(uiScaleFactor(config.uiScale, LocalConfiguration.current.screenWidthDp)) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterEnd) {
             Surface(
                 shape = RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp),
@@ -206,8 +235,8 @@ fun SettingsSheet(
                 // The panel stays flush with the screen edge; its content moves
                 // in by the edge margin so a cropping TV doesn't cut it off.
                 val edge = edgeMarginPadding(config.edgeMargin)
-                val layoutDir = androidx.compose.ui.platform.LocalLayoutDirection.current
-                androidx.compose.animation.AnimatedContent(
+                val layoutDir = LocalLayoutDirection.current
+                AnimatedContent(
                     modifier = Modifier.padding(
                         top = edge.calculateTopPadding(),
                         bottom = edge.calculateBottomPadding(),
@@ -217,10 +246,10 @@ fun SettingsSheet(
                     transitionSpec = {
                         val forward = targetState != SettingsScreen.Main
                         val dir = if (forward) 1 else -1
-                        (androidx.compose.animation.slideInHorizontally(tween(260)) { w -> dir * w } +
-                            androidx.compose.animation.fadeIn(tween(260))) togetherWith
-                            (androidx.compose.animation.slideOutHorizontally(tween(260)) { w -> -dir * w } +
-                                androidx.compose.animation.fadeOut(tween(260)))
+                        (slideInHorizontally(tween(260)) { w -> dir * w } +
+                            fadeIn(tween(260))) togetherWith
+                            (slideOutHorizontally(tween(260)) { w -> -dir * w } +
+                                fadeOut(tween(260)))
                     },
                     label = "settingsScreen",
                 ) { target ->
@@ -405,7 +434,7 @@ private fun MainScreen(
             selected = false, onClick = onLauncher,
             headlineContent = { Text(stringResource(R.string.item_launcher_settings)) },
             supportingContent = { Text(stringResource(R.string.item_launcher_settings_sub)) },
-            leadingContent = { Icon(painter = androidx.compose.ui.res.painterResource(R.drawable.ic_couch), contentDescription = null, modifier = Modifier.size(24.dp)) },
+            leadingContent = { Icon(painter = painterResource(R.drawable.ic_couch), contentDescription = null, modifier = Modifier.size(24.dp)) },
         )
         SettingsItem(
             selected = false, onClick = onAndroidSettings,
@@ -443,7 +472,7 @@ private fun AboutScreen(
             modifier = Modifier.padding(start = 8.dp, top = 4.dp),
         ) {
             Image(
-                painter = androidx.compose.ui.res.painterResource(R.drawable.ic_couch),
+                painter = painterResource(R.drawable.ic_couch),
                 contentDescription = null,
                 modifier = Modifier.size(44.dp),
             )
@@ -484,8 +513,8 @@ private fun AboutScreen(
         // Support — scannable QR to Buy me a coffee (Cookie script font; brand name, not localized)
         Text(
             stringResource(R.string.about_coffee),
-            fontFamily = androidx.compose.ui.text.font.FontFamily(
-                androidx.compose.ui.text.font.Font(R.font.cookie)
+            fontFamily = FontFamily(
+                Font(R.font.cookie)
             ),
             fontSize = 30.sp,
             color = MaterialTheme.colorScheme.onSurface,
@@ -494,7 +523,7 @@ private fun AboutScreen(
                 .padding(top = 14.dp),
         )
         Image(
-            painter = androidx.compose.ui.res.painterResource(R.drawable.qr_coffee),
+            painter = painterResource(R.drawable.qr_coffee),
             contentDescription = stringResource(R.string.about_coffee),
             modifier = Modifier
                 .align(Alignment.CenterHorizontally)
@@ -860,7 +889,7 @@ private fun LauncherSettingsSubscreen(
         scope.launch {
             val loaded = withContext(Dispatchers.IO) {
                 runCatching {
-                    val directory = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS)
+                    val directory = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
                     File(directory, "CouchyBackup.json").inputStream().use(ConfigBackup::read)
                 }.getOrNull()
             }
@@ -873,10 +902,10 @@ private fun LauncherSettingsSubscreen(
         scope.launch {
             val saved = withContext(Dispatchers.IO) {
                 runCatching {
-                    val dir = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS)
+                    val dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
                     dir.mkdirs()
                     val bytes = ConfigBackup.encode(config).toByteArray(Charsets.UTF_8)
-                    val file = android.util.AtomicFile(File(dir, "CouchyBackup.json"))
+                    val file = AtomicFile(File(dir, "CouchyBackup.json"))
                     val output = file.startWrite()
                     try { output.write(bytes); file.finishWrite(output) }
                     catch (error: Exception) { file.failWrite(output); throw error }
@@ -996,11 +1025,11 @@ private fun LauncherSettingsSubscreen(
 @Composable
 private fun HomeRedirectItem() {
     val context = LocalContext.current
-    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     var enabled by remember { mutableStateOf(HomeRedirectService.isEnabled(context)) }
-    androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
-        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
                 enabled = HomeRedirectService.isEnabled(context)
             }
         }
@@ -1036,10 +1065,10 @@ private fun LanguageScreen(
             modifier = Modifier.padding(bottom = 12.dp, start = 8.dp),
         )
         val f = initialFocus()
-        com.conreo.couchytv.data.LANGUAGES.forEachIndexed { i, code ->
+        LANGUAGES.forEachIndexed { i, code ->
             // Endonym: each language named in its own tongue (no per-language strings)
             val label = if (code.isEmpty()) stringResource(R.string.lang_system)
-            else java.util.Locale(code).let { it.getDisplayName(it) }
+            else Locale(code).let { it.getDisplayName(it) }
                 .replaceFirstChar { it.uppercase() }
             SettingsItem(
                 selected = false,
@@ -1122,8 +1151,8 @@ private fun StatusBarScreen(
                 label = stringResource(R.string.date_label),
                 // Live preview of today's date in the selected format
                 value = if (idx == 0) stringResource(R.string.off)
-                else java.text.SimpleDateFormat(DATE_FORMATS[idx], java.util.Locale.getDefault())
-                    .format(java.util.Date()),
+                else SimpleDateFormat(DATE_FORMATS[idx], Locale.getDefault())
+                    .format(Date()),
                 steps = DATE_FORMATS.size,
                 current = idx,
                 onSelect = { v -> scope.launch { store.update { it.copy(dateFormat = v) } } },
@@ -1603,7 +1632,7 @@ internal fun SettingsItem(
     selected: Boolean = false,
     enabled: Boolean = true,
     supportingContent: (@Composable () -> Unit)? = null,
-    leadingContent: (@Composable androidx.compose.foundation.layout.BoxScope.() -> Unit)? = null,
+    leadingContent: (@Composable BoxScope.() -> Unit)? = null,
     trailingContent: (@Composable () -> Unit)? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -1622,7 +1651,7 @@ internal fun SettingsItem(
         supportingContent = supportingContent,
         leadingContent = leadingContent,
         trailingContent = trailingContent,
-        colors = androidx.tv.material3.ListItemDefaults.colors(
+        colors = ListItemDefaults.colors(
             focusedContainerColor = Color.Transparent,
             focusedContentColor = Color(0xFF14151A),
         ),
@@ -1631,7 +1660,7 @@ internal fun SettingsItem(
 
 @Composable
 private fun SmallIconButton(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: ImageVector,
     label: String,
     onClick: () -> Unit,
 ) {

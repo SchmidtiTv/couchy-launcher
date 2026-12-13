@@ -19,14 +19,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -45,6 +45,7 @@ import com.conreo.couchytv.R
 import com.conreo.couchytv.data.ConfigStore
 import com.conreo.couchytv.data.LocalProfile
 import com.conreo.couchytv.data.LocalProfiles
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 @Composable
@@ -63,7 +64,7 @@ internal fun ProfilesScreen(store: ConfigStore, onSwitched: () -> Unit) {
         busy = true
         scope.launch {
             try { action(); failed = false; done() }
-            catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { failed = true }
             finally { busy = false }
         }
