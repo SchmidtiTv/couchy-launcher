@@ -59,15 +59,7 @@ internal fun CarouselSection(
     // the ONLY scroll that ever happens places the focused card at the
     // fixed pivot (the 44dp start padding) in one smooth motion.
     val padPx = with(LocalDensity.current) { 44.dp.toPx() }
-    val pivotSpec = remember(padPx) {
-        object : BringIntoViewSpec {
-            override fun calculateScrollDistance(
-                offset: Float,
-                size: Float,
-                containerSize: Float,
-            ): Float = offset - padPx
-        }
-    }
+    val pivotSpec = rememberPivotSpec(padPx)
     CompositionLocalProvider(
         LocalBringIntoViewSpec provides pivotSpec
     ) {
@@ -92,6 +84,16 @@ internal fun CarouselSection(
                 )
             }
         }
+    }
+}
+
+/** Scroll spec that always scrolls the focused item to [pivotPx] from the start. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+internal fun rememberPivotSpec(pivotPx: Float): BringIntoViewSpec = remember(pivotPx) {
+    object : BringIntoViewSpec {
+        override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float =
+            offset - pivotPx
     }
 }
 

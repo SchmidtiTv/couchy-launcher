@@ -112,8 +112,7 @@ internal fun DockArea(
         val rows = apps.chunked(cols)
         // The grid opens focused on row 0, same column as the dock icon we came
         // from (row 0 is those same icons) — focus stays put, it doesn't jump down.
-        val targetRow = 0
-        val targetCol = expandFromCol.coerceIn(0, (rows.getOrNull(targetRow)?.size ?: 1) - 1)
+        val targetCol = expandFromCol.coerceIn(0, (rows.firstOrNull()?.size ?: 1) - 1)
         // Fixed block width shared by every row: complete rows are centered,
         // and a partial LAST row stays left-aligned with the columns above.
         val blockWidth = cardWidth * cols + gapUsed * (cols - 1)
@@ -232,7 +231,7 @@ internal fun DockArea(
                                         // the status bar. The grid closes with Back.
                                         modifier = when {
                                             moving -> Modifier.focusRequester(moveFocus)
-                                            r == targetRow && c == targetCol -> Modifier.focusRequester(gridFocus)
+                                            r == 0 && c == targetCol -> Modifier.focusRequester(gridFocus)
                                             else -> Modifier
                                         },
                                         onLaunch = { onLaunch(app) },

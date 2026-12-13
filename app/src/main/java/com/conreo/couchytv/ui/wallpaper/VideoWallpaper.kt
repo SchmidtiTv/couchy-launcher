@@ -78,8 +78,8 @@ internal val trustAllHttpClient: OkHttpClient by lazy {
 @Composable
 internal fun VideoWallpaper(
     uri: String,
-    speed: Float = 1f,
-    loop: Boolean = true,
+    speed: Float,
+    loop: Boolean,
     coverBrush: Brush,
     onEnded: () -> Unit = {},
     onError: () -> Unit = {},

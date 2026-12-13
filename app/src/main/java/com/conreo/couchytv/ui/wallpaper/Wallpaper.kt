@@ -13,7 +13,7 @@ import java.io.File
 
 /** Allocated ONCE — recomposition never rebuilds the scrim brushes. */
 // Full: darkens the whole wallpaper evenly.
-internal val ScrimFull = Brush.verticalGradient(
+private val ScrimFull = Brush.verticalGradient(
     listOf(
         Color.Black.copy(alpha = 0.55f),
         Color.Black.copy(alpha = 0.25f),
@@ -22,24 +22,33 @@ internal val ScrimFull = Brush.verticalGradient(
 )
 // Top & bottom: dark bands only where the status bar and dock/labels sit; the
 // middle of the wallpaper stays fully clear (video/aerials keep their punch).
-internal val ScrimTopBottom = Brush.verticalGradient(
+private val ScrimTopBottom = Brush.verticalGradient(
     0.0f to Color.Black.copy(alpha = 0.6f),
     0.16f to Color.Black.copy(alpha = 0f),
     0.82f to Color.Black.copy(alpha = 0f),
     1.0f to Color.Black.copy(alpha = 0.5f),
 )
 // Top only — dark band under the status bar, rest clear.
-internal val ScrimTop = Brush.verticalGradient(
+private val ScrimTop = Brush.verticalGradient(
     0.0f to Color.Black.copy(alpha = 0.6f),
     0.20f to Color.Black.copy(alpha = 0f),
     1.0f to Color.Black.copy(alpha = 0f),
 )
 // Bottom only — dark band under the dock/labels, rest clear.
-internal val ScrimBottom = Brush.verticalGradient(
+private val ScrimBottom = Brush.verticalGradient(
     0.0f to Color.Black.copy(alpha = 0f),
     0.80f to Color.Black.copy(alpha = 0f),
     1.0f to Color.Black.copy(alpha = 0.5f),
 )
+
+/** Scrim for config.scrimMode: 0 top & bottom, 1 top, 2 bottom, 3 full, 4 off (null). */
+internal fun scrimBrush(mode: Int): Brush? = when (mode) {
+    4 -> null
+    3 -> ScrimFull
+    2 -> ScrimBottom
+    1 -> ScrimTop
+    else -> ScrimTopBottom
+}
 
 /** Dim applied over the wallpaper while the dock grid is open. */
 internal const val EXPANDED_DIM = 0.45f

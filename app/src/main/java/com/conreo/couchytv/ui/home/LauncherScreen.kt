@@ -3,8 +3,6 @@ package com.conreo.couchytv.ui.home
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
-import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.graphics.drawable.ColorDrawable
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -18,11 +16,10 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -51,7 +48,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRestorer
@@ -60,8 +56,6 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.key.Key
@@ -102,30 +96,18 @@ import com.conreo.couchytv.ui.LiteTvTheme
 import com.conreo.couchytv.ui.SettingsSheet
 import com.conreo.couchytv.ui.SetupWizard
 import com.conreo.couchytv.ui.StatusBar
-import com.conreo.couchytv.ui.WALLPAPERS
 import com.conreo.couchytv.ui.brush
 import com.conreo.couchytv.ui.dimens.CORNER_RADII
 import com.conreo.couchytv.ui.dimens.GAP_SIZES
 import com.conreo.couchytv.ui.dimens.ICON_SIZES
 import com.conreo.couchytv.ui.dimens.LocalCornerRadius
 import com.conreo.couchytv.ui.dimens.ScaledUi
-import com.conreo.couchytv.ui.dimens.VIDEO_SPEEDS
 import com.conreo.couchytv.ui.dimens.edgeMargin
 import com.conreo.couchytv.ui.dimens.edgeMarginPadding
 import com.conreo.couchytv.ui.dimens.scaledWidthDp
 import com.conreo.couchytv.ui.dimens.uiScaleFactor
-import com.conreo.couchytv.ui.wallpaper.EXPANDED_DIM
-import com.conreo.couchytv.ui.wallpaper.EXPANDED_DIM_ARGB
-import com.conreo.couchytv.ui.wallpaper.OVERLAY_HIDDEN
-import com.conreo.couchytv.ui.wallpaper.OVERLAY_OPAQUE
-import com.conreo.couchytv.ui.wallpaper.ScrimBottom
-import com.conreo.couchytv.ui.wallpaper.ScrimFull
-import com.conreo.couchytv.ui.wallpaper.ScrimTop
-import com.conreo.couchytv.ui.wallpaper.ScrimTopBottom
-import com.conreo.couchytv.ui.wallpaper.VideoWallpaper
-import com.conreo.couchytv.ui.wallpaper.decodeDownsampled
-import com.conreo.couchytv.ui.wallpaper.drawCropped
-import com.conreo.couchytv.ui.wallpaper.trustAllHttpClient
+import com.conreo.couchytv.ui.wallpaper.WallpaperBackground
+import com.conreo.couchytv.ui.wallpaper.photoWallpaper
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -145,10 +127,7 @@ private fun Context.findActivity(): Activity? {
     return null
 }
 
-@OptIn(
-    ExperimentalFoundationApi::class,
-    ExperimentalComposeUiApi::class,
-)
+@OptIn(ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun LauncherApp(rescanTick: Int) {
     val context = LocalContext.current
@@ -252,23 +231,8 @@ fun LauncherApp(rescanTick: Int) {
     val locale = ConfigurationCompat
         .getLocales(LocalConfiguration.current)
         .get(0) ?: Locale.getDefault()
-    val time by produceState(initialValue = "", config.h24, locale, resumeTick) {
-        val fmt = SimpleDateFormat(if (config.h24) "HH:mm" else "h:mm a", locale)
-        while (true) {
-            value = fmt.format(Date())
-            delay(60_000L - System.currentTimeMillis() % 60_000L + 50L)
-        }
-    }
-    val date by produceState(initialValue = "", config.dateFormat, locale, resumeTick) {
-        val pattern = DATE_FORMATS
-            .getOrElse(config.dateFormat) { "" }
-        if (pattern.isEmpty()) { value = ""; return@produceState }
-        val fmt = SimpleDateFormat(pattern, locale)
-        while (true) {
-            value = fmt.format(Date())
-            delay(60_000L - System.currentTimeMillis() % 60_000L + 50L)
-        }
-    }
+    val time = minuteText(if (config.h24) "HH:mm" else "h:mm a", locale, resumeTick)
+    val date = minuteText(DATE_FORMATS.getOrElse(config.dateFormat) { "" }, locale, resumeTick)
 
     // Photo files left behind by profile deletes, undo or restores. Runs once, late and
     // on IO, so it never competes with the first frames.
@@ -465,53 +429,16 @@ fun LauncherApp(rescanTick: Int) {
     }
 
     val moveFocus = remember { FocusRequester() }
+    // Launch and menu are ignored while an icon is being moved.
+    val launchApp = { app: AppEntry -> if (movePkg == null) Actions.launchApp(context, app.pkg) }
+    val openMenu = { app: AppEntry -> if (movePkg == null) menuFor = app }
     LaunchedEffect(categorized, movePkg) {
         if (movePkg != null) runCatching { moveFocus.requestFocus() }
     }
 
-    // ----- wallpaper: decoded off the main thread, downsampled, cached.
-    // A ~100px copy is decoded alongside: upscaled by the GPU it looks
-    // blurred, and crossfading it in costs one texture blend per frame
-    // instead of a full-screen RenderEffect blur (heavy on TV GPUs). -----
-    val wallpaperPair by produceState<Pair<ImageBitmap?, ImageBitmap?>>(
-        initialValue = null to null, config.useCustomWallpaper, config.photoId, wallpaperVersion
-    ) {
-        value = if (!config.useCustomWallpaper) null to null
-        else withContext(Dispatchers.IO) {
-            val f = store.photoFile(config.photoId)
-            if (!f.exists()) null to null
-            else runCatching {
-                // 1280px is indistinguishable as a scrimmed background but the
-                // texture is ~2.3× smaller than 1920 — TV GPUs choke on the
-                // first upload of full-res textures. prepareToDraw() moves the
-                // upload off the first visible frame.
-                val sharp = decodeDownsampled(f, maxWidth = 1280)
-                    ?.also { it.prepareToDraw() }?.asImageBitmap()
-                // The dock-expanded dim is baked in here, once, so the open grid
-                // paints ONE full-screen layer instead of sharp + blur + dim.
-                val blurred = decodeDownsampled(f, maxWidth = 96)
-                    ?.let { b -> b.copy(b.config ?: Bitmap.Config.RGB_565, true) }
-                    ?.also { Canvas(it).drawColor(EXPANDED_DIM_ARGB) }
-                    ?.also { it.prepareToDraw() }?.asImageBitmap()
-                sharp to blurred
-            }.getOrDefault(null to null)
-        }
-    }
-    val (wallpaperSharp, wallpaperBlurred) = wallpaperPair
-    val presetBrush = remember(config.wallpaper) {
-        WALLPAPERS[config.wallpaper.coerceIn(0, WALLPAPERS.size - 1)].brush()
-    }
-    // Same gradient with the dock-expanded dim baked in (presets are opaque, so
-    // scaling RGB equals black-at-EXPANDED_DIM painted over it).
-    val presetBrushDim = remember(config.wallpaper) {
-        val keep = 1f - EXPANDED_DIM
-        Brush.linearGradient(
-            WALLPAPERS[config.wallpaper.coerceIn(0, WALLPAPERS.size - 1)].colors.map {
-                Color(it.red * keep, it.green * keep, it.blue * keep, it.alpha)
-            }
-        )
-    }
-
+    val (wallpaperSharp, wallpaperBlurred) = photoWallpaper(
+        store, config.useCustomWallpaper, config.photoId, wallpaperVersion,
+    )
     // ----- Built-in aerial videos: the manifests ship with the launcher, so
     // there's no external dependency — pick one, rotate every 10 minutes. -----
     val aerialWallpaper by produceState<String?>(
@@ -590,88 +517,17 @@ fun LauncherApp(rescanTick: Int) {
                     }
                 }
         ) {
-            // Wallpaper + readability scrim.
-            // Priority: built-in aerials > local video > photo > preset.
-            val videoSpeed = VIDEO_SPEEDS[config.videoSpeed.coerceIn(0, VIDEO_SPEEDS.size - 1)]
-            // Dock-expanded overlay: cheap pseudo-blur (tiny bitmap upscaled)
-            // + dim, crossfaded. Fill-rate is the bottleneck on TV GPUs, so the
-            // open grid paints ONE pre-dimmed full-screen layer, not stacked
-            // ones, and alpha is applied at draw time (no offscreen layer).
-            // overlayAlpha is only read inside draw lambdas → no recomposition.
-            val overlayAlpha by animateFloatAsState(
-                targetValue = if (dockExpanded) 1f else 0f,
-                animationSpec = tween(1000),
-                label = "dockOverlay",
+            WallpaperBackground(
+                config = config,
+                aerial = aerialWallpaper,
+                online = net.connected,
+                aerialFailed = aerialError,
+                sharp = wallpaperSharp,
+                blurred = wallpaperBlurred,
+                dimmed = dockExpanded,
+                onAerialEnded = { wallpaperVersion++ },
+                onAerialError = { aerialError = true },
             )
-            val blurredDim = wallpaperBlurred
-            val aerial = aerialWallpaper
-            // Starting a video wallpaper builds ExoPlayer synchronously on the main
-            // thread (~200ms cold on a Chromecast HD), which froze the launch
-            // entrance. Hold it until the entrance is over — the same gradient the
-            // player shows while buffering is drawn meanwhile, and the clip still
-            // fades in. The TLS client is warmed off the main thread in the wait.
-            var videoAllowed by remember { mutableStateOf(false) }
-            LaunchedEffect(Unit) {
-                launch(Dispatchers.IO) { trustAllHttpClient.hashCode() }
-                delay(VIDEO_START_DELAY_MS)
-                videoAllowed = true
-            }
-            val playAerial = videoAllowed && aerial != null && net.connected && !aerialError
-            val playLocalVideo = videoAllowed && !playAerial &&
-                config.useVideoWallpaper && config.videoUri.isNotEmpty()
-            if (playAerial && aerial != null) {
-                VideoWallpaper(
-                    uri = aerial,
-                    speed = videoSpeed,
-                    loop = false, // play once, then shuffle to the next aerial
-                    coverBrush = presetBrush,
-                    // Stream failed — a dead clip, or (at power-on) the network
-                    // isn't ready yet. Fall back to the gradient and retry via
-                    // aerialError, instead of sitting on the gradient cover.
-                    onEnded = { wallpaperVersion++ },
-                    onError = { aerialError = true },
-                )
-            } else if (playLocalVideo) {
-                VideoWallpaper(uri = config.videoUri, speed = videoSpeed, loop = true, coverBrush = presetBrush)
-            } else if (wallpaperSharp != null) {
-                Box(
-                    Modifier.fillMaxSize().drawBehind {
-                        val a = overlayAlpha
-                        // Fully covered by the opaque blurred copy → skip the sharp one.
-                        if (blurredDim == null || a < OVERLAY_OPAQUE) drawCropped(wallpaperSharp, 1f)
-                        if (blurredDim != null && a > OVERLAY_HIDDEN) drawCropped(blurredDim, a)
-                        else if (a > OVERLAY_HIDDEN) drawRect(Color.Black, alpha = EXPANDED_DIM * a)
-                    }
-                )
-            } else {
-                Box(
-                    Modifier.fillMaxSize().drawBehind {
-                        val a = overlayAlpha
-                        if (a >= OVERLAY_OPAQUE) {
-                            drawRect(presetBrushDim) // one layer when open
-                        } else {
-                            drawRect(presetBrush)
-                            if (a > OVERLAY_HIDDEN) drawRect(Color.Black, alpha = EXPANDED_DIM * a)
-                        }
-                    }
-                )
-            }
-            // Video wallpapers can't be pre-dimmed: dim them with a draw-time alpha.
-            if (playAerial || playLocalVideo) {
-                Box(
-                    Modifier.fillMaxSize().drawBehind {
-                        val a = overlayAlpha
-                        if (a > OVERLAY_HIDDEN) drawRect(Color.Black, alpha = EXPANDED_DIM * a)
-                    }
-                )
-            }
-            when (config.scrimMode) {
-                4 -> {} // off
-                3 -> Box(Modifier.fillMaxSize().background(ScrimFull))
-                2 -> Box(Modifier.fillMaxSize().background(ScrimBottom))
-                1 -> Box(Modifier.fillMaxSize().background(ScrimTop))
-                else -> Box(Modifier.fillMaxSize().background(ScrimTopBottom))
-            }
 
             // Launch entrance: after the boot logo, wait a beat, then the glass
             // panels slide in (status bar from the top, dock from the bottom) and
@@ -739,8 +595,8 @@ fun LauncherApp(rescanTick: Int) {
                         intro = introShown,
                         expanded = dockExpanded,
                         onExpandChange = { dockExpanded = it },
-                        onLaunch = { app -> if (movePkg == null) Actions.launchApp(context, app.pkg) },
-                        onMenu = { app -> if (movePkg == null) menuFor = app },
+                        onLaunch = launchApp,
+                        onMenu = openMenu,
                     )
                     else -> {
                         // Magnetic vertical scroll: the focused row is pinned to a
@@ -756,15 +612,7 @@ fun LauncherApp(rescanTick: Int) {
                             if (config.showCategoryNames) 34.dp.toPx() else 0f
                         }
                         val pivotPx = peekPx + labelPx
-                        val vPivot = remember(pivotPx) {
-                            object : BringIntoViewSpec {
-                                override fun calculateScrollDistance(
-                                    offset: Float,
-                                    size: Float,
-                                    containerSize: Float,
-                                ): Float = offset - pivotPx
-                            }
-                        }
+                        val vPivot = rememberPivotSpec(pivotPx)
                         // Rows crossing the top edge fade out (and back in on the way
                         // down) instead of being hard-clipped by an invisible wall.
                         // Kept to the peek sliver so the focused section's label,
@@ -843,15 +691,15 @@ fun LauncherApp(rescanTick: Int) {
                                     GridSection(
                                         catApps, config, accent, movePkg, moveFocus,
                                         contentWidth, cardWidth, gap, introShown,
-                                        onLaunch = { app -> if (movePkg == null) Actions.launchApp(context, app.pkg) },
-                                        onMenu = { app -> if (movePkg == null) menuFor = app },
+                                        onLaunch = launchApp,
+                                        onMenu = openMenu,
                                     )
                                 } else {
                                     CarouselSection(
                                         catApps, config, accent, movePkg, moveFocus,
                                         cardWidth, gap,
-                                        onLaunch = { app -> if (movePkg == null) Actions.launchApp(context, app.pkg) },
-                                        onMenu = { app -> if (movePkg == null) menuFor = app },
+                                        onLaunch = launchApp,
+                                        onMenu = openMenu,
                                     )
                                 }
                             }
@@ -922,6 +770,20 @@ fun LauncherApp(rescanTick: Int) {
     }
 }
 
+/** Now formatted with [pattern], refreshed on every minute boundary; "" for an empty pattern. */
+@Composable
+private fun minuteText(pattern: String, locale: Locale, refresh: Int): String {
+    val text by produceState(initialValue = "", pattern, locale, refresh) {
+        if (pattern.isEmpty()) { value = ""; return@produceState }
+        val fmt = SimpleDateFormat(pattern, locale)
+        while (true) {
+            value = fmt.format(Date())
+            delay(60_000L - System.currentTimeMillis() % 60_000L + 50L)
+        }
+    }
+    return text
+}
+
 /** Sober startup screen: dark backdrop + a minimal spinning arc, nothing else. */
 @Composable
 private fun LoadingScreen() {
@@ -949,6 +811,3 @@ private fun LoadingScreen() {
         )
     }
 }
-
-/** Video wallpaper starts after the launch entrance (450ms wait + ~420ms of animation). */
-private const val VIDEO_START_DELAY_MS = 1_200L
