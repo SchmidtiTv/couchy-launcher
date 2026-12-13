@@ -203,7 +203,9 @@
     <string name="profile_home">Nhà</string>
     <string name="profile_action_failed">Không thể đổi hồ sơ. Cài đặt hiện tại được giữ lại.</string>
     <string name="profile_add">Thêm hồ sơ</string>
-    <string name="profile_rename">Đổi tên hồ sơ hiện tại</string>
+    <string name="profile_edit">Sửa hồ sơ hiện tại</string>
+    <string name="profile_avatar">Ảnh đại diện</string>
+    <string name="profile_avatar_none">Không có ảnh đại diện</string>
     <string name="profile_delete_named">Xóa %1$s</string>
     <string name="profile_delete_notice">Chỉ xóa hồ sơ này và tùy chọn đã lưu. Ứng dụng và hồ sơ khác vẫn còn trên TV.</string>
     <string name="profile_name">Tên hồ sơ</string>

@@ -203,7 +203,9 @@
     <string name="profile_home">Zuhause</string>
     <string name="profile_action_failed">Profile konnten nicht geändert werden. Einstellungen bleiben erhalten.</string>
     <string name="profile_add">Profil hinzufügen</string>
-    <string name="profile_rename">Aktuelles Profil umbenennen</string>
+    <string name="profile_edit">Aktuelles Profil bearbeiten</string>
+    <string name="profile_avatar">Avatar</string>
+    <string name="profile_avatar_none">Kein Avatar</string>
     <string name="profile_delete_named">%1$s löschen</string>
     <string name="profile_delete_notice">Nur dieses Profil und seine Einstellungen werden entfernt. Apps und andere Profile bleiben auf dem Fernseher.</string>
     <string name="profile_name">Profilname</string>

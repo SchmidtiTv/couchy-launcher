@@ -203,7 +203,9 @@
     <string name="profile_home">Beranda</string>
     <string name="profile_action_failed">Tidak dapat mengubah profil. Setelan yang ada dipertahankan.</string>
     <string name="profile_add">Tambah profil</string>
-    <string name="profile_rename">Ganti nama profil saat ini</string>
+    <string name="profile_edit">Edit profil saat ini</string>
+    <string name="profile_avatar">Avatar</string>
+    <string name="profile_avatar_none">Tanpa avatar</string>
     <string name="profile_delete_named">Hapus %1$s</string>
     <string name="profile_delete_notice">Hanya profil ini dan preferensinya yang dihapus. Aplikasi dan profil lain tetap ada di TV.</string>
     <string name="profile_name">Nama profil</string>

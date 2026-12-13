@@ -203,7 +203,9 @@
     <string name="profile_home">홈</string>
     <string name="profile_action_failed">프로필을 변경하지 못했습니다. 기존 설정은 유지됩니다.</string>
     <string name="profile_add">프로필 추가</string>
-    <string name="profile_rename">현재 프로필 이름 변경</string>
+    <string name="profile_edit">현재 프로필 편집</string>
+    <string name="profile_avatar">아바타</string>
+    <string name="profile_avatar_none">아바타 없음</string>
     <string name="profile_delete_named">%1$s 삭제</string>
     <string name="profile_delete_notice">이 프로필과 저장된 설정만 삭제됩니다. 앱과 다른 프로필은 TV에 남습니다.</string>
     <string name="profile_name">프로필 이름</string>

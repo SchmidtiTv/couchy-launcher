@@ -203,7 +203,9 @@
     <string name="profile_home">Casa</string>
     <string name="profile_action_failed">Impossibile modificare i profili. Le impostazioni sono conservate.</string>
     <string name="profile_add">Aggiungi profilo</string>
-    <string name="profile_rename">Rinomina profilo attuale</string>
+    <string name="profile_edit">Modifica profilo attuale</string>
+    <string name="profile_avatar">Avatar</string>
+    <string name="profile_avatar_none">Nessun avatar</string>
     <string name="profile_delete_named">Elimina %1$s</string>
     <string name="profile_delete_notice">Verranno rimossi solo questo profilo e le sue preferenze. App e altri profili restano sulla TV.</string>
     <string name="profile_name">Nome del profilo</string>

@@ -203,7 +203,9 @@
     <string name="profile_home">الرئيسية</string>
     <string name="profile_action_failed">تعذر تغيير الملفات الشخصية. تم الاحتفاظ بالإعدادات الحالية.</string>
     <string name="profile_add">إضافة ملف شخصي</string>
-    <string name="profile_rename">تغيير اسم الملف الحالي</string>
+    <string name="profile_edit">تعديل الملف الحالي</string>
+    <string name="profile_avatar">الصورة الرمزية</string>
+    <string name="profile_avatar_none">بدون صورة رمزية</string>
     <string name="profile_delete_named">حذف %1$s</string>
     <string name="profile_delete_notice">سيتم حذف هذا الملف وتفضيلاته فقط. تبقى التطبيقات والملفات الأخرى على التلفاز.</string>
     <string name="profile_name">اسم الملف الشخصي</string>

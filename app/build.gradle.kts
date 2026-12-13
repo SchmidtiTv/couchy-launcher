@@ -70,6 +70,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.profileinstaller)
+    implementation(libs.androidx.emojipicker)
 
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.datasource.okhttp)

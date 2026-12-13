@@ -148,16 +148,16 @@ class ConfigStore(private val context: Context) {
         return restored
     }
 
-    suspend fun createProfile(name: String, easyView: Boolean) {
-        context.dataStore.edit { prefs -> LocalProfiles.create(prefs, ConfigChanges.current(prefs, initialConfig()), homeName(), name, easyView) }
+    suspend fun createProfile(name: String, avatar: String, easyView: Boolean) {
+        context.dataStore.edit { prefs -> LocalProfiles.create(prefs, ConfigChanges.current(prefs, initialConfig()), homeName(), name, easyView, avatar) }
     }
 
     suspend fun switchProfile(id: String) {
         context.dataStore.edit { prefs -> LocalProfiles.switch(prefs, ConfigChanges.current(prefs, initialConfig()), homeName(), id) }
     }
 
-    suspend fun renameProfile(id: String, name: String) {
-        context.dataStore.edit { prefs -> LocalProfiles.rename(prefs, homeName(), id, name) }
+    suspend fun editProfile(id: String, name: String, avatar: String) {
+        context.dataStore.edit { prefs -> LocalProfiles.edit(prefs, homeName(), id, name, avatar) }
     }
 
     suspend fun deleteProfile(id: String) {

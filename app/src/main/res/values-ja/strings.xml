@@ -203,7 +203,9 @@
     <string name="profile_home">ホーム</string>
     <string name="profile_action_failed">プロフィールを変更できませんでした。設定は保持されます。</string>
     <string name="profile_add">プロフィールを追加</string>
-    <string name="profile_rename">現在のプロフィール名を変更</string>
+    <string name="profile_edit">現在のプロフィールを編集</string>
+    <string name="profile_avatar">アバター</string>
+    <string name="profile_avatar_none">アバターなし</string>
     <string name="profile_delete_named">%1$s を削除</string>
     <string name="profile_delete_notice">このプロフィールと設定のみ削除します。アプリと他のプロフィールはテレビに残ります。</string>
     <string name="profile_name">プロフィール名</string>

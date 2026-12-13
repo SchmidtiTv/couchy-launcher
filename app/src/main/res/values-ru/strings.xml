@@ -203,7 +203,9 @@
     <string name="profile_home">Дом</string>
     <string name="profile_action_failed">Не удалось изменить профили. Настройки сохранены.</string>
     <string name="profile_add">Добавить профиль</string>
-    <string name="profile_rename">Переименовать текущий профиль</string>
+    <string name="profile_edit">Изменить текущий профиль</string>
+    <string name="profile_avatar">Аватар</string>
+    <string name="profile_avatar_none">Без аватара</string>
     <string name="profile_delete_named">Удалить %1$s</string>
     <string name="profile_delete_notice">Будут удалены только этот профиль и его настройки. Приложения и другие профили останутся на телевизоре.</string>
     <string name="profile_name">Имя профиля</string>

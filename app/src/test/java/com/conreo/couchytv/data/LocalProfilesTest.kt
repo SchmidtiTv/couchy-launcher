@@ -77,8 +77,8 @@ class LocalProfilesTest {
     @Test fun renameAndInactiveDeletionKeepCurrentPreferences() {
         val prefs = mutablePreferencesOf()
         val guest = LocalProfiles.create(prefs, home, "Home", "Guest", false)
-        LocalProfiles.rename(prefs, "Home", "default", "Family")
-        assertEquals("Family", LocalProfiles.directory(prefs, "Home")!!.entries.first().name)
+        LocalProfiles.edit(prefs, "Home", "default", "Family", "\uD83C\uDFE0")
+        assertEquals(LocalProfile("default", "Family", "\uD83C\uDFE0"), LocalProfiles.directory(prefs, "Home")!!.entries.first())
         LocalProfiles.delete(prefs, "Home", guest)
         assertEquals(1, LocalProfiles.directory(prefs, "Home")!!.entries.size)
         assertNull(prefs[LocalProfiles.dataKey(guest)])
@@ -105,6 +105,26 @@ class LocalProfilesTest {
         val before = prefs.toPreferences()
         assertThrows(IllegalArgumentException::class.java) { LocalProfiles.create(prefs, home, "Home", "Extra", false) }
         assertEquals(before, prefs)
+    }
+
+    @Test fun avatarsAreStoredAndBounded() {
+        val prefs = mutablePreferencesOf()
+        val family = "\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67\u200D\uD83D\uDC66"
+        val id = LocalProfiles.create(prefs, home, "Home", "Kids", false, family)
+        assertEquals(family, LocalProfiles.directory(prefs, "Home")!!.entries.last().avatar)
+        val before = prefs.toPreferences()
+        listOf(" x", "a\nb", "x".repeat(33)).forEach { bad ->
+            assertThrows(IllegalArgumentException::class.java) { LocalProfiles.edit(prefs, "Home", id, "Kids", bad) }
+            assertThrows(IllegalArgumentException::class.java) { LocalProfiles.create(prefs, home, "Home", "Other", false, bad) }
+        }
+        assertEquals(before, prefs)
+        LocalProfiles.edit(prefs, "Home", id, "Kids", "")
+        assertEquals("", LocalProfiles.directory(prefs, "Home")!!.entries.last().avatar)
+    }
+
+    @Test fun directoryWithoutAvatarsStillLoads() {
+        val prefs = mutablePreferencesOf(LocalProfiles.KEY to """{"version":1,"activeId":"default","entries":[{"id":"default","name":"Home"}]}""")
+        assertEquals(LocalProfile("default", "Home", ""), LocalProfiles.directory(prefs, "Home")!!.entries.single())
     }
 
     @Test fun unreadableOrFutureDirectoryIsKeptAndCannotBeOverwritten() {

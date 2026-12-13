@@ -12,6 +12,7 @@ androidx-activity = "1.13.0"
 androidx-lifecycle = "2.11.1"
 androidx-datastore = "1.3.0"
 androidx-profileinstaller = "1.4.1"
+androidx-emojipicker = "1.7.0"
 
 media3 = "1.11.1"
 
@@ -32,6 +33,7 @@ androidx-activity-compose = { module = "androidx.activity:activity-compose", ver
 androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "androidx-datastore" }
 androidx-profileinstaller = { module = "androidx.profileinstaller:profileinstaller", version.ref = "androidx-profileinstaller" }
+androidx-emojipicker = { module = "androidx.emoji2:emoji2-emojipicker", version.ref = "androidx-emojipicker" }
 
 media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
 media3-datasource-okhttp = { module = "androidx.media3:media3-datasource-okhttp", version.ref = "media3" }
