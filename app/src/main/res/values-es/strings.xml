@@ -217,7 +217,9 @@
     <string name="profile_home">Inicio</string>
     <string name="profile_action_failed">No se pudieron cambiar los perfiles. Se conservan los ajustes.</string>
     <string name="profile_add">Añadir perfil</string>
-    <string name="profile_rename">Renombrar perfil actual</string>
+    <string name="profile_edit">Editar perfil actual</string>
+    <string name="profile_avatar">Avatar</string>
+    <string name="profile_avatar_none">Sin avatar</string>
     <string name="profile_delete_named">Eliminar %1$s</string>
     <string name="profile_delete_notice">Solo se eliminarán este perfil y sus preferencias. Las apps y los demás perfiles seguirán en el televisor.</string>
     <string name="profile_name">Nombre del perfil</string>

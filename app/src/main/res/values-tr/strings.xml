@@ -203,7 +203,9 @@
     <string name="profile_home">Ev</string>
     <string name="profile_action_failed">Profiller değiştirilemedi. Mevcut ayarlar korundu.</string>
     <string name="profile_add">Profil ekle</string>
-    <string name="profile_rename">Geçerli profili yeniden adlandır</string>
+    <string name="profile_edit">Geçerli profili düzenle</string>
+    <string name="profile_avatar">Avatar</string>
+    <string name="profile_avatar_none">Avatar yok</string>
     <string name="profile_delete_named">%1$s profilini sil</string>
     <string name="profile_delete_notice">Yalnızca bu profil ve tercihleri kaldırılır. Uygulamalar ve diğer profiller TV üzerinde kalır.</string>
     <string name="profile_name">Profil adı</string>

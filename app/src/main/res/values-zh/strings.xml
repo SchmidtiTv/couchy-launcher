@@ -217,7 +217,9 @@
     <string name="profile_home">主页</string>
     <string name="profile_action_failed">无法更改个人配置，现有设置已保留。</string>
     <string name="profile_add">添加个人配置</string>
-    <string name="profile_rename">重命名当前配置</string>
+    <string name="profile_edit">编辑当前配置</string>
+    <string name="profile_avatar">头像</string>
+    <string name="profile_avatar_none">无头像</string>
     <string name="profile_delete_named">删除 %1$s</string>
     <string name="profile_delete_notice">仅删除此配置及其偏好。应用和其他配置仍保留在电视上。</string>
     <string name="profile_name">配置名称</string>

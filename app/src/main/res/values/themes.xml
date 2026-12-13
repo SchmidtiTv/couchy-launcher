@@ -5,4 +5,10 @@
         <item name="android:windowBackground">@drawable/splash</item>
         <item name="android:colorBackground">@android:color/black</item>
     </style>
+
+    <!-- Emoji picker in the profile dialog: white accents and a visible focus tile on the category bar. -->
+    <style name="Theme.LiteTV.EmojiPicker" parent="Theme.LiteTV">
+        <item name="android:colorAccent">@android:color/white</item>
+        <item name="android:selectableItemBackground">@drawable/ripple_emoji_view</item>
+    </style>
 </resources>

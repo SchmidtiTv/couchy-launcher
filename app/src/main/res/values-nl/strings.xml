@@ -203,7 +203,9 @@
     <string name="profile_home">Thuis</string>
     <string name="profile_action_failed">Profielen konden niet worden gewijzigd. Instellingen blijven bewaard.</string>
     <string name="profile_add">Profiel toevoegen</string>
-    <string name="profile_rename">Huidig profiel hernoemen</string>
+    <string name="profile_edit">Huidig profiel bewerken</string>
+    <string name="profile_avatar">Avatar</string>
+    <string name="profile_avatar_none">Geen avatar</string>
     <string name="profile_delete_named">%1$s verwijderen</string>
     <string name="profile_delete_notice">Alleen dit profiel en de voorkeuren worden verwijderd. Apps en andere profielen blijven op de tv.</string>
     <string name="profile_name">Profielnaam</string>

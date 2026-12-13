@@ -220,7 +220,9 @@
     <string name="profile_home">Home</string>
     <string name="profile_action_failed">Could not change profiles. Existing settings are kept.</string>
     <string name="profile_add">Add profile</string>
-    <string name="profile_rename">Rename current profile</string>
+    <string name="profile_edit">Edit current profile</string>
+    <string name="profile_avatar">Avatar</string>
+    <string name="profile_avatar_none">No avatar</string>
     <string name="profile_delete_named">Delete %1$s</string>
     <string name="profile_delete_notice">Only this profile and its saved preferences will be removed. Apps and other profiles stay on the TV.</string>
     <string name="profile_name">Profile name</string>

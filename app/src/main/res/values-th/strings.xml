@@ -203,7 +203,9 @@
     <string name="profile_home">หน้าหลัก</string>
     <string name="profile_action_failed">เปลี่ยนโปรไฟล์ไม่ได้ การตั้งค่าเดิมยังอยู่</string>
     <string name="profile_add">เพิ่มโปรไฟล์</string>
-    <string name="profile_rename">เปลี่ยนชื่อโปรไฟล์ปัจจุบัน</string>
+    <string name="profile_edit">แก้ไขโปรไฟล์ปัจจุบัน</string>
+    <string name="profile_avatar">อวาตาร์</string>
+    <string name="profile_avatar_none">ไม่มีอวาตาร์</string>
     <string name="profile_delete_named">ลบ %1$s</string>
     <string name="profile_delete_notice">ลบเฉพาะโปรไฟล์นี้และการตั้งค่าที่บันทึกไว้ แอปและโปรไฟล์อื่นยังอยู่บนทีวี</string>
     <string name="profile_name">ชื่อโปรไฟล์</string>

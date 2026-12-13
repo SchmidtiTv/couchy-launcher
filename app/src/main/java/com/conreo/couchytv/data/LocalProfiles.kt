@@ -10,7 +10,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 @Serializable
-data class LocalProfile(val id: String, val name: String)
+data class LocalProfile(val id: String, val name: String, val avatar: String = "")
 
 @Serializable
 data class ProfileDirectory(val version: Int = 1, val activeId: String = "default", val entries: List<LocalProfile>)
@@ -45,7 +45,7 @@ internal object LocalProfiles {
                 require(d.entries.any { it.id == DEFAULT_ID } && d.entries.any { it.id == d.activeId })
                 require(d.entries.map { it.name.lowercase(Locale.ROOT) }.toSet().size == d.entries.size)
                 d.entries.forEach { p ->
-                    require(p.id.matches(idPattern) && validName(p.name))
+                    require(p.id.matches(idPattern) && validName(p.name) && validAvatar(p.avatar))
                     if (p.id != d.activeId) require(prefs.contains(dataKey(p.id)))
                 }
             }
@@ -54,6 +54,9 @@ internal object LocalProfiles {
 
     fun validName(name: String) = name == name.trim() && name.isNotEmpty() && name.length <= 32 && name.none { it.isISOControl() }
 
+    /** An avatar is one emoji (possibly a long ZWJ sequence), or empty for the name's initial. */
+    fun validAvatar(avatar: String) = avatar == avatar.trim() && avatar.length <= 32 && avatar.none { it.isISOControl() }
+
     fun readData(prefs: Preferences, id: String): ProfileData? =
         prefs[dataKey(id)]?.let { runCatching { json.decodeFromString<ProfileData>(it) }.getOrNull() }
 
@@ -61,15 +64,15 @@ internal object LocalProfiles {
         prefs[dataKey(id)] = json.encodeToString(data)
     }
 
-    fun create(prefs: MutablePreferences, current: LauncherConfig, homeName: String, name: String, easyView: Boolean): String {
+    fun create(prefs: MutablePreferences, current: LauncherConfig, homeName: String, name: String, easyView: Boolean, avatar: String = ""): String {
         val d = requireNotNull(directory(prefs, homeName))
         require(d.entries.size < MAX_PROFILES)
         val clean = name.trim()
-        require(validName(clean) && d.entries.none { it.name.equals(clean, ignoreCase = true) })
+        require(validName(clean) && validAvatar(avatar) && d.entries.none { it.name.equals(clean, ignoreCase = true) })
         val id = UUID.randomUUID().toString()
         val copy = if (easyView) current.copy(layout = LAYOUT_GRID, iconScale = 3, spacing = 3, showAppLabels = true, showCategoryNames = true) else current
         writeData(prefs, id, ProfileData(copy))
-        save(prefs, d.copy(entries = d.entries + LocalProfile(id, clean)))
+        save(prefs, d.copy(entries = d.entries + LocalProfile(id, clean, avatar)))
         return id
     }
 
@@ -84,12 +87,12 @@ internal object LocalProfiles {
         ConfigChanges.replaceForProfile(prefs, target.config.copy(setupDone = current.setupDone), target.undo)
     }
 
-    fun rename(prefs: MutablePreferences, homeName: String, id: String, name: String) {
+    fun edit(prefs: MutablePreferences, homeName: String, id: String, name: String, avatar: String) {
         val d = requireNotNull(directory(prefs, homeName))
         val clean = name.trim()
-        require(d.entries.any { it.id == id } && validName(clean))
+        require(d.entries.any { it.id == id } && validName(clean) && validAvatar(avatar))
         require(d.entries.none { it.id != id && it.name.equals(clean, ignoreCase = true) })
-        save(prefs, d.copy(entries = d.entries.map { if (it.id == id) it.copy(name = clean) else it }))
+        save(prefs, d.copy(entries = d.entries.map { if (it.id == id) it.copy(name = clean, avatar = avatar) else it }))
     }
 
     fun delete(prefs: MutablePreferences, homeName: String, id: String) {
