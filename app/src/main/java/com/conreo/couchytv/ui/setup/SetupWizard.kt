@@ -50,6 +50,12 @@ import com.conreo.couchytv.ui.theme.WALLPAPERS
 import com.conreo.couchytv.ui.theme.brush
 import java.net.Inet4Address
 import java.net.NetworkInterface
+import androidx.compose.runtime.rememberCoroutineScope
+import com.conreo.couchytv.data.ConfigStore
+import com.conreo.couchytv.ui.dimens.ScaledUi
+import com.conreo.couchytv.ui.theme.ACCENTS
+import com.conreo.couchytv.ui.theme.LiteTvTheme
+import kotlinx.coroutines.launch
 
 /**
  * First-launch wizard. Detects the device type and guides the user to set
@@ -338,4 +344,26 @@ private fun vpnApps(context: Context): List<Pair<String, String>> {
         }
         .distinctBy { it.first }
         .sortedBy { it.second.lowercase() }
+}
+
+@Composable
+fun FirstRunSetup(store: ConfigStore, uiScale: Float) {
+    val scope = rememberCoroutineScope()
+    ScaledUi(uiScale) {
+        LiteTvTheme(accent = ACCENTS[0]) {
+            SetupWizard(
+                onDone = {
+                    scope.launch { store.update { it.copy(setupDone = true) } }
+                },
+                onVpnChosen = { pkg ->
+                    scope.launch {
+                        store.update {
+                            if (pkg == null) it.copy(showVpnButton = false, vpnApp = "")
+                            else it.copy(showVpnButton = true, vpnApp = pkg)
+                        }
+                    }
+                },
+            )
+        }
+    }
 }

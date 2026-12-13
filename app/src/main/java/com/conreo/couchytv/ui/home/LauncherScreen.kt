@@ -34,7 +34,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -57,38 +56,30 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.conreo.couchytv.Actions
 import com.conreo.couchytv.R
 import com.conreo.couchytv.data.AppArrangement
 import com.conreo.couchytv.data.AppEntry
-import com.conreo.couchytv.data.AppRepository
 import com.conreo.couchytv.data.ConfigStore
 import com.conreo.couchytv.data.LAYOUT_DOCK
 import com.conreo.couchytv.data.LAYOUT_GRID
-import com.conreo.couchytv.data.LauncherState
-import com.conreo.couchytv.data.NetStatus
 import com.conreo.couchytv.data.hasVideoWallpaper
-import com.conreo.couchytv.data.networkStatusFlow
 import com.conreo.couchytv.ui.dimens.LocalCornerRadius
 import com.conreo.couchytv.ui.dimens.ScaledUi
 import com.conreo.couchytv.ui.dimens.edgeMargin
 import com.conreo.couchytv.ui.dimens.edgeMarginPadding
 import com.conreo.couchytv.ui.dimens.uiScaleFactor
 import com.conreo.couchytv.ui.settings.SettingsSheet
-import com.conreo.couchytv.ui.setup.SetupWizard
+import com.conreo.couchytv.ui.setup.FirstRunSetup
 import com.conreo.couchytv.ui.theme.ACCENTS
 import com.conreo.couchytv.ui.theme.LiteTvTheme
 import com.conreo.couchytv.ui.theme.brush
 import com.conreo.couchytv.ui.wallpaper.Wallpaper
 import kotlin.time.Duration.Companion.milliseconds
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
 @Composable
@@ -97,16 +88,9 @@ fun LauncherApp(rescanTick: Int) {
     val store = remember { ConfigStore(context.applicationContext) }
     val scope = rememberCoroutineScope()
 
-    val stateOrNull by produceState<LauncherState?>(initialValue = null) {
-        store.state.collect { value = it }
-    }
-    val appsOrNull by produceState(initialValue = AppRepository.memoryCache, rescanTick) {
-        value = withContext(Dispatchers.Default) { AppRepository.scan(context.applicationContext) }
-    }
-    val state = stateOrNull ?: run {
-        LoadingScreen()
-        return
-    }
+    val loadedState = rememberLauncherState(store)
+    val scannedApps = rememberInstalledApps(rescanTick)
+    val state = loadedState ?: return LoadingScreen()
     val config = state.config
     val activeProfileId = state.activeProfileId
 
@@ -117,33 +101,10 @@ fun LauncherApp(rescanTick: Int) {
 
     SystemEffects(language = config.language, transparentWindow = config.hasVideoWallpaper)
 
-    if (!config.setupDone) {
-        ScaledUi(uiScale) {
-            LiteTvTheme(accent = ACCENTS[0]) {
-                SetupWizard(
-                    onDone = {
-                        scope.launch { store.update { it.copy(setupDone = true) } }
-                    },
-                    onVpnChosen = { pkg ->
-                        scope.launch {
-                            store.update {
-                                if (pkg == null) it.copy(showVpnButton = false, vpnApp = "")
-                                else it.copy(showVpnButton = true, vpnApp = pkg)
-                            }
-                        }
-                    },
-                )
-            }
-        }
-        return
-    }
+    if (!config.setupDone) return FirstRunSetup(store, uiScale)
 
-    val apps = appsOrNull ?: run {
-        LoadingScreen()
-        return
-    }
-    val net by remember { networkStatusFlow(context).flowOn(Dispatchers.IO) }
-        .collectAsStateWithLifecycle(initialValue = NetStatus())
+    val apps = scannedApps ?: return LoadingScreen()
+    val net = rememberNetStatus()
 
     val clock = rememberClock(config.h24, config.dateFormat)
 
