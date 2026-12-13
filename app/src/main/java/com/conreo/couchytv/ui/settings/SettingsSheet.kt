@@ -68,6 +68,7 @@ fun SettingsSheet(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var screen by remember { mutableStateOf(SettingsScreen.Main) }
+    val stockHome = remember { Actions.stockHome(context) }
     val pickers = rememberWallpaperPickers(store, activeProfileId, onWallpaperChanged)
     val edit: (ConfigEdit) -> Unit = { transform -> scope.launch { store.update(transform = transform) } }
 
@@ -123,6 +124,7 @@ fun SettingsSheet(
                         },
                         onLauncher = { screen = SettingsScreen.Launcher },
                         onAndroidSettings = { Actions.openSystemSettings(context) },
+                        onStockHome = stockHome?.let { home -> { onDismiss(); Actions.openStockHome(context, home) } },
                         onAbout = { screen = SettingsScreen.About },
                     )
                     SettingsScreen.Wallpaper -> WallpaperScreen(

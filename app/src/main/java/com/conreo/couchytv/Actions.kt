@@ -1,5 +1,6 @@
 package com.conreo.couchytv
 
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -72,6 +73,32 @@ object Actions {
                 Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             )
         }.onFailure { openSystemSettings(context) }
+    }
+
+    // Placeholder homes (setup recovery, the "waiting for unlock" screen) that only forward to the real home.
+    private val FALLBACK_HOMES = setOf("RecoveryActivity", "FallbackHome")
+
+    /** The TV's own home screen (Google TV, Android TV), or null when there is none besides Couchy. */
+    fun stockHome(context: Context): ComponentName? {
+        val pm = context.packageManager
+        val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        val candidates = pm.queryIntentActivities(home, 0)
+            .map { ComponentName(it.activityInfo.packageName, it.activityInfo.name) }
+            .filter { it.packageName != context.packageName && it.className.substringAfterLast('.') !in FALLBACK_HOMES }
+        val default = pm.resolveActivity(home, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)
+            ?.activityInfo?.let { ComponentName(it.packageName, it.name) }
+        return default?.takeIf { it in candidates } ?: candidates.firstOrNull()
+    }
+
+    fun openStockHome(context: Context, home: ComponentName) {
+        HomeRedirectService.allowStockHome()
+        runCatching {
+            context.startActivity(
+                Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+                    .setComponent(home)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }.onFailure { toast(context, context.getString(R.string.toast_cannot_open)) }
     }
 
     const val AERIAL_PKG = "com.neilturner.aerialviews"

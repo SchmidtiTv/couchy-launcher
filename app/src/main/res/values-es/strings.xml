@@ -60,6 +60,8 @@
     <string name="toast_config_bad">Archivo de respaldo inválido o corrupto</string>
     <string name="item_android_settings">Ajustes de Android</string>
     <string name="item_android_settings_sub">Abrir los ajustes del sistema de este dispositivo</string>
+    <string name="item_stock_home">Pantalla de inicio del TV</string>
+    <string name="item_stock_home_sub">Abrir la pantalla de inicio original del televisor</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>

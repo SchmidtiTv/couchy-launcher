@@ -53,6 +53,8 @@
     <string name="toast_config_bad">Arquivo de backup inválido ou corrompido</string>
     <string name="item_android_settings">Configurações Android</string>
     <string name="item_android_settings_sub">Abrir as configurações do sistema deste dispositivo</string>
+    <string name="item_stock_home">Tela inicial da TV</string>
+    <string name="item_stock_home_sub">Abrir a tela inicial original da TV</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>

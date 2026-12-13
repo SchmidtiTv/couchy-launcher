@@ -53,6 +53,8 @@
     <string name="toast_config_bad">Ungültige oder beschädigte Backup-Datei</string>
     <string name="item_android_settings">Android-Einstellungen</string>
     <string name="item_android_settings_sub">Systemeinstellungen dieses Geräts öffnen</string>
+    <string name="item_stock_home">TV-Startbildschirm</string>
+    <string name="item_stock_home_sub">Den ursprünglichen Startbildschirm des Fernsehers öffnen</string>
     <string name="item_wifi">WLAN</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>

@@ -53,6 +53,8 @@
     <string name="toast_config_bad">Geçersiz yedek dosyası</string>
     <string name="item_android_settings">Android ayarları</string>
     <string name="item_android_settings_sub">Bu cihazın sistem ayarlarını aç</string>
+    <string name="item_stock_home">TV ana ekranı</string>
+    <string name="item_stock_home_sub">TV\'nin orijinal ana ekranını aç</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>

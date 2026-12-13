@@ -53,6 +53,8 @@
     <string name="toast_config_bad">File di backup non valido o corrotto</string>
     <string name="item_android_settings">Impostazioni Android</string>
     <string name="item_android_settings_sub">Apri le impostazioni di sistema del dispositivo</string>
+    <string name="item_stock_home">Schermata Home della TV</string>
+    <string name="item_stock_home_sub">Apri la schermata Home originale della TV</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>

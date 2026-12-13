@@ -53,6 +53,8 @@
     <string name="toast_config_bad">ไฟล์สำรองข้อมูลไม่ถูกต้อง</string>
     <string name="item_android_settings">การตั้งค่า Android</string>
     <string name="item_android_settings_sub">เปิดการตั้งค่าระบบของอุปกรณ์นี้</string>
+    <string name="item_stock_home">หน้าจอหลักของทีวี</string>
+    <string name="item_stock_home_sub">เปิดหน้าจอหลักดั้งเดิมของทีวี</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">บลูทูธ</string>
     <string name="item_vpn">VPN</string>

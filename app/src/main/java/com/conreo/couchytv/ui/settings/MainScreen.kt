@@ -42,6 +42,7 @@ internal fun MainScreen(
     onVpn: () -> Unit,
     onLauncher: () -> Unit,
     onAndroidSettings: () -> Unit,
+    onStockHome: (() -> Unit)?,
     onAbout: () -> Unit,
 ) {
     Column(
@@ -134,6 +135,14 @@ internal fun MainScreen(
             supportingContent = { Text(stringResource(R.string.item_android_settings_sub)) },
             leadingContent = { Icon(AppIcons.Gear, contentDescription = null) },
         )
+        if (onStockHome != null) {
+            SettingsItem(
+                selected = false, onClick = onStockHome,
+                headlineContent = { Text(stringResource(R.string.item_stock_home)) },
+                supportingContent = { Text(stringResource(R.string.item_stock_home_sub)) },
+                leadingContent = { Icon(AppIcons.Home, contentDescription = null) },
+            )
+        }
         SettingsItem(
             selected = false, onClick = onAbout,
             headlineContent = { Text(stringResource(R.string.item_about)) },

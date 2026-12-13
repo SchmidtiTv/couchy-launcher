@@ -54,6 +54,8 @@
     <string name="item_launcher_settings_sub">Language, VPN button, save and restore</string>
     <string name="item_android_settings">Android settings</string>
     <string name="item_android_settings_sub">Open the system settings of this device</string>
+    <string name="item_stock_home">TV home screen</string>
+    <string name="item_stock_home_sub">Open the TV\'s original home screen</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>

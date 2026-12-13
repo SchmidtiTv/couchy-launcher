@@ -53,6 +53,8 @@
     <string name="toast_config_bad">Ongeldig of beschadigd back-upbestand</string>
     <string name="item_android_settings">Android-instellingen</string>
     <string name="item_android_settings_sub">Open de systeeminstellingen van dit apparaat</string>
+    <string name="item_stock_home">Startscherm van de tv</string>
+    <string name="item_stock_home_sub">Het oorspronkelijke startscherm van de tv openen</string>
     <string name="item_wifi">Wifi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>

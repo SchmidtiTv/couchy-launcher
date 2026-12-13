@@ -53,6 +53,8 @@
     <string name="toast_config_bad">無効または破損したバックアップファイル</string>
     <string name="item_android_settings">Android設定</string>
     <string name="item_android_settings_sub">このデバイスのシステム設定を開く</string>
+    <string name="item_stock_home">テレビのホーム画面</string>
+    <string name="item_stock_home_sub">テレビ本来のホーム画面を開く</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>

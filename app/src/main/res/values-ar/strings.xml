@@ -53,6 +53,8 @@
     <string name="toast_config_bad">ملف النسخ الاحتياطي غير صالح أو تالف</string>
     <string name="item_android_settings">إعدادات Android</string>
     <string name="item_android_settings_sub">فتح إعدادات النظام لهذا الجهاز</string>
+    <string name="item_stock_home">الشاشة الرئيسية للتلفزيون</string>
+    <string name="item_stock_home_sub">فتح الشاشة الرئيسية الأصلية للتلفزيون</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">بلوتوث</string>
     <string name="item_vpn">VPN</string>

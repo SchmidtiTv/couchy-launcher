@@ -53,6 +53,8 @@
     <string name="toast_config_bad">File cadangan tidak valid atau rusak</string>
     <string name="item_android_settings">Pengaturan Android</string>
     <string name="item_android_settings_sub">Buka pengaturan sistem perangkat ini</string>
+    <string name="item_stock_home">Layar utama TV</string>
+    <string name="item_stock_home_sub">Buka layar utama bawaan TV</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>

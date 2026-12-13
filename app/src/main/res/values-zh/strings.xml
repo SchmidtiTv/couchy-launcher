@@ -60,6 +60,8 @@
     <string name="toast_config_bad">备份文件无效或损坏</string>
     <string name="item_android_settings">Android 设置</string>
     <string name="item_android_settings_sub">打开此设备的系统设置</string>
+    <string name="item_stock_home">电视主屏幕</string>
+    <string name="item_stock_home_sub">打开电视自带的主屏幕</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">蓝牙</string>
     <string name="item_vpn">VPN</string>

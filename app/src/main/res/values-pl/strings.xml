@@ -53,6 +53,8 @@
     <string name="toast_config_bad">Nieprawidłowy plik kopii zapasowej</string>
     <string name="item_android_settings">Ustawienia Androida</string>
     <string name="item_android_settings_sub">Otwórz ustawienia systemowe tego urządzenia</string>
+    <string name="item_stock_home">Ekran główny telewizora</string>
+    <string name="item_stock_home_sub">Otwórz oryginalny ekran główny telewizora</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>

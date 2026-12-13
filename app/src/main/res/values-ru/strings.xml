@@ -53,6 +53,8 @@
     <string name="toast_config_bad">Неверный файл резервной копии</string>
     <string name="item_android_settings">Настройки Android</string>
     <string name="item_android_settings_sub">Открыть системные настройки устройства</string>
+    <string name="item_stock_home">Главный экран ТВ</string>
+    <string name="item_stock_home_sub">Открыть стандартный главный экран телевизора</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>

@@ -60,6 +60,8 @@
     <string name="toast_config_bad">Fichier de sauvegarde invalide ou corrompu</string>
     <string name="item_android_settings">Paramètres Android</string>
     <string name="item_android_settings_sub">Ouvrir les paramètres système de l\'appareil</string>
+    <string name="item_stock_home">Écran d\'accueil du téléviseur</string>
+    <string name="item_stock_home_sub">Ouvrir l\'écran d\'accueil d\'origine du téléviseur</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>

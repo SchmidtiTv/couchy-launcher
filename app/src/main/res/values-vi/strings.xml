@@ -53,6 +53,8 @@
     <string name="toast_config_bad">Tệp sao lưu không hợp lệ</string>
     <string name="item_android_settings">Cài đặt Android</string>
     <string name="item_android_settings_sub">Mở cài đặt hệ thống của thiết bị này</string>
+    <string name="item_stock_home">Màn hình chính của TV</string>
+    <string name="item_stock_home_sub">Mở màn hình chính gốc của TV</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">Bluetooth</string>
     <string name="item_vpn">VPN</string>

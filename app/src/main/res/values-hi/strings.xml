@@ -53,6 +53,8 @@
     <string name="toast_config_bad">अमान्य बैकअप फ़ाइल</string>
     <string name="item_android_settings">Android सेटिंग्स</string>
     <string name="item_android_settings_sub">इस डिवाइस की सिस्टम सेटिंग्स खोलें</string>
+    <string name="item_stock_home">टीवी होम स्क्रीन</string>
+    <string name="item_stock_home_sub">टीवी की मूल होम स्क्रीन खोलें</string>
     <string name="item_wifi">वाई-फ़ाई</string>
     <string name="item_bluetooth">ब्लूटूथ</string>
     <string name="item_vpn">VPN</string>

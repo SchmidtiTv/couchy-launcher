@@ -53,6 +53,8 @@
     <string name="toast_config_bad">잘못된 백업 파일</string>
     <string name="item_android_settings">Android 설정</string>
     <string name="item_android_settings_sub">이 기기의 시스템 설정 열기</string>
+    <string name="item_stock_home">TV 홈 화면</string>
+    <string name="item_stock_home_sub">TV의 기본 홈 화면 열기</string>
     <string name="item_wifi">Wi-Fi</string>
     <string name="item_bluetooth">블루투스</string>
     <string name="item_vpn">VPN</string>
