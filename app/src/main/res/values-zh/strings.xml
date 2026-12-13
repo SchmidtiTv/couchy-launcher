@@ -181,7 +181,7 @@
     <string name="wizard_vpn_none">此设备上未检测到 VPN 应用。</string>
     <string name="wizard_vpn_skip">跳过 — 隐藏 VPN 按钮</string>
     <string name="wizard_done_title">一切就绪</string>
-    <string name="wizard_tips">提示：\n• 在任何应用上长按 OK 查看选项 — 移动、隐藏、应用信息、强制停止、卸载\n• 从顶行按上键访问时钟和设置\n• 齿轮图标打开设置：Wi-Fi、蓝牙、壁纸、分类、显示等</string>
+    <string name="wizard_tips">提示：\n• 在任何应用上长按 OK 查看选项 — 移动、隐藏、应用信息、强制停止、卸载\n• 从顶行按上键访问时钟和设置\n• 时钟打开设置：Wi-Fi、蓝牙、壁纸、分类、显示等</string>
     <string name="wizard_rerun_note">您可以随时从设置 &gt; 关于重新运行此向导。</string>
     <string name="wizard_start">开始使用 Couchy</string>
     <string name="wizard_no_chooser">此设备没有主页选择器 — 请使用上面显示的 ADB 方法</string>

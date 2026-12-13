@@ -189,7 +189,7 @@
     <string name="wizard_vpn_none">Aucune appli VPN détectée sur cet appareil.</string>
     <string name="wizard_vpn_skip">Passer — masquer le bouton VPN</string>
     <string name="wizard_done_title">Tout est prêt</string>
-    <string name="wizard_tips">Astuces :\n• Maintenez OK sur une appli pour les options — déplacer, masquer, infos, forcer l\'arrêt, désinstaller\n• Appuyez sur Haut depuis la première rangée pour atteindre l\'horloge et les paramètres\n• L\'engrenage ouvre les paramètres : Wi-Fi, Bluetooth, fond d\'écran, sections, affichage et plus</string>
+    <string name="wizard_tips">Astuces :\n• Maintenez OK sur une appli pour les options — déplacer, masquer, infos, forcer l\'arrêt, désinstaller\n• Appuyez sur Haut depuis la première rangée pour atteindre l\'horloge et les paramètres\n• L\'horloge ouvre les paramètres : Wi-Fi, Bluetooth, fond d\'écran, sections, affichage et plus</string>
     <string name="wizard_rerun_note">Vous pouvez relancer cet assistant à tout moment via Paramètres &gt; À propos.</string>
     <string name="wizard_start">Commencer avec Couchy</string>
     <string name="wizard_no_chooser">Cet appareil n\'a pas de sélecteur d\'accueil — utilisez la méthode ADB ci-dessus</string>

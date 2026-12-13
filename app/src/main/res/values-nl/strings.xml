@@ -167,7 +167,7 @@
     <string name="wizard_vpn_none">Geen VPN-app gedetecteerd op dit apparaat.</string>
     <string name="wizard_vpn_skip">Overslaan — VPN-knop verbergen</string>
     <string name="wizard_done_title">Helemaal klaar</string>
-    <string name="wizard_tips">Tips:\n• Houd OK ingedrukt op een app voor opties — verplaatsen, verbergen, app-info, geforceerd stoppen, verwijderen\n• Druk Omhoog vanaf de bovenste rij om klok en instellingen te bereiken\n• Het tandwiel opent de instellingen: wifi, Bluetooth, achtergrond, secties, weergave en meer</string>
+    <string name="wizard_tips">Tips:\n• Houd OK ingedrukt op een app voor opties — verplaatsen, verbergen, app-info, geforceerd stoppen, verwijderen\n• Druk Omhoog vanaf de bovenste rij om klok en instellingen te bereiken\n• De klok opent de instellingen: wifi, Bluetooth, achtergrond, secties, weergave en meer</string>
     <string name="wizard_rerun_note">Je kunt deze wizard op elk moment opnieuw uitvoeren via Instellingen &gt; Over.</string>
     <string name="wizard_start">Begin met Couchy</string>
     <string name="wizard_no_chooser">Dit apparaat heeft geen homekiezer — gebruik de hierboven getoonde ADB-methode</string>

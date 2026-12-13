@@ -181,7 +181,7 @@
     <string name="wizard_vpn_none">No se detectó ninguna app VPN en este dispositivo.</string>
     <string name="wizard_vpn_skip">Omitir — ocultar botón VPN</string>
     <string name="wizard_done_title">Todo listo</string>
-    <string name="wizard_tips">Consejos:\n• Mantenga OK en cualquier app para opciones — mover, ocultar, info, forzar detención, desinstalar\n• Presione Arriba desde la fila superior para acceder al reloj y los ajustes\n• El engranaje abre los ajustes: Wi-Fi, Bluetooth, fondo, secciones, pantalla y más</string>
+    <string name="wizard_tips">Consejos:\n• Mantenga OK en cualquier app para opciones — mover, ocultar, info, forzar detención, desinstalar\n• Presione Arriba desde la fila superior para acceder al reloj y los ajustes\n• El reloj abre los ajustes: Wi-Fi, Bluetooth, fondo, secciones, pantalla y más</string>
     <string name="wizard_rerun_note">Puede volver a ejecutar este asistente en cualquier momento desde Ajustes &gt; Acerca de.</string>
     <string name="wizard_start">Comenzar con Couchy</string>
     <string name="wizard_no_chooser">Este dispositivo no tiene selector de inicio — use el método ADB mostrado</string>

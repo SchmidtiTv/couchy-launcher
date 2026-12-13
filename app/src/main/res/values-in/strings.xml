@@ -167,7 +167,7 @@
     <string name="wizard_vpn_none">Tidak ada aplikasi VPN terdeteksi di perangkat ini.</string>
     <string name="wizard_vpn_skip">Lewati — sembunyikan tombol VPN</string>
     <string name="wizard_done_title">Semua siap</string>
-    <string name="wizard_tips">Tips:\n• Tahan OK pada aplikasi apa pun untuk opsi — pindahkan, sembunyikan, info aplikasi, paksa berhenti, copot pemasangan\n• Tekan Atas dari baris teratas untuk mengakses jam dan pengaturan\n• Ikon roda gigi membuka pengaturan: Wi-Fi, Bluetooth, wallpaper, bagian, tampilan, dan lainnya</string>
+    <string name="wizard_tips">Tips:\n• Tahan OK pada aplikasi apa pun untuk opsi — pindahkan, sembunyikan, info aplikasi, paksa berhenti, copot pemasangan\n• Tekan Atas dari baris teratas untuk mengakses jam dan pengaturan\n• Jam membuka pengaturan: Wi-Fi, Bluetooth, wallpaper, bagian, tampilan, dan lainnya</string>
     <string name="wizard_rerun_note">Anda dapat menjalankan wizard ini lagi kapan saja dari Pengaturan &gt; Tentang.</string>
     <string name="wizard_start">Mulai menggunakan Couchy</string>
     <string name="wizard_no_chooser">Perangkat ini tidak memiliki pemilih layar utama — gunakan metode ADB yang ditunjukkan di atas</string>

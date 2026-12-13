@@ -144,9 +144,10 @@ fun LauncherApp(rescanTick: Int) {
                     StatusBar(
                         time = clock.time,
                         date = clock.date,
+                        profile = state.profiles?.entries?.find { it.id == activeProfileId },
                         glass = config.statusBarGlass,
                         cornerIndex = config.statusBarCorner,
-                        onSettingsClick = { showSettings = true },
+                        onClick = { showSettings = true },
                     )
                 }
                 when (config.layout) {

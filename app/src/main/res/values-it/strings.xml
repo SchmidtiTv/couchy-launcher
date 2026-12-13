@@ -167,7 +167,7 @@
     <string name="wizard_vpn_none">Nessuna app VPN rilevata su questo dispositivo.</string>
     <string name="wizard_vpn_skip">Salta — nascondi pulsante VPN</string>
     <string name="wizard_done_title">Tutto pronto</string>
-    <string name="wizard_tips">Suggerimenti:\n• Tieni premuto OK su qualsiasi app per le opzioni — sposta, nascondi, info app, forza arresto, disinstalla\n• Premi Su dalla prima riga per accedere a orologio e impostazioni\n• L\'ingranaggio apre le impostazioni: Wi-Fi, Bluetooth, sfondo, sezioni, schermo e altro</string>
+    <string name="wizard_tips">Suggerimenti:\n• Tieni premuto OK su qualsiasi app per le opzioni — sposta, nascondi, info app, forza arresto, disinstalla\n• Premi Su dalla prima riga per accedere a orologio e impostazioni\n• L\'orologio apre le impostazioni: Wi-Fi, Bluetooth, sfondo, sezioni, schermo e altro</string>
     <string name="wizard_rerun_note">Puoi eseguire di nuovo questa procedura guidata in qualsiasi momento da Impostazioni &gt; Informazioni.</string>
     <string name="wizard_start">Inizia a usare Couchy</string>
     <string name="wizard_no_chooser">Questo dispositivo non ha un selettore Home — usa il metodo ADB mostrato sopra</string>

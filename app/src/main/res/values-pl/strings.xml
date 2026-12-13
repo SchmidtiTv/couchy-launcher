@@ -167,7 +167,7 @@
     <string name="wizard_vpn_none">Nie wykryto aplikacji VPN na tym urządzeniu.</string>
     <string name="wizard_vpn_skip">Pomiń — ukryj przycisk VPN</string>
     <string name="wizard_done_title">Wszystko gotowe</string>
-    <string name="wizard_tips">Wskazówki:\n• Przytrzymaj OK na dowolnej aplikacji, aby zobaczyć opcje — przenieś, ukryj, informacje o aplikacji, wymuś zatrzymanie, odinstaluj\n• Naciśnij W górę z górnego wiersza, aby uzyskać dostęp do zegara i ustawień\n• Koło zębate otwiera ustawienia: Wi-Fi, Bluetooth, tapeta, sekcje, ekran i więcej</string>
+    <string name="wizard_tips">Wskazówki:\n• Przytrzymaj OK na dowolnej aplikacji, aby zobaczyć opcje — przenieś, ukryj, informacje o aplikacji, wymuś zatrzymanie, odinstaluj\n• Naciśnij W górę z górnego wiersza, aby uzyskać dostęp do zegara i ustawień\n• Zegar otwiera ustawienia: Wi-Fi, Bluetooth, tapeta, sekcje, ekran i więcej</string>
     <string name="wizard_rerun_note">Możesz ponownie uruchomić tego kreatora w dowolnym momencie z Ustawienia &gt; O aplikacji.</string>
     <string name="wizard_start">Zacznij korzystać z Couchy</string>
     <string name="wizard_no_chooser">To urządzenie nie ma selektora ekranu głównego — użyj metody ADB pokazanej powyżej</string>
