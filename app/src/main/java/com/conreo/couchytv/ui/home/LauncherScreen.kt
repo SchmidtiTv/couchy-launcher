@@ -72,7 +72,6 @@ import com.conreo.couchytv.R
 import com.conreo.couchytv.data.AppArrangement
 import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.data.AppRepository
-import com.conreo.couchytv.data.BuiltinAerials
 import com.conreo.couchytv.data.ConfigStore
 import com.conreo.couchytv.data.LAYOUT_DOCK
 import com.conreo.couchytv.data.LAYOUT_GRID
@@ -93,11 +92,8 @@ import com.conreo.couchytv.ui.setup.SetupWizard
 import com.conreo.couchytv.ui.theme.ACCENTS
 import com.conreo.couchytv.ui.theme.LiteTvTheme
 import com.conreo.couchytv.ui.theme.brush
-import com.conreo.couchytv.ui.wallpaper.WallpaperBackground
-import com.conreo.couchytv.ui.wallpaper.photoWallpaper
+import com.conreo.couchytv.ui.wallpaper.Wallpaper
 import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flowOn
@@ -189,7 +185,7 @@ fun LauncherApp(rescanTick: Int) {
     var menuFor by remember { mutableStateOf<AppEntry?>(null) }
     val moveMode = rememberMoveMode()
     var showSettings by remember { mutableStateOf(false) }
-    var wallpaperVersion by remember { mutableIntStateOf(0) }
+    var wallpaperReloads by remember { mutableIntStateOf(0) }
 
     val arrangement = remember(apps, config) { AppArrangement(config, apps) }
     val accent = ACCENTS[config.accent.coerceIn(0, ACCENTS.size - 1)]
@@ -216,37 +212,6 @@ fun LauncherApp(rescanTick: Int) {
         if (moveMode.isActive) runCatching { moveMode.focus.requestFocus() }
     }
 
-    val (wallpaperSharp, wallpaperBlurred) = photoWallpaper(
-        store, config.useCustomWallpaper, config.photoId, wallpaperVersion,
-    )
-    val aerialWallpaper by produceState<String?>(
-        initialValue = null,
-        config.useBuiltinAerials, config.builtinSource, wallpaperVersion,
-    ) {
-        if (!config.useBuiltinAerials) {
-            value = null
-            return@produceState
-        }
-        val aerials = withContext(Dispatchers.IO) {
-            BuiltinAerials.load(context, config.builtinSource)
-        }
-        if (aerials.isEmpty()) return@produceState
-        val current = value
-        var next = aerials.random()
-        if (aerials.size > 1) while (next == current) next = aerials.random()
-        value = next
-        delay(10.minutes)
-        wallpaperVersion++
-    }
-
-    var aerialError by remember { mutableStateOf(false) }
-    LaunchedEffect(aerialError, net.connected) {
-        if (!aerialError) return@LaunchedEffect
-        delay(if (net.connected) 2.5.seconds else 6.seconds)
-        aerialError = false
-        wallpaperVersion++
-    }
-
     val corner: Dp = CORNER_RADII[config.cornerRadius.coerceIn(0, CORNER_RADII.size - 1)]
     Box(Modifier.fillMaxSize()) {
     ScaledUi(uiScale) {
@@ -260,17 +225,7 @@ fun LauncherApp(rescanTick: Int) {
                     if (edit != null) scope.launch { store.update(transform = edit) }
                 }
         ) {
-            WallpaperBackground(
-                config = config,
-                aerial = aerialWallpaper,
-                online = net.connected,
-                aerialFailed = aerialError,
-                sharp = wallpaperSharp,
-                blurred = wallpaperBlurred,
-                dimmed = dockExpanded,
-                onAerialEnded = { wallpaperVersion++ },
-                onAerialError = { aerialError = true },
-            )
+            Wallpaper(store, config, online = net.connected, dimmed = dockExpanded, reloads = wallpaperReloads)
 
             var introShown by remember { mutableStateOf(false) }
             LaunchedEffect(Unit) { delay(450.milliseconds); introShown = true }
@@ -449,7 +404,7 @@ fun LauncherApp(rescanTick: Int) {
                     apps = apps,
                     store = store,
                     onDismiss = { showSettings = false },
-                    onWallpaperChanged = { wallpaperVersion++ },
+                    onWallpaperChanged = { wallpaperReloads++ },
                     onRerunWizard = {
                         showSettings = false
                         scope.launch { store.update { it.copy(setupDone = false) } }
