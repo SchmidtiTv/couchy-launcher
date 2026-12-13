@@ -1,5 +1,6 @@
 package com.conreo.couchytv.ui.home
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateDpAsState
@@ -22,7 +23,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -45,6 +45,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.conreo.couchytv.data.AppEntry
@@ -54,7 +55,6 @@ import com.conreo.couchytv.ui.SmoothCornerShape
 import com.conreo.couchytv.ui.dimens.LocalCornerRadius
 import com.conreo.couchytv.ui.dimens.dockPanelRadius
 import com.conreo.couchytv.ui.dimens.fitRow
-import kotlinx.coroutines.delay
 
 /* ----- dock: floating glass panel with one row; Down = full grid over blurred bg ----- */
 
@@ -78,7 +78,7 @@ internal fun DockArea(
     val gridFocus = remember { FocusRequester() }
     // Back closes the open grid (returns to the dock); when closed it falls
     // through to the activity's no-op, so Back never exits the home screen.
-    androidx.activity.compose.BackHandler(enabled = expanded) { onExpandChange(false) }
+    BackHandler(enabled = expanded) { onExpandChange(false) }
     // Which dock column the user pressed Down from, so the grid opens focused on
     // that column of the 2nd row — pressing Down moves down, not back to icon #1.
     var expandFromCol by remember { mutableIntStateOf(0) }
@@ -117,7 +117,7 @@ internal fun DockArea(
         // Distance between the grid's row-0 spot (top, 24dp pad) and the dock's
         // row-0 spot (bottom): the grid slides straight out of / back into the
         // dock icons, so the same icons read as one set rising and sinking.
-        val dockRisePx = with(androidx.compose.ui.platform.LocalDensity.current) {
+        val dockRisePx = with(LocalDensity.current) {
             (maxHeight - peekH - cardHeight - 52.dp).toPx()
         }.toInt().coerceAtLeast(0)
         // Row spacing morphs from a wide "dock" gap down to the tight grid gap as

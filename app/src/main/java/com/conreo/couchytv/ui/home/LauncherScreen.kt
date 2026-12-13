@@ -1,18 +1,29 @@
 package com.conreo.couchytv.ui.home
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.drawable.ColorDrawable
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.gestures.BringIntoViewSpec
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +36,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,8 +48,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
@@ -51,6 +63,7 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -58,18 +71,29 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.os.ConfigurationCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.conreo.couchytv.Actions
+import com.conreo.couchytv.MainActivity
+import com.conreo.couchytv.R
 import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.data.AppRepository
+import com.conreo.couchytv.data.BuiltinAerials
 import com.conreo.couchytv.data.ConfigStore
+import com.conreo.couchytv.data.DATE_FORMATS
 import com.conreo.couchytv.data.LAYOUT_DOCK
 import com.conreo.couchytv.data.LAYOUT_GRID
+import com.conreo.couchytv.data.LauncherState
 import com.conreo.couchytv.data.NetStatus
 import com.conreo.couchytv.data.networkStatusFlow
 import com.conreo.couchytv.ui.ACCENTS
@@ -111,18 +135,18 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Unwrap a (possibly wrapped) Context to its host Activity, or null. */
-private fun android.content.Context.findActivity(): android.app.Activity? {
-    var c: android.content.Context? = this
-    while (c is android.content.ContextWrapper) {
-        if (c is android.app.Activity) return c
+private fun Context.findActivity(): Activity? {
+    var c: Context? = this
+    while (c is ContextWrapper) {
+        if (c is Activity) return c
         c = c.baseContext
     }
     return null
 }
 
 @OptIn(
-    androidx.compose.foundation.ExperimentalFoundationApi::class,
-    androidx.compose.ui.ExperimentalComposeUiApi::class,
+    ExperimentalFoundationApi::class,
+    ExperimentalComposeUiApi::class,
 )
 @Composable
 fun LauncherApp(rescanTick: Int) {
@@ -132,7 +156,7 @@ fun LauncherApp(rescanTick: Int) {
 
     // Wait for the persisted config before drawing anything, so the setup
     // wizard never flashes for users who already completed it.
-    val stateOrNull by produceState<com.conreo.couchytv.data.LauncherState?>(initialValue = null) {
+    val stateOrNull by produceState<LauncherState?>(initialValue = null) {
         store.state.collect { value = it }
     }
     // Kick off the app scan on the FIRST composition — concurrent with the
@@ -151,7 +175,7 @@ fun LauncherApp(rescanTick: Int) {
 
     val uiScale = uiScaleFactor(
         config.uiScale,
-        androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp,
+        LocalConfiguration.current.screenWidthDp,
     )
 
     // Mirror the chosen language to SharedPreferences (which attachBaseContext
@@ -159,8 +183,8 @@ fun LauncherApp(rescanTick: Int) {
     // locale takes effect without a restart.
     val activity = remember(context) { context.findActivity() }
     LaunchedEffect(config.language) {
-        if (com.conreo.couchytv.MainActivity.currentLocalePref(context) != config.language) {
-            com.conreo.couchytv.MainActivity.persistLocale(context, config.language)
+        if (MainActivity.currentLocalePref(context) != config.language) {
+            MainActivity.persistLocale(context, config.language)
             activity?.recreate()
         }
     }
@@ -172,7 +196,7 @@ fun LauncherApp(rescanTick: Int) {
     LaunchedEffect(activity, videoWallpaper) {
         activity?.window?.setBackgroundDrawable(
             if (videoWallpaper) null
-            else android.graphics.drawable.ColorDrawable(android.graphics.Color.BLACK)
+            else ColorDrawable(Color.Black.toArgb())
         )
     }
 
@@ -211,11 +235,11 @@ fun LauncherApp(rescanTick: Int) {
 
     // Bump on every ON_RESUME so the clock/date refresh immediately after
     // sleep — they normally only tick on minute boundaries via produceState.
-    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     var resumeTick by remember { mutableIntStateOf(0) }
     DisposableEffect(lifecycleOwner) {
-        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) resumeTick++
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) resumeTick++
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
@@ -224,8 +248,8 @@ fun LauncherApp(rescanTick: Int) {
     // Format with the app's current locale (reflects the language override, and
     // recomposes on change) — not Locale.getDefault(), which the framework can
     // reset, leaving the date stuck in the previous language.
-    val locale = androidx.core.os.ConfigurationCompat
-        .getLocales(androidx.compose.ui.platform.LocalConfiguration.current)
+    val locale = ConfigurationCompat
+        .getLocales(LocalConfiguration.current)
         .get(0) ?: Locale.getDefault()
     val time by produceState(initialValue = "", config.h24, locale, resumeTick) {
         val fmt = SimpleDateFormat(if (config.h24) "HH:mm" else "h:mm a", locale)
@@ -235,7 +259,7 @@ fun LauncherApp(rescanTick: Int) {
         }
     }
     val date by produceState(initialValue = "", config.dateFormat, locale, resumeTick) {
-        val pattern = com.conreo.couchytv.data.DATE_FORMATS
+        val pattern = DATE_FORMATS
             .getOrElse(config.dateFormat) { "" }
         if (pattern.isEmpty()) { value = ""; return@produceState }
         val fmt = SimpleDateFormat(pattern, locale)
@@ -248,7 +272,7 @@ fun LauncherApp(rescanTick: Int) {
     // Photo files left behind by profile deletes, undo or restores. Runs once, late and
     // on IO, so it never competes with the first frames.
     LaunchedEffect(Unit) {
-        kotlinx.coroutines.delay(10_000)
+        delay(10_000)
         runCatching { store.collectUnusedPhotos() }
     }
 
@@ -464,8 +488,8 @@ fun LauncherApp(rescanTick: Int) {
                 // The dock-expanded dim is baked in here, once, so the open grid
                 // paints ONE full-screen layer instead of sharp + blur + dim.
                 val blurred = decodeDownsampled(f, maxWidth = 96)
-                    ?.let { b -> b.copy(b.config ?: android.graphics.Bitmap.Config.RGB_565, true) }
-                    ?.also { android.graphics.Canvas(it).drawColor(EXPANDED_DIM_ARGB) }
+                    ?.let { b -> b.copy(b.config ?: Bitmap.Config.RGB_565, true) }
+                    ?.also { Canvas(it).drawColor(EXPANDED_DIM_ARGB) }
                     ?.also { it.prepareToDraw() }?.asImageBitmap()
                 sharp to blurred
             }.getOrDefault(null to null)
@@ -479,7 +503,7 @@ fun LauncherApp(rescanTick: Int) {
     // scaling RGB equals black-at-EXPANDED_DIM painted over it).
     val presetBrushDim = remember(config.wallpaper) {
         val keep = 1f - EXPANDED_DIM
-        androidx.compose.ui.graphics.Brush.linearGradient(
+        Brush.linearGradient(
             WALLPAPERS[config.wallpaper.coerceIn(0, WALLPAPERS.size - 1)].colors.map {
                 Color(it.red * keep, it.green * keep, it.blue * keep, it.alpha)
             }
@@ -500,7 +524,7 @@ fun LauncherApp(rescanTick: Int) {
         // changes, the previous video keeps playing until the new one is
         // picked, instead of flashing back to the preset background.
         val aerials = withContext(Dispatchers.IO) {
-            com.conreo.couchytv.data.BuiltinAerials.load(context, config.builtinSource)
+            BuiltinAerials.load(context, config.builtinSource)
         }
         if (aerials.isEmpty()) return@produceState
         // Pick one, different from the current so the uri always changes (which
@@ -530,7 +554,7 @@ fun LauncherApp(rescanTick: Int) {
     val corner: Dp = CORNER_RADII[config.cornerRadius.coerceIn(0, CORNER_RADII.size - 1)]
     Box(Modifier.fillMaxSize()) {
     ScaledUi(uiScale) {
-    androidx.compose.runtime.CompositionLocalProvider(LocalCornerRadius provides corner) {
+    CompositionLocalProvider(LocalCornerRadius provides corner) {
     LiteTvTheme(accent = accent) {
         Box(
             Modifier
@@ -722,7 +746,7 @@ fun LauncherApp(rescanTick: Int) {
                         // dock's row-1 peek) and the target row drops into place and
                         // snaps. Same peek at the bottom. The pivot leaves room for
                         // the section label + a 15%-card sliver above the focused row.
-                        val density = androidx.compose.ui.platform.LocalDensity.current
+                        val density = LocalDensity.current
                         val cardHeightPx = with(density) { (cardWidth * 9f / 16f).toPx() }
                         val peekPx = cardHeightPx * 0.15f
                         val labelPx = with(density) {
@@ -730,7 +754,7 @@ fun LauncherApp(rescanTick: Int) {
                         }
                         val pivotPx = peekPx + labelPx
                         val vPivot = remember(pivotPx) {
-                            object : androidx.compose.foundation.gestures.BringIntoViewSpec {
+                            object : BringIntoViewSpec {
                                 override fun calculateScrollDistance(
                                     offset: Float,
                                     size: Float,
@@ -752,8 +776,8 @@ fun LauncherApp(rescanTick: Int) {
                                 endY = fadePx,
                             )
                         }
-                        androidx.compose.runtime.CompositionLocalProvider(
-                            androidx.compose.foundation.gestures.LocalBringIntoViewSpec provides vPivot
+                        CompositionLocalProvider(
+                            LocalBringIntoViewSpec provides vPivot
                         ) {
                             LazyColumn(
                                 modifier = Modifier
@@ -886,10 +910,10 @@ fun LauncherApp(rescanTick: Int) {
     // logo covers that hitch instead of fading out through it.
     var booted by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { withFrameNanos {}; withFrameNanos {}; booted = true }
-    androidx.compose.animation.AnimatedVisibility(
+    AnimatedVisibility(
         visible = !booted,
-        enter = androidx.compose.animation.EnterTransition.None,
-        exit = androidx.compose.animation.fadeOut(tween(500)),
+        enter = EnterTransition.None,
+        exit = fadeOut(tween(500)),
         modifier = Modifier.fillMaxSize(),
     ) { LoadingScreen() }
     }
@@ -908,13 +932,13 @@ private fun LoadingScreen() {
             initialValue = 0.9f,
             targetValue = 1.06f,
             animationSpec = infiniteRepeatable(
-                tween(950, easing = androidx.compose.animation.core.FastOutSlowInEasing),
-                androidx.compose.animation.core.RepeatMode.Reverse,
+                tween(950, easing = FastOutSlowInEasing),
+                RepeatMode.Reverse,
             ),
             label = "pulse",
         )
         Image(
-            painter = androidx.compose.ui.res.painterResource(com.conreo.couchytv.R.drawable.ic_couch),
+            painter = painterResource(R.drawable.ic_couch),
             contentDescription = null,
             modifier = Modifier
                 .size(88.dp)

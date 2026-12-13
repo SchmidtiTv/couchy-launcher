@@ -1,5 +1,9 @@
 package com.conreo.couchytv.ui.wallpaper
 
+import android.util.Log
+import android.view.SurfaceView
+import androidx.annotation.OptIn
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -13,12 +17,32 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.okhttp.OkHttpDataSource
+import androidx.media3.exoplayer.DefaultLoadControl
+import androidx.media3.exoplayer.DefaultRenderersFactory
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import java.security.SecureRandom
+import java.security.cert.X509Certificate
+import java.util.concurrent.TimeUnit
+import javax.net.ssl.SSLContext
+import javax.net.ssl.TrustManager
+import javax.net.ssl.X509TrustManager
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import okhttp3.OkHttpClient
 
 /**
  * Shared OkHttp client (built once, lazily) that accepts any TLS cert — used
@@ -28,19 +52,19 @@ import kotlinx.coroutines.launch
  * skipping validation is acceptable. One instance for the whole app lifetime —
  * OkHttpDataSource never closes it, so sharing is safe.
  */
-internal val trustAllHttpClient: okhttp3.OkHttpClient by lazy {
-    val trustAll = object : javax.net.ssl.X509TrustManager {
-        override fun checkClientTrusted(c: Array<java.security.cert.X509Certificate>?, a: String?) {}
-        override fun checkServerTrusted(c: Array<java.security.cert.X509Certificate>?, a: String?) {}
-        override fun getAcceptedIssuers() = arrayOf<java.security.cert.X509Certificate>()
+internal val trustAllHttpClient: OkHttpClient by lazy {
+    val trustAll = object : X509TrustManager {
+        override fun checkClientTrusted(c: Array<X509Certificate>?, a: String?) {}
+        override fun checkServerTrusted(c: Array<X509Certificate>?, a: String?) {}
+        override fun getAcceptedIssuers() = arrayOf<X509Certificate>()
     }
-    val ctx = javax.net.ssl.SSLContext.getInstance("TLS")
-    ctx.init(null, arrayOf<javax.net.ssl.TrustManager>(trustAll), java.security.SecureRandom())
-    okhttp3.OkHttpClient.Builder()
+    val ctx = SSLContext.getInstance("TLS")
+    ctx.init(null, arrayOf<TrustManager>(trustAll), SecureRandom())
+    OkHttpClient.Builder()
         .sslSocketFactory(ctx.socketFactory, trustAll)
         .hostnameVerifier { _, _ -> true }
-        .connectTimeout(20, java.util.concurrent.TimeUnit.SECONDS)
-        .readTimeout(20, java.util.concurrent.TimeUnit.SECONDS)
+        .connectTimeout(20, TimeUnit.SECONDS)
+        .readTimeout(20, TimeUnit.SECONDS)
         .build()
 }
 
@@ -50,7 +74,7 @@ internal val trustAllHttpClient: okhttp3.OkHttpClient by lazy {
  * once then calls [onEnded] so aerials shuffle to the next. Releases the decoder
  * while the launcher is hidden and rebuilds it on return.
  */
-@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+@OptIn(UnstableApi::class)
 @Composable
 internal fun VideoWallpaper(
     uri: String,
@@ -61,13 +85,13 @@ internal fun VideoWallpaper(
     onError: () -> Unit = {},
 ) {
     val context = LocalContext.current
-    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    val lifecycleOwner = LocalLifecycleOwner.current
 
     // Slow fondu: a clip is hidden until its FIRST FRAME is actually rendered
     // (i.e. buffered enough to show), then fades up. On a source change the old
     // clip fades out first, so rotations are a symmetric fade out → in instead
     // of a hard cut or a half-buffered pop.
-    val alpha = remember { androidx.compose.animation.core.Animatable(0f) }
+    val alpha = remember { Animatable(0f) }
     var firstFrameGen by remember { mutableIntStateOf(0) }
 
     // The ExoPlayer — and its hardware video decoder, surface and buffers — is
@@ -77,46 +101,46 @@ internal fun VideoWallpaper(
     // background cost and a needless kill risk; the grid stays warm from cache and
     // the clip re-prepares in a few hundred ms on return. A released decoder also
     // can't churn into a false stall while the SurfaceView has no surface.
-    var player by remember { mutableStateOf<androidx.media3.exoplayer.ExoPlayer?>(null) }
+    var player by remember { mutableStateOf<ExoPlayer?>(null) }
     DisposableEffect(lifecycleOwner) {
-        fun build(): androidx.media3.exoplayer.ExoPlayer {
-            val renderers = androidx.media3.exoplayer.DefaultRenderersFactory(context)
+        fun build(): ExoPlayer {
+            val renderers = DefaultRenderersFactory(context)
                 .setEnableDecoderFallback(true) // fall back to SW decoder on odd clips
             // Stream through a trust-all OkHttp client: Apple's sylvan.apple.com
             // serves a cert chain many TV trust stores can't validate ("Trust
             // anchor not found"), which fails the TLS handshake → the aerial never
             // loads (black). Scoped to the wallpaper player only; it fetches
             // nothing but decorative public video, so there's no data to protect.
-            val http = androidx.media3.datasource.okhttp.OkHttpDataSource.Factory(trustAllHttpClient)
-            val dataSource = androidx.media3.datasource.DefaultDataSource.Factory(context, http)
-            val sourceFactory = androidx.media3.exoplayer.source.DefaultMediaSourceFactory(dataSource)
-            return androidx.media3.exoplayer.ExoPlayer.Builder(context)
+            val http = OkHttpDataSource.Factory(trustAllHttpClient)
+            val dataSource = DefaultDataSource.Factory(context, http)
+            val sourceFactory = DefaultMediaSourceFactory(dataSource)
+            return ExoPlayer.Builder(context)
                 .setRenderersFactory(renderers)
                 .setMediaSourceFactory(sourceFactory)
                 // A muted, non-interactive wallpaper never seeks, so the default
                 // 50s buffer just pins ~25-30MB of RAM. Trim it — but keep >=15s
                 // max so a slow TV network doesn't rebuffer visibly on the loop.
                 .setLoadControl(
-                    androidx.media3.exoplayer.DefaultLoadControl.Builder()
+                    DefaultLoadControl.Builder()
                         .setBufferDurationsMs(10_000, 15_000, 2_500, 5_000)
                         .setPrioritizeTimeOverSizeThresholds(true)
                         .build()
                 )
                 .build().apply {
-                    repeatMode = if (loop) androidx.media3.common.Player.REPEAT_MODE_ONE
-                        else androidx.media3.common.Player.REPEAT_MODE_OFF
+                    repeatMode = if (loop) Player.REPEAT_MODE_ONE
+                        else Player.REPEAT_MODE_OFF
                     volume = 0f
                     videoScalingMode =
-                        androidx.media3.common.C.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING
+                        C.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING
                     playWhenReady = true
                     setPlaybackSpeed(speed)
                 }
         }
-        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+        val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                androidx.lifecycle.Lifecycle.Event.ON_START ->
+                Lifecycle.Event.ON_START ->
                     if (player == null) player = build()
-                androidx.lifecycle.Lifecycle.Event.ON_STOP -> {
+                Lifecycle.Event.ON_STOP -> {
                     player?.let { runCatching { it.release() } }
                     player = null
                 }
@@ -127,7 +151,7 @@ internal fun VideoWallpaper(
         // build now instead of waiting for the next ON_START.
         if (player == null &&
             lifecycleOwner.lifecycle.currentState
-                .isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
+                .isAtLeast(Lifecycle.State.STARTED)
         ) {
             player = build()
         }
@@ -146,14 +170,14 @@ internal fun VideoWallpaper(
 
     DisposableEffect(player) {
         val p = player ?: return@DisposableEffect onDispose { }
-        val listener = object : androidx.media3.common.Player.Listener {
+        val listener = object : Player.Listener {
             override fun onRenderedFirstFrame() { firstFrameGen++ }
             override fun onPlaybackStateChanged(state: Int) {
                 // Clip finished (loop off) → advance to the next aerial.
-                if (state == androidx.media3.common.Player.STATE_ENDED) onEnded()
+                if (state == Player.STATE_ENDED) onEnded()
             }
-            override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
-                android.util.Log.w("LiteTV", "wallpaper play error ${error.errorCodeName}: $uri")
+            override fun onPlayerError(error: PlaybackException) {
+                Log.w("LiteTV", "wallpaper play error ${error.errorCodeName}: $uri")
                 onError()
             }
         }
@@ -169,7 +193,7 @@ internal fun VideoWallpaper(
         if (alpha.value > 0f) alpha.animateTo(0f, tween(450))
         val genBefore = firstFrameGen
         runCatching {
-            p.setMediaItem(androidx.media3.common.MediaItem.fromUri(uri))
+            p.setMediaItem(MediaItem.fromUri(uri))
             p.prepare()
         }
         // Stall watchdog: if no frame has rendered in 2.5s (a dead/unreachable
@@ -180,9 +204,9 @@ internal fun VideoWallpaper(
         // have no surface, so NO clip can render — tripping here would falsely flag
         // an error and drop to the gradient. Skip unless resumed.
         val resumed = lifecycleOwner.lifecycle.currentState
-            .isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+            .isAtLeast(Lifecycle.State.RESUMED)
         if (firstFrameGen == genBefore && resumed) {
-            android.util.Log.w("LiteTV", "wallpaper stalled (no frame in 2.5s), skipping: $uri")
+            Log.w("LiteTV", "wallpaper stalled (no frame in 2.5s), skipping: $uri")
             onError()
         }
     }
@@ -198,9 +222,9 @@ internal fun VideoWallpaper(
     // so the clip fade is a black cover on top instead: opaque when nothing is
     // shown yet, clear once the frame is up.
     Box(Modifier.fillMaxSize()) {
-        androidx.compose.ui.viewinterop.AndroidView(
+        AndroidView(
             modifier = Modifier.fillMaxSize(),
-            factory = { ctx -> android.view.SurfaceView(ctx) },
+            factory = { ctx -> SurfaceView(ctx) },
             // Bind the surface to whichever player is current. Re-runs when the
             // player is rebuilt on return (the old, released one needs no cleanup);
             // a no-op when it's null after release.

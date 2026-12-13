@@ -3,6 +3,9 @@ package com.conreo.couchytv.ui.home
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.gestures.BringIntoViewSpec
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -15,6 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -24,16 +28,18 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.data.LauncherConfig
 import com.conreo.couchytv.ui.AppCard
 import com.conreo.couchytv.ui.dimens.fitRow
+import kotlin.math.hypot
 
 /* --------------------- carousel: fixed selection --------------------- */
 
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun CarouselSection(
     catApps: List<AppEntry>,
@@ -52,9 +58,9 @@ internal fun CarouselSection(
     // fighting animations = the janky feel), we replace the scroll spec so
     // the ONLY scroll that ever happens places the focused card at the
     // fixed pivot (the 44dp start padding) in one smooth motion.
-    val padPx = with(androidx.compose.ui.platform.LocalDensity.current) { 44.dp.toPx() }
+    val padPx = with(LocalDensity.current) { 44.dp.toPx() }
     val pivotSpec = remember(padPx) {
-        object : androidx.compose.foundation.gestures.BringIntoViewSpec {
+        object : BringIntoViewSpec {
             override fun calculateScrollDistance(
                 offset: Float,
                 size: Float,
@@ -62,8 +68,8 @@ internal fun CarouselSection(
             ): Float = offset - padPx
         }
     }
-    androidx.compose.runtime.CompositionLocalProvider(
-        androidx.compose.foundation.gestures.LocalBringIntoViewSpec provides pivotSpec
+    CompositionLocalProvider(
+        LocalBringIntoViewSpec provides pivotSpec
     ) {
         LazyRow(
             state = state,
@@ -122,7 +128,7 @@ internal fun GridSection(
         // via `intro`; sections composed later (scroll) start settled, no replay.
         val centerR = (rows.size - 1) / 2f
         val centerC = (cols - 1) / 2f
-        val maxDist = kotlin.math.hypot(centerC.toDouble(), centerR.toDouble())
+        val maxDist = hypot(centerC.toDouble(), centerR.toDouble())
             .toFloat().coerceAtLeast(1f)
         Column(
             Modifier.width(blockWidth),
@@ -132,7 +138,7 @@ internal fun GridSection(
                 Row(horizontalArrangement = Arrangement.spacedBy(gapUsed)) {
                     rowApps.forEachIndexed { c, app ->
                         val moving = app.pkg == movePkg
-                        val dist = kotlin.math.hypot((c - centerC).toDouble(), (r - centerR).toDouble()).toFloat()
+                        val dist = hypot((c - centerC).toDouble(), (r - centerR).toDouble()).toFloat()
                         val bloom by animateFloatAsState(
                             targetValue = if (intro) 1f else 0f,
                             animationSpec = tween(

@@ -1,16 +1,16 @@
 package com.conreo.couchytv.ui.dimens
 
-import androidx.compose.foundation.layout.BoxWithConstraints
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /** Icon size steps (card width) — 5 levels for fine control. */
 val ICON_SIZES = listOf(120.dp, 150.dp, 190.dp, 230.dp, 270.dp)
@@ -49,12 +49,12 @@ val EDGE_MARGINS = listOf(0f, 0.01f, 0.02f, 0.03f, 0.04f, 0.05f)
 /** Padding that keeps UI inside the part of the screen the TV actually shows.
  *  Reads the (scaled) Configuration, so it matches the current [ScaledUi]. */
 @Composable
-fun edgeMarginPadding(index: Int): androidx.compose.foundation.layout.PaddingValues {
+fun edgeMarginPadding(index: Int): PaddingValues {
     val share = EDGE_MARGINS[index.coerceIn(0, EDGE_MARGINS.size - 1)]
-    val cfg = androidx.compose.ui.platform.LocalConfiguration.current
+    val cfg = LocalConfiguration.current
     val h = (cfg.screenWidthDp * share).dp
     val v = (cfg.screenHeightDp * share).dp
-    return androidx.compose.foundation.layout.PaddingValues(horizontal = h, vertical = v)
+    return PaddingValues(horizontal = h, vertical = v)
 }
 
 /** Global text boost (sp only, not dp): 1 = off. Raise to enlarge every label
@@ -66,25 +66,25 @@ const val FONT_BOOST = 1f
  *  Configuration so width-derived layout (dock/grid columns) stays correct. */
 @Composable
 fun ScaledUi(scale: Float, content: @Composable () -> Unit) {
-    val base = androidx.compose.ui.platform.LocalDensity.current
-    val cfg = androidx.compose.ui.platform.LocalConfiguration.current
+    val base = LocalDensity.current
+    val cfg = LocalConfiguration.current
     val scaledCfg = remember(cfg, scale) {
-        android.content.res.Configuration(cfg).apply {
+        Configuration(cfg).apply {
             screenWidthDp = (cfg.screenWidthDp / scale).toInt()
             screenHeightDp = (cfg.screenHeightDp / scale).toInt()
             smallestScreenWidthDp = (cfg.smallestScreenWidthDp / scale).toInt()
         }
     }
-    androidx.compose.runtime.CompositionLocalProvider(
-        androidx.compose.ui.platform.LocalDensity provides
-            androidx.compose.ui.unit.Density(base.density * scale, base.fontScale * FONT_BOOST),
-        androidx.compose.ui.platform.LocalConfiguration provides scaledCfg,
+    CompositionLocalProvider(
+        LocalDensity provides
+            Density(base.density * scale, base.fontScale * FONT_BOOST),
+        LocalConfiguration provides scaledCfg,
     ) { content() }
 }
 // compositionLocalOf (not static): roundness changes at runtime and must
 // recompose every reader, including those inside subcompositions like the
 // dock's BoxWithConstraints (its 2nd-row peek) — static wouldn't reach them.
-val LocalCornerRadius = androidx.compose.runtime.compositionLocalOf { 10.dp }
+val LocalCornerRadius = compositionLocalOf { 10.dp }
 
 /**
  * How many full-size cards fit in [available] width, and the spacing to use.

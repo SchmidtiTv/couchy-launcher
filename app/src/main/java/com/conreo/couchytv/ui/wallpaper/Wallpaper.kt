@@ -1,13 +1,14 @@
 package com.conreo.couchytv.ui.wallpaper
 
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import java.io.File
 
 /** Allocated ONCE — recomposition never rebuilds the scrim brushes. */
@@ -48,22 +49,22 @@ internal const val OVERLAY_OPAQUE = 0.999f
 internal const val OVERLAY_HIDDEN = 0.01f
 
 /** Draws [img] center-cropped to fill the whole draw area (like ContentScale.Crop). */
-internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCropped(img: ImageBitmap, alpha: Float) {
+internal fun DrawScope.drawCropped(img: ImageBitmap, alpha: Float) {
     if (size.width <= 0f || size.height <= 0f) return
     val scale = maxOf(size.width / img.width, size.height / img.height)
     val srcW = (size.width / scale).toInt().coerceIn(1, img.width)
     val srcH = (size.height / scale).toInt().coerceIn(1, img.height)
     drawImage(
         image = img,
-        srcOffset = androidx.compose.ui.unit.IntOffset((img.width - srcW) / 2, (img.height - srcH) / 2),
-        srcSize = androidx.compose.ui.unit.IntSize(srcW, srcH),
-        dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt()),
+        srcOffset = IntOffset((img.width - srcW) / 2, (img.height - srcH) / 2),
+        srcSize = IntSize(srcW, srcH),
+        dstSize = IntSize(size.width.toInt(), size.height.toInt()),
         alpha = alpha,
     )
 }
 
 /** Decodes a bitmap with an inSampleSize so its width stays near [maxWidth]. */
-internal fun decodeDownsampled(file: File, maxWidth: Int): android.graphics.Bitmap? {
+internal fun decodeDownsampled(file: File, maxWidth: Int): Bitmap? {
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     BitmapFactory.decodeFile(file.absolutePath, bounds)
     if (bounds.outWidth <= 0) return null
@@ -71,7 +72,7 @@ internal fun decodeDownsampled(file: File, maxWidth: Int): android.graphics.Bitm
     while (bounds.outWidth / (sample * 2) >= maxWidth) sample *= 2
     val opts = BitmapFactory.Options().apply { 
         inSampleSize = sample
-        inPreferredConfig = android.graphics.Bitmap.Config.RGB_565
+        inPreferredConfig = Bitmap.Config.RGB_565
     }
     return BitmapFactory.decodeFile(file.absolutePath, opts)
 }
