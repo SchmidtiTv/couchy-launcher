@@ -6,7 +6,6 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
-/** Both keys are changed inside one DataStore edit; a crash cannot separate a restore from its undo. */
 internal object ConfigChanges {
     val CONFIG = stringPreferencesKey("config")
     private val UNDO = stringPreferencesKey("config_undo")
@@ -22,11 +21,12 @@ internal object ConfigChanges {
         if (undo == null) prefs.remove(UNDO) else prefs[UNDO] = json.encodeToString(undo)
     }
 
+    private fun isMoreThanBookkeeping(current: LauncherConfig, next: LauncherConfig) =
+        current.copy(knownApps = next.knownApps, setupDone = next.setupDone) != next
+
     fun update(prefs: MutablePreferences, current: LauncherConfig, next: LauncherConfig, recordUndo: Boolean) {
         if (current == next) return
-        // Package scans and wizard bookkeeping must not displace a person's last settings action.
-        if (recordUndo && current.copy(knownApps = next.knownApps, setupDone = next.setupDone) != next)
-            prefs[UNDO] = json.encodeToString(current)
+        if (recordUndo && isMoreThanBookkeeping(current, next)) prefs[UNDO] = json.encodeToString(current)
         prefs[CONFIG] = json.encodeToString(next)
     }
 

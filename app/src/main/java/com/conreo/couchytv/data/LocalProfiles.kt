@@ -9,14 +9,12 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
-/** One entry of the small profile index: only what the UI needs on every recomposition. */
 @Serializable
 data class LocalProfile(val id: String, val name: String)
 
 @Serializable
 data class ProfileDirectory(val version: Int = 1, val activeId: String = "default", val entries: List<LocalProfile>)
 
-/** Settings of an inactive profile, stored under its own key and only decoded when switching to it. */
 @Serializable
 internal data class ProfileData(val config: LauncherConfig, val undo: LauncherConfig? = null)
 
@@ -24,11 +22,6 @@ data class LauncherState(val config: LauncherConfig, val profiles: ProfileDirect
     val activeProfileId: String get() = profiles?.activeId ?: LocalProfiles.DEFAULT_ID
 }
 
-/**
- * The active profile lives in the original config/undo keys, so old installs stay compatible.
- * The index (ids + names) is tiny and read on every DataStore emission; each inactive profile's
- * settings sit in their own key and are only decoded on switch. All changes share one DataStore edit.
- */
 internal object LocalProfiles {
     const val MAX_PROFILES = 8
     const val DEFAULT_ID = "default"
@@ -43,7 +36,6 @@ internal object LocalProfiles {
         prefs[KEY] = json.encodeToString(directory)
     }
 
-    /** Null means the index exists but cannot be read; it is then left untouched. */
     fun directory(prefs: Preferences, homeName: String): ProfileDirectory? {
         val raw = prefs[KEY] ?: return ProfileDirectory(entries = listOf(LocalProfile(DEFAULT_ID, homeName)))
         return runCatching {
@@ -54,7 +46,6 @@ internal object LocalProfiles {
                 require(d.entries.map { it.name.lowercase(Locale.ROOT) }.toSet().size == d.entries.size)
                 d.entries.forEach { p ->
                     require(p.id.matches(idPattern) && validName(p.name))
-                    // Presence only: decoding every profile here would run on each settings change.
                     if (p.id != d.activeId) require(prefs.contains(dataKey(p.id)))
                 }
             }
@@ -108,10 +99,6 @@ internal object LocalProfiles {
         prefs.remove(dataKey(id))
     }
 
-    /**
-     * Photo IDs any profile or undo point can still show, or null when a stored profile
-     * cannot be read: then nothing may be deleted, because its references are unknown.
-     */
     fun referencedPhotoIds(prefs: Preferences): Set<String>? {
         val ids = mutableSetOf<String>()
         listOfNotNull(prefs[ConfigChanges.CONFIG], ConfigChanges.rawUndo(prefs)).forEach { raw ->

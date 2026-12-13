@@ -41,7 +41,6 @@ import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.ui.dimens.LocalCornerRadius
 import com.conreo.couchytv.ui.theme.SmoothCornerShape
 
-
 @Composable
 fun AppCard(
     app: AppEntry,
@@ -84,7 +83,7 @@ fun AppCard(
                 if (now - longPressAt > 1_000L && now - downAt >= 450) {
                     fireLongPress()
                 }
-                true // swallow the repeats themselves
+                true
             }
             .width(cardWidth),
         shape = ClickableSurfaceDefaults.shape(cardShape),
@@ -96,12 +95,9 @@ fun AppCard(
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.10f),
         glow = ClickableSurfaceDefaults.glow(
-            // Softer + tighter than before: reads at 3m, cheap to render on weak
-            // TV GPUs, and no longer competes with the accent ring.
             focusedGlow = Glow(elevationColor = Color.Black.copy(alpha = 0.5f), elevation = 8.dp)
         ),
         border = ClickableSurfaceDefaults.border(
-            // Thin accent ring on focus (thicker while dragging in move mode).
             focusedBorder = Border(
                 BorderStroke(if (isMoving) 3.dp else 2.dp, accent),
                 shape = cardShape,
@@ -118,15 +114,11 @@ fun AppCard(
                     bitmap = app.banner,
                     contentDescription = app.label,
                     contentScale = ContentScale.Crop,
-                    // Own render layer: the focus scale animation transforms the
-                    // cached layer instead of re-drawing (re-sampling) the bitmap.
                     modifier = Modifier
                         .fillMaxSize()
                         .graphicsLayer { },
                 )
             } else {
-                // Banner-less apps: give the flat tile depth with a subtle sheen
-                // (light top, dark bottom) so it sits next to real banners.
                 Box(
                     Modifier
                         .fillMaxSize()

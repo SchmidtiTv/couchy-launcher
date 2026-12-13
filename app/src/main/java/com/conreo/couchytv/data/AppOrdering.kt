@@ -8,7 +8,6 @@ typealias Section = Pair<CategoryCfg, List<AppEntry>>
 
 @Immutable
 class AppArrangement(val config: LauncherConfig, val apps: List<AppEntry>) {
-
     val sections: List<Section> =
         AppRepository.categorize(apps, config).filter { it.second.isNotEmpty() }
 

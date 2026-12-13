@@ -12,7 +12,6 @@ import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
-/** A flat, backwards-readable settings file. Media files and document grants are device-local. */
 object ConfigBackup {
     const val MAX_BYTES = 256 * 1024
     private const val METADATA = "_couchyBackup"
@@ -54,7 +53,6 @@ object ConfigBackup {
             }
         }
         val fields = json.parseToJsonElement(text).jsonObject
-        // An empty/unrelated JSON object otherwise decodes as defaults and silently resets Home.
         require("categories" in fields) { "Not a settings backup" }
         fields[METADATA]?.let {
             val version = it.jsonObject["version"]?.jsonPrimitive

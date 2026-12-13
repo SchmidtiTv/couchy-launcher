@@ -39,7 +39,6 @@ data class MenuEntry(
     val action: () -> Unit,
 )
 
-/** Long-press menu: open, move, hide, app info, close, uninstall. */
 @Composable
 fun AppContextMenu(
     app: AppEntry,

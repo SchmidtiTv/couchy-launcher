@@ -27,7 +27,6 @@ val WALLPAPERS = listOf(
 
 fun WallpaperPreset.brush(): Brush = Brush.linearGradient(colors)
 
-/** Deterministic tile color for apps that ship no banner artwork. */
 fun tileColor(pkg: String): Color {
     val palette = listOf(
         Color(0xFF37474F), Color(0xFF4E342E), Color(0xFF1B5E20),

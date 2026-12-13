@@ -16,16 +16,12 @@ import com.conreo.couchytv.ui.home.LauncherApp
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
-
-    /** Bumped whenever a package is installed/removed so the app grid rescans. */
     var rescanTick by mutableIntStateOf(0)
         private set
 
     private val packageReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val pkg = intent.data?.schemeSpecificPart
-            // Removals always rescan (the app may be on the grid). For installs and
-            // changes, skip the full scan unless the package is actually launchable.
             val launchable = pkg != null && (
                 packageManager.getLeanbackLaunchIntentForPackage(pkg) != null ||
                     packageManager.getLaunchIntentForPackage(pkg) != null
@@ -36,23 +32,22 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private val ignoreBack = object : OnBackPressedCallback(true) {
+        override fun handleOnBackPressed() = Unit
+    }
+
+    private fun Context.languageWithoutDataStore(): String =
+        getSharedPreferences(LOCALE_PREFS, MODE_PRIVATE).getString(LOCALE_KEY, "").orEmpty()
+
     override fun attachBaseContext(newBase: Context) {
-        // Read the chosen UI language synchronously from SharedPreferences — cheap,
-        // and off the DataStore (a runBlocking DataStore read here blocked the main
-        // thread and made language changes hang until a restart). LauncherApp keeps
-        // this mirror in sync with the DataStore config and triggers recreate().
-        val lang = newBase.getSharedPreferences(LOCALE_PREFS, MODE_PRIVATE)
-            .getString(LOCALE_KEY, "").orEmpty()
+        val lang = newBase.languageWithoutDataStore()
         super.attachBaseContext(if (lang.isEmpty()) newBase else applyLocale(newBase, lang))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // A home screen never exits on Back
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() { /* no-op */ }
-        })
+        onBackPressedDispatcher.addCallback(this, ignoreBack)
 
         androidx.core.content.ContextCompat.registerReceiver(
             this,
@@ -80,7 +75,6 @@ class MainActivity : ComponentActivity() {
         private const val LOCALE_PREFS = "locale"
         private const val LOCALE_KEY = "lang"
 
-        /** Mirror the chosen language so attachBaseContext can read it synchronously. */
         fun persistLocale(context: Context, lang: String) {
             context.getSharedPreferences(LOCALE_PREFS, MODE_PRIVATE)
                 .edit().putString(LOCALE_KEY, lang).apply()

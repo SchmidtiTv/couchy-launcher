@@ -17,7 +17,6 @@ data class NetStatus(
     val connected get() = wifi || ethernet
 }
 
-/** Emits the current network status and updates on every connectivity change. */
 fun networkStatusFlow(context: Context): Flow<NetStatus> = callbackFlow {
     val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
 
