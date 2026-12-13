@@ -24,8 +24,7 @@ import androidx.tv.material3.Text
 import com.conreo.couchytv.R
 import com.conreo.couchytv.data.NetStatus
 
-/** Gap between the status pill and the top / right screen edge. */
-private val StatusBarInset = 28.dp
+private val StatusBarInset = 14.dp
 
 @Composable
 fun StatusBar(
@@ -38,8 +37,6 @@ fun StatusBar(
     onNetworkClick: () -> Unit,
     onSettingsClick: () -> Unit,
 ) {
-    // Optional glass panel behind the icon cluster — same look as the dock
-    // panel, corners follow the roundness setting.
     val cluster = if (glass) {
         Modifier
             .clip(SmoothCornerShape(LocalCornerRadius.current))
@@ -47,9 +44,7 @@ fun StatusBar(
             .background(Color.White.copy(alpha = 0.06f))
             .padding(horizontal = 12.dp, vertical = 4.dp)
     } else Modifier
-    // The pill keeps its natural height and sits the same distance from the
-    // top and the right screen edge. The bar wraps it, so nothing is centered
-    // into a fixed height and nothing overflows.
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -62,7 +57,6 @@ fun StatusBar(
             horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // Order: VPN · network · settings · date · clock (clock far right)
             if (showVpn) {
                 StatusIcon(
                     icon = AppIcons.Vpn,
@@ -96,8 +90,7 @@ fun StatusBar(
                 )
             }
             Text(
-                // Tabular figures: digits keep a fixed width so the clock never jitters.
-                text = time,
+                 text = time,
                 style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
                 color = Color.White,
                 modifier = Modifier.padding(start = 10.dp),

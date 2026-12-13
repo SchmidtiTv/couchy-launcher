@@ -67,9 +67,6 @@ private fun MenuDialog(
     entries: List<MenuEntry>,
     onDismiss: () -> Unit,
 ) {
-    // The menu opens while the OK button is still physically HELD (long-press).
-    // Ignore every OK event — held repeats AND the final release — until the
-    // button has been fully released once. Only a fresh press activates items.
     var released by remember { mutableStateOf(false) }
     Dialog(onDismissRequest = onDismiss) {
         Surface(
@@ -80,9 +77,9 @@ private fun MenuDialog(
                     e.key == Key.NumPadEnter
                 when {
                     !select -> false
-                    released -> false // normal operation after the first release
+                    released -> false
                     e.type == KeyEventType.KeyUp -> { released = true; true }
-                    else -> true // swallow auto-repeats of the initiating hold
+                    else -> true
                 }
             },
         ) {
