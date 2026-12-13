@@ -116,22 +116,27 @@ fun SettingsSheet(
         if (uri != null) {
             scope.launch {
                 val owner = mediaOwner
-                val photoId = java.util.UUID.randomUUID().toString()
-                val file = File(context.filesDir, "wallpaper-$photoId.jpg")
-                runCatching {
-                    withContext(Dispatchers.IO) {
-                        requireNotNull(context.contentResolver.openInputStream(uri)).use { input ->
-                            file.outputStream().use { out -> input.copyTo(out) }
+                val (photoId, file) = store.newPhotoFile()
+                try {
+                    runCatching {
+                        withContext(Dispatchers.IO) {
+                            requireNotNull(context.contentResolver.openInputStream(uri)).use { input ->
+                                file.outputStream().use { out -> input.copyTo(out) }
+                            }
                         }
+                        store.update(expectedProfileId = owner) {
+                            it.copy(photoId = photoId, useCustomWallpaper = true, useVideoWallpaper = false, useBuiltinAerials = false)
+                        }
+                    }.onSuccess { onWallpaperChanged() }.onFailure {
+                        if (it is kotlinx.coroutines.CancellationException) throw it
+                        withContext(Dispatchers.IO) { file.delete() }
+                        Actions.toast(context, context.getString(R.string.profile_action_failed))
                     }
-                    store.update(expectedProfileId = owner) {
-                        it.copy(photoId = photoId, useCustomWallpaper = true, useVideoWallpaper = false, useBuiltinAerials = false)
-                    }
-                }.onSuccess { onWallpaperChanged() }.onFailure {
-                    if (it is kotlinx.coroutines.CancellationException) throw it
-                    file.delete()
-                    Actions.toast(context, context.getString(R.string.profile_action_failed))
+                } finally {
+                    store.releasePhoto(photoId)
                 }
+                // Each pick writes a new file; drop the ones nothing refers to any more.
+                store.collectUnusedPhotos()
             }
         }
     }

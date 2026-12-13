@@ -321,6 +321,13 @@ fun LauncherApp(rescanTick: Int) {
         }
     }
 
+    // Photo files left behind by profile deletes, undo or restores. Runs once, late and
+    // on IO, so it never competes with the first frames.
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(10_000)
+        runCatching { store.collectUnusedPhotos() }
+    }
+
     // New installs are auto-added to the FIRST section.
     LaunchedEffect(apps, activeProfileId) {
         if (apps.isEmpty()) return@LaunchedEffect
@@ -521,7 +528,7 @@ fun LauncherApp(rescanTick: Int) {
     ) {
         value = if (!config.useCustomWallpaper) null to null
         else withContext(Dispatchers.IO) {
-            val f = File(context.filesDir, if (config.photoId.isEmpty()) "wallpaper.jpg" else "wallpaper-${config.photoId}.jpg")
+            val f = store.photoFile(config.photoId)
             if (!f.exists()) null to null
             else runCatching {
                 // 1280px is indistinguishable as a scrimmed background but the

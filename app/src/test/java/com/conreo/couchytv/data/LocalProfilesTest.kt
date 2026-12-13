@@ -27,15 +27,15 @@ class LocalProfilesTest {
         val d = LocalProfiles.directory(prefs, "Home")!!
         assertEquals("default", d.activeId)
         assertEquals("Guest", d.entries.last().name)
-        assertEquals(home, d.entries.last().config)
+        assertEquals(home, LocalProfiles.readData(prefs, id)!!.config)
         assertEquals(home, ConfigChanges.current(prefs, home))
-        assertNull(d.entries.find { it.id == id }!!.undo)
+        assertNull(LocalProfiles.readData(prefs, id)!!.undo)
     }
 
     @Test fun easyViewOnlyChangesTheNewCopy() {
         val prefs = mutablePreferencesOf()
-        LocalProfiles.create(prefs, home, "Home", "Easy", true)
-        val copied = LocalProfiles.directory(prefs, "Home")!!.entries.last().config!!
+        val id = LocalProfiles.create(prefs, home, "Home", "Easy", true)
+        val copied = LocalProfiles.readData(prefs, id)!!.config
         assertEquals(LAYOUT_GRID, copied.layout)
         assertEquals(3, copied.iconScale)
         assertEquals(3, copied.spacing)
@@ -81,6 +81,7 @@ class LocalProfilesTest {
         assertEquals("Family", LocalProfiles.directory(prefs, "Home")!!.entries.first().name)
         LocalProfiles.delete(prefs, "Home", guest)
         assertEquals(1, LocalProfiles.directory(prefs, "Home")!!.entries.size)
+        assertNull(prefs[LocalProfiles.dataKey(guest)])
         assertEquals(home, ConfigChanges.current(prefs, home))
         assertThrows(IllegalArgumentException::class.java) { LocalProfiles.delete(prefs, "Home", "default") }
     }
@@ -132,5 +133,53 @@ class LocalProfilesTest {
         assertEquals(first, ConfigChanges.current(prefs, home).photoId)
         assertEquals(first, ConfigBackup.forRestore(home, photoHome, true).photoId)
         assertThrows(IllegalArgumentException::class.java) { ConfigBackup.validate(home.copy(photoId = "../../evil")) }
+    }
+
+    @Test fun indexStaysReadableWhenOneStoredProfileIsBroken() {
+        val prefs = mutablePreferencesOf()
+        val guest = LocalProfiles.create(prefs, home, "Home", "Guest", false)
+        val other = LocalProfiles.create(prefs, home, "Home", "Other", false)
+        // A value a future build might write (e.g. a 7th wallpaper) must not hide every profile.
+        prefs[LocalProfiles.dataKey(other)] = prefs[LocalProfiles.dataKey(other)]!!.replace("\"wallpaper\":4", "\"wallpaper\":40")
+        assertEquals(3, LocalProfiles.directory(prefs, "Home")!!.entries.size)
+        LocalProfiles.switch(prefs, home, "Home", other)
+        assertEquals(40, ConfigChanges.current(prefs, home).wallpaper)
+        prefs[LocalProfiles.dataKey(guest)] = "not json"
+        val before = prefs.toPreferences()
+        assertNotNull(LocalProfiles.directory(prefs, "Home"))
+        assertThrows(IllegalArgumentException::class.java) { LocalProfiles.switch(prefs, home, "Home", guest) }
+        assertEquals(before, prefs)
+    }
+
+    @Test fun indexDoesNotCarryProfileSettings() {
+        val prefs = mutablePreferencesOf()
+        LocalProfiles.create(prefs, home.copy(knownApps = (1..300).map { "app.$it" }.toSet()), "Home", "Guest", false)
+        assertTrue(prefs[LocalProfiles.KEY]!!.length < 200)
+    }
+
+    @Test fun referencedPhotosCoverActiveUndoAndInactiveProfiles() {
+        val prefs = mutablePreferencesOf()
+        val a = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+        val b = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"
+        val c = "cccccccc-cccc-cccc-cccc-cccccccccccc"
+        assertEquals(emptySet<String>(), LocalProfiles.referencedPhotoIds(prefs))
+        val withA = home.copy(photoId = a)
+        ConfigChanges.update(prefs, home, withA, true)
+        val guest = LocalProfiles.create(prefs, withA, "Home", "Guest", false)
+        LocalProfiles.switch(prefs, withA, "Home", guest)
+        ConfigChanges.update(prefs, withA, withA.copy(photoId = b), true)
+        ConfigChanges.update(prefs, withA.copy(photoId = b), withA.copy(photoId = c), true)
+        // a: Home (inactive), b: Guest undo, c: Guest current
+        assertEquals(setOf(a, b, c), LocalProfiles.referencedPhotoIds(prefs))
+        LocalProfiles.switch(prefs, withA.copy(photoId = c), "Home", "default")
+        LocalProfiles.delete(prefs, "Home", guest)
+        assertEquals(setOf(a), LocalProfiles.referencedPhotoIds(prefs))
+    }
+
+    @Test fun unreadableProfileBlocksPhotoCleanup() {
+        val prefs = mutablePreferencesOf()
+        val guest = LocalProfiles.create(prefs, home, "Home", "Guest", false)
+        prefs[LocalProfiles.dataKey(guest)] = "not json"
+        assertNull(LocalProfiles.referencedPhotoIds(prefs))
     }
 }

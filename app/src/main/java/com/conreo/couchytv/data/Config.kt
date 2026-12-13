@@ -4,8 +4,17 @@ import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
 import com.conreo.couchytv.R
+import java.io.File
+import java.util.Collections
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import androidx.compose.runtime.Immutable
 
@@ -97,12 +106,15 @@ class ConfigStore(private val context: Context) {
 
     private fun homeName() = context.getString(R.string.profile_home)
 
+    // Decoding runs off the main thread; collectors in composition would otherwise parse
+    // JSON on Main for every settings write (each move-mode step, each display option).
     val state: Flow<LauncherState> = context.dataStore.data.map { prefs ->
         LauncherState(ConfigChanges.current(prefs, initialConfig()), LocalProfiles.directory(prefs, homeName()))
-    }
-    val flow: Flow<LauncherConfig> = state.map { it.config }
+    }.flowOn(Dispatchers.Default).distinctUntilChanged()
+    val flow: Flow<LauncherConfig> = state.map { it.config }.distinctUntilChanged()
 
     val canUndo: Flow<Boolean> = context.dataStore.data.map(ConfigChanges::canUndo)
+        .flowOn(Dispatchers.Default).distinctUntilChanged()
 
     private fun initialConfig() = LauncherConfig(categories = defaultCategories(context))
 
@@ -115,7 +127,9 @@ class ConfigStore(private val context: Context) {
 
     suspend fun update(recordUndo: Boolean = true, expectedProfileId: String? = null, transform: (LauncherConfig) -> LauncherConfig) {
         context.dataStore.edit { prefs ->
-            if (expectedProfileId != null) check(LocalProfiles.directory(prefs, homeName())?.activeId == expectedProfileId)
+            // An unreadable profile index falls back to Home, exactly like LauncherState does,
+            // so app scans and wallpaper picks keep working instead of failing every time.
+            if (expectedProfileId != null) check(activeId(prefs) == expectedProfileId)
             val current = ConfigChanges.current(prefs, initialConfig())
             ConfigChanges.update(prefs, current, transform(current), recordUndo)
         }
@@ -145,5 +159,46 @@ class ConfigStore(private val context: Context) {
 
     suspend fun deleteProfile(id: String) {
         context.dataStore.edit { prefs -> LocalProfiles.delete(prefs, homeName(), id) }
+        collectUnusedPhotos()
+    }
+
+    private fun activeId(prefs: androidx.datastore.preferences.core.Preferences) =
+        LocalProfiles.directory(prefs, homeName())?.activeId ?: LocalProfiles.DEFAULT_ID
+
+    /** A new photo file for the wallpaper; its ID stays reserved until [releasePhoto]. */
+    fun newPhotoFile(): Pair<String, File> {
+        val id = java.util.UUID.randomUUID().toString()
+        pendingPhotos += id
+        return id to photoFile(id)
+    }
+
+    fun releasePhoto(id: String) {
+        pendingPhotos -= id
+    }
+
+    /**
+     * Deletes wallpaper-<uuid>.jpg files no profile, undo point or pick in progress refers to.
+     * The legacy wallpaper.jpg is never touched. Order matters: list files, then snapshot the
+     * reservations, then read the settings, so a pick that commits meanwhile is always seen.
+     */
+    suspend fun collectUnusedPhotos() = withContext(Dispatchers.IO) {
+        gcLock.withLock {
+            val files = context.filesDir.listFiles { f -> PHOTO_FILE.matches(f.name) }.orEmpty()
+            if (files.isEmpty()) return@withLock
+            val reserved = synchronized(pendingPhotos) { pendingPhotos.toSet() }
+            val used = LocalProfiles.referencedPhotoIds(context.dataStore.data.first()) ?: return@withLock
+            files.forEach { f ->
+                val id = PHOTO_FILE.matchEntire(f.name)!!.groupValues[1]
+                if (id !in used && id !in reserved) f.delete()
+            }
+        }
+    }
+
+    fun photoFile(id: String) = File(context.filesDir, if (id.isEmpty()) "wallpaper.jpg" else "wallpaper-$id.jpg")
+
+    private companion object {
+        val PHOTO_FILE = Regex("wallpaper-([a-f0-9-]{36})\\.jpg")
+        val pendingPhotos: MutableSet<String> = Collections.synchronizedSet(mutableSetOf())
+        val gcLock = Mutex()
     }
 }

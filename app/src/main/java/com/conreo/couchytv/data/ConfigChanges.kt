@@ -15,6 +15,7 @@ internal object ConfigChanges {
     fun current(prefs: Preferences, fallback: LauncherConfig): LauncherConfig = decode(prefs[CONFIG]) ?: fallback
     fun canUndo(prefs: Preferences) = decode(prefs[UNDO]) != null
     fun undoConfig(prefs: Preferences): LauncherConfig? = decode(prefs[UNDO])
+    fun rawUndo(prefs: Preferences): String? = prefs[UNDO]
 
     fun replaceForProfile(prefs: MutablePreferences, config: LauncherConfig, undo: LauncherConfig?) {
         prefs[CONFIG] = json.encodeToString(config)
@@ -36,7 +37,7 @@ internal object ConfigChanges {
         return true
     }
 
-    private fun decode(value: String?): LauncherConfig? = value?.let {
+    fun decode(value: String?): LauncherConfig? = value?.let {
         runCatching { json.decodeFromString<LauncherConfig>(it) }.getOrNull()
     }
 }
