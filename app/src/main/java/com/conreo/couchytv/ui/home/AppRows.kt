@@ -7,7 +7,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -97,6 +97,12 @@ internal fun CarouselSection(
 
 /* ------------------- grid: everything on screen ------------------- */
 
+private val GridMargin = 44.dp
+
+/** Grid columns for a content area [contentWidth] wide. */
+internal fun gridColumns(contentWidth: Dp, cardWidth: Dp, gap: Dp): Int =
+    fitRow(contentWidth - GridMargin * 2, cardWidth, gap).first
+
 /** Columns are derived from the available width, card size and spacing —
  *  a row can never overflow, so the last icon is never squeezed. */
 @Composable
@@ -106,21 +112,23 @@ internal fun GridSection(
     accent: Color,
     movePkg: String?,
     moveFocus: FocusRequester,
+    contentWidth: Dp,
     cardWidth: Dp,
     gap: Dp,
     intro: Boolean,
     onLaunch: (AppEntry) -> Unit,
     onMenu: (AppEntry) -> Unit,
 ) {
-    BoxWithConstraints(
-        Modifier.fillMaxWidth().padding(horizontal = 44.dp, vertical = 8.dp),
+    Box(
+        Modifier.fillMaxWidth().padding(horizontal = GridMargin, vertical = 8.dp),
         contentAlignment = Alignment.TopStart,
     ) {
         // fitRow only decides how MANY columns fit; the gap is then expanded so the
         // row fills the width exactly — left margin == right margin (both 44dp) for
         // any icon size / spacing, and every section lines up column-for-column.
-        val (cols, _) = fitRow(maxWidth, cardWidth, gap)
-        val gapUsed = if (cols > 1) (maxWidth - cardWidth * cols) / (cols - 1) else 0.dp
+        val width = contentWidth - GridMargin * 2
+        val cols = gridColumns(contentWidth, cardWidth, gap)
+        val gapUsed = if (cols > 1) (width - cardWidth * cols) / (cols - 1) else 0.dp
         val blockWidth = cardWidth * cols + gapUsed * (cols - 1)
         val rows = catApps.chunked(cols)
         // Launch entrance: icons bloom out from the section's centre — the middle

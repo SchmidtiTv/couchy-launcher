@@ -50,12 +50,19 @@ val EDGE_MARGINS = listOf(0f, 0.01f, 0.02f, 0.03f, 0.04f, 0.05f)
  *  Reads the (scaled) Configuration, so it matches the current [ScaledUi]. */
 @Composable
 fun edgeMarginPadding(index: Int): PaddingValues {
-    val share = EDGE_MARGINS[index.coerceIn(0, EDGE_MARGINS.size - 1)]
     val cfg = LocalConfiguration.current
-    val h = (cfg.screenWidthDp * share).dp
-    val v = (cfg.screenHeightDp * share).dp
-    return PaddingValues(horizontal = h, vertical = v)
+    return PaddingValues(
+        horizontal = edgeMargin(index, cfg.screenWidthDp),
+        vertical = edgeMargin(index, cfg.screenHeightDp),
+    )
 }
+
+/** The edge margin on one side, for a screen extent of [extentDp]. */
+fun edgeMargin(index: Int, extentDp: Int): Dp =
+    (extentDp * EDGE_MARGINS[index.coerceIn(0, EDGE_MARGINS.size - 1)]).dp
+
+/** Screen width in dp as seen inside [ScaledUi] at [scale]. */
+fun scaledWidthDp(widthDp: Int, scale: Float): Int = (widthDp / scale).toInt()
 
 /** Global text boost (sp only, not dp): 1 = off. Raise to enlarge every label
  *  without touching icons or layout. */
@@ -70,7 +77,7 @@ fun ScaledUi(scale: Float, content: @Composable () -> Unit) {
     val cfg = LocalConfiguration.current
     val scaledCfg = remember(cfg, scale) {
         Configuration(cfg).apply {
-            screenWidthDp = (cfg.screenWidthDp / scale).toInt()
+            screenWidthDp = scaledWidthDp(cfg.screenWidthDp, scale)
             screenHeightDp = (cfg.screenHeightDp / scale).toInt()
             smallestScreenWidthDp = (cfg.smallestScreenWidthDp / scale).toInt()
         }

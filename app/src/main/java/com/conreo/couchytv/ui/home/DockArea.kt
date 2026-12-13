@@ -14,7 +14,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -58,6 +57,12 @@ import com.conreo.couchytv.ui.dimens.fitRow
 
 /* ----- dock: floating glass panel with one row; Down = full grid over blurred bg ----- */
 
+private val DockPanelPadding = 18.dp
+
+/** Icons per dock row and the gap between them, for a content area [contentWidth] wide. */
+internal fun dockRow(contentWidth: Dp, cardWidth: Dp, gap: Dp): Pair<Int, Dp> =
+    fitRow(contentWidth - 80.dp - DockPanelPadding * 2, cardWidth, gap)
+
 @Composable
 internal fun DockArea(
     modifier: Modifier,
@@ -66,6 +71,7 @@ internal fun DockArea(
     accent: Color,
     movePkg: String?,
     moveFocus: FocusRequester,
+    contentWidth: Dp,
     cardWidth: Dp,
     gap: Dp,
     intro: Boolean,
@@ -100,10 +106,8 @@ internal fun DockArea(
     // Size + spacing define how many icons the dock holds; the SAME count
     // becomes the grid's columns when unfolded, and both states are centered
     // with the same column math — so icons never shift horizontally.
-    BoxWithConstraints(modifier) {
-        val panelInnerPadding = 18.dp
-        val available = maxWidth - 80.dp - panelInnerPadding * 2
-        val (cols, gapUsed) = fitRow(available, cardWidth, gap)
+    Box(modifier) {
+        val (cols, gapUsed) = dockRow(contentWidth, cardWidth, gap)
         val cardHeight = cardWidth * 9f / 16f
         val rows = apps.chunked(cols)
         // The grid opens focused on row 0, same column as the dock icon we came
@@ -117,9 +121,8 @@ internal fun DockArea(
         // Distance between the grid's row-0 spot (top, 24dp pad) and the dock's
         // row-0 spot (bottom): the grid slides straight out of / back into the
         // dock icons, so the same icons read as one set rising and sinking.
-        val dockRisePx = with(LocalDensity.current) {
-            (maxHeight - peekH - cardHeight - 52.dp).toPx()
-        }.toInt().coerceAtLeast(0)
+        val dockRowTopPx = with(LocalDensity.current) { (peekH + cardHeight + 52.dp).toPx() }
+        val dockRise = { fullHeight: Int -> (fullHeight - dockRowTopPx).toInt().coerceAtLeast(0) }
         // Row spacing morphs from a wide "dock" gap down to the tight grid gap as
         // it opens (rows start far apart, like the dock, then draw together), and
         // back out on close.
@@ -164,7 +167,7 @@ internal fun DockArea(
                     dockFocus = dockFocus,
                     cardWidth = cardWidth,
                     gapUsed = gapUsed,
-                    innerPadding = panelInnerPadding,
+                    innerPadding = DockPanelPadding,
                     onExpandFrom = { i -> expandFromCol = i; onExpandChange(true) },
                     onLaunch = onLaunch,
                     onMenu = onMenu,
@@ -198,11 +201,11 @@ internal fun DockArea(
             // ease-in-out (S-curve). Fades in fast so it covers the dock row
             // cleanly instead of double-exposing.
             enter = fadeIn(tween(150)) +
-                slideInVertically(tween(340, easing = FastOutSlowInEasing)) { dockRisePx },
+                slideInVertically(tween(340, easing = FastOutSlowInEasing), dockRise),
             // Closing: sink back into the dock (S-curve) and only fade out at the
             // very end, so the grid stays solid the whole way down.
             exit = fadeOut(tween(120, delayMillis = 240)) +
-                slideOutVertically(tween(340, easing = FastOutSlowInEasing)) { dockRisePx },
+                slideOutVertically(tween(340, easing = FastOutSlowInEasing), dockRise),
             modifier = Modifier.fillMaxSize(),
         ) {
             // Panel is gone; ALL icons over the blurred wallpaper, same column

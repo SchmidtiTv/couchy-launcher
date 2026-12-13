@@ -110,8 +110,9 @@ import com.conreo.couchytv.ui.dimens.ICON_SIZES
 import com.conreo.couchytv.ui.dimens.LocalCornerRadius
 import com.conreo.couchytv.ui.dimens.ScaledUi
 import com.conreo.couchytv.ui.dimens.VIDEO_SPEEDS
+import com.conreo.couchytv.ui.dimens.edgeMargin
 import com.conreo.couchytv.ui.dimens.edgeMarginPadding
-import com.conreo.couchytv.ui.dimens.fitRow
+import com.conreo.couchytv.ui.dimens.scaledWidthDp
 import com.conreo.couchytv.ui.dimens.uiScaleFactor
 import com.conreo.couchytv.ui.wallpaper.EXPANDED_DIM
 import com.conreo.couchytv.ui.wallpaper.EXPANDED_DIM_ARGB
@@ -324,9 +325,10 @@ fun LauncherApp(rescanTick: Int) {
 
     // Columns as laid out on screen (mirrors the padding used by GridSection /
     // DockArea) — move mode needs them to shift an icon up/down by a full row.
-    val screenW: Dp = LocalConfiguration.current.screenWidthDp.dp
-    val gridCols = fitRow(screenW - 88.dp, cardWidth, gap).first
-    val dockCols = fitRow(screenW - 116.dp, cardWidth, gap).first
+    val screenW = scaledWidthDp(LocalConfiguration.current.screenWidthDp, uiScale)
+    val contentWidth: Dp = screenW.dp - edgeMargin(config.edgeMargin, screenW) * 2
+    val gridCols = gridColumns(contentWidth, cardWidth, gap)
+    val dockCols = dockRow(contentWidth, cardWidth, gap).first
 
     var dockExpanded by remember { mutableStateOf(false) }
     LaunchedEffect(config.layout) { if (config.layout != LAYOUT_DOCK) dockExpanded = false }
@@ -731,6 +733,7 @@ fun LauncherApp(rescanTick: Int) {
                         accent = accent,
                         movePkg = movePkg,
                         moveFocus = moveFocus,
+                        contentWidth = contentWidth,
                         cardWidth = cardWidth,
                         gap = gap,
                         intro = introShown,
@@ -839,7 +842,7 @@ fun LauncherApp(rescanTick: Int) {
                                 if (isGrid) {
                                     GridSection(
                                         catApps, config, accent, movePkg, moveFocus,
-                                        cardWidth, gap, introShown,
+                                        contentWidth, cardWidth, gap, introShown,
                                         onLaunch = { app -> if (movePkg == null) Actions.launchApp(context, app.pkg) },
                                         onMenu = { app -> if (movePkg == null) menuFor = app },
                                     )
