@@ -170,6 +170,8 @@
     <string name="ui_scale">Tỷ lệ giao diện</string>
     <string name="scale_auto">Tự động</string>
     <string name="ui_scale_auto_sub">Thu gọn TV DPI cao để giao diện hiển thị giống nhau trên mọi thiết bị</string>
+    <string name="edge_margin">Lề màn hình</string>
+    <string name="edge_margin_sub">Dời giao diện vào trong nếu TV cắt mất viền hình</string>
     <string name="item_language">Ngôn ngữ</string>
     <string name="item_language_sub">Ngôn ngữ giao diện</string>
     <string name="lang_system">Mặc định hệ thống</string>

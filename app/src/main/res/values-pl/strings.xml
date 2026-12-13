@@ -170,6 +170,8 @@
     <string name="ui_scale">Skala interfejsu</string>
     <string name="scale_auto">Auto</string>
     <string name="ui_scale_auto_sub">Zmniejsza interfejs na telewizorach o wysokim DPI, aby wyglądał tak samo na każdym urządzeniu</string>
+    <string name="edge_margin">Margines ekranu</string>
+    <string name="edge_margin_sub">Odsuwa interfejs od krawędzi, jeśli telewizor przycina obraz</string>
     <string name="item_language">Język</string>
     <string name="item_language_sub">Język interfejsu</string>
     <string name="lang_system">Domyślny systemu</string>

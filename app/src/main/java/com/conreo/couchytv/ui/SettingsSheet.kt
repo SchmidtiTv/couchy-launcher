@@ -197,7 +197,16 @@ fun SettingsSheet(
             ) {
                 // Slide left when entering a sub-screen, right when going back
                 // to Main (the root); cross-fade so it never looks abrupt.
+                // The panel stays flush with the screen edge; its content moves
+                // in by the edge margin so a cropping TV doesn't cut it off.
+                val edge = edgeMarginPadding(config.edgeMargin)
+                val layoutDir = androidx.compose.ui.platform.LocalLayoutDirection.current
                 androidx.compose.animation.AnimatedContent(
+                    modifier = Modifier.padding(
+                        top = edge.calculateTopPadding(),
+                        bottom = edge.calculateBottomPadding(),
+                        end = edge.calculateRightPadding(layoutDir),
+                    ),
                     targetState = screen,
                     transitionSpec = {
                         val forward = targetState != SettingsScreen.Main
@@ -554,6 +563,19 @@ private fun DisplayScreen(
                 steps = labels.size,
                 current = idx,
                 onSelect = { v -> update { it.copy(uiScale = v) } },
+            )
+        }
+        run {
+            val labels = listOf(stringResource(R.string.off)) +
+                EDGE_MARGINS.drop(1).map { "${(it * 100).toInt()}%" }
+            val idx = config.edgeMargin.coerceIn(0, labels.size - 1)
+            SelectorRow(
+                label = stringResource(R.string.edge_margin),
+                value = labels[idx],
+                description = stringResource(R.string.edge_margin_sub),
+                steps = labels.size,
+                current = idx,
+                onSelect = { v -> update { it.copy(edgeMargin = v) } },
             )
         }
         SelectorRow(

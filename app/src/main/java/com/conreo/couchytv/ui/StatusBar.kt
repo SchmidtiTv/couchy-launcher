@@ -8,21 +8,24 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.draw.clip
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.conreo.couchytv.R
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
+import com.conreo.couchytv.R
 import com.conreo.couchytv.data.NetStatus
+
+/** Gap between the status pill and the top / right screen edge. */
+private val StatusBarInset = 28.dp
 
 @Composable
 fun StatusBar(
@@ -44,59 +47,62 @@ fun StatusBar(
             .background(Color.White.copy(alpha = 0.06f))
             .padding(horizontal = 12.dp, vertical = 4.dp)
     } else Modifier
+    // The pill keeps its natural height and sits the same distance from the
+    // top and the right screen edge. The bar wraps it, so nothing is centered
+    // into a fixed height and nothing overflows.
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 40.dp, vertical = 18.dp),
+            .padding(top = StatusBarInset, end = StatusBarInset),
         horizontalArrangement = Arrangement.End,
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Top,
     ) {
-      Row(
-        modifier = cluster,
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        // Order: VPN · network · settings · date · clock (clock far right)
-        if (showVpn) {
+        Row(
+            modifier = cluster,
+            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            // Order: VPN · network · settings · date · clock (clock far right)
+            if (showVpn) {
+                StatusIcon(
+                    icon = AppIcons.Vpn,
+                    active = net.vpn,
+                    contentDescription = stringResource(R.string.cd_vpn),
+                    onClick = onVpnClick,
+                )
+            }
             StatusIcon(
-                icon = AppIcons.Vpn,
-                active = net.vpn,
-                contentDescription = stringResource(R.string.cd_vpn),
-                onClick = onVpnClick,
+                icon = when {
+                    net.ethernet -> AppIcons.Ethernet
+                    net.wifi -> AppIcons.Wifi
+                    else -> AppIcons.WifiOff
+                },
+                active = net.connected,
+                contentDescription = stringResource(R.string.cd_network),
+                onClick = onNetworkClick,
             )
-        }
-        StatusIcon(
-            icon = when {
-                net.ethernet -> AppIcons.Ethernet
-                net.wifi -> AppIcons.Wifi
-                else -> AppIcons.WifiOff
-            },
-            active = net.connected,
-            contentDescription = stringResource(R.string.cd_network),
-            onClick = onNetworkClick,
-        )
-        StatusIcon(
-            icon = AppIcons.Gear,
-            active = true,
-            contentDescription = stringResource(R.string.cd_settings),
-            onClick = onSettingsClick,
-        )
-        if (date.isNotEmpty()) {
+            StatusIcon(
+                icon = AppIcons.Gear,
+                active = true,
+                contentDescription = stringResource(R.string.cd_settings),
+                onClick = onSettingsClick,
+            )
+            if (date.isNotEmpty()) {
+                Text(
+                    text = date,
+                    style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
+                    color = Color.White.copy(alpha = 0.75f),
+                    modifier = Modifier.padding(start = 10.dp),
+                )
+            }
             Text(
-                text = date,
+                // Tabular figures: digits keep a fixed width so the clock never jitters.
+                text = time,
                 style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
-                color = Color.White.copy(alpha = 0.75f),
+                color = Color.White,
                 modifier = Modifier.padding(start = 10.dp),
             )
         }
-        Text(
-            // Tabular figures: digits keep a fixed width so the clock never jitters.
-            text = time,
-            style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
-            color = Color.White,
-            modifier = Modifier.padding(start = 10.dp),
-        )
-      }
     }
 }
 

@@ -170,6 +170,8 @@
     <string name="ui_scale">इंटरफ़ेस स्केल</string>
     <string name="scale_auto">स्वतः</string>
     <string name="ui_scale_auto_sub">हाई-DPI टीवी को छोटा करता है ताकि इंटरफ़ेस हर डिवाइस पर एक जैसा दिखे</string>
+    <string name="edge_margin">स्क्रीन किनारे का मार्जिन</string>
+    <string name="edge_margin_sub">अगर आपका टीवी तस्वीर के किनारे काटता है तो इंटरफ़ेस को अंदर ले आता है</string>
     <string name="item_language">भाषा</string>
     <string name="item_language_sub">इंटरफ़ेस की भाषा</string>
     <string name="lang_system">सिस्टम डिफ़ॉल्ट</string>

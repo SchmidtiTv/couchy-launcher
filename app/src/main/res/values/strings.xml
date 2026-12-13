@@ -91,6 +91,8 @@
     <string name="ui_scale">Interface scale</string>
     <string name="scale_auto">Auto</string>
     <string name="ui_scale_auto_sub">Compacts high-DPI TVs so the interface reads the same on every device</string>
+    <string name="edge_margin">Screen edge margin</string>
+    <string name="edge_margin_sub">Moves the interface in if your TV cuts off the picture edges</string>
     <string name="roundness">Roundness</string>
     <string name="icon_size">Icon size</string>
     <string name="spacing">Spacing</string>

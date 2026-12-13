@@ -170,6 +170,8 @@
     <string name="ui_scale">สเกลอินเทอร์เฟซ</string>
     <string name="scale_auto">อัตโนมัติ</string>
     <string name="ui_scale_auto_sub">ย่ออินเทอร์เฟซบนทีวี DPI สูงให้ดูเหมือนกันบนทุกอุปกรณ์</string>
+    <string name="edge_margin">ระยะขอบจอ</string>
+    <string name="edge_margin_sub">ขยับอินเทอร์เฟซเข้าด้านในหากทีวีตัดขอบภาพ</string>
     <string name="item_language">ภาษา</string>
     <string name="item_language_sub">ภาษาของอินเทอร์เฟซ</string>
     <string name="lang_system">ค่าเริ่มต้นของระบบ</string>

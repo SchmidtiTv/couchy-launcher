@@ -2,6 +2,7 @@ package com.conreo.couchytv.ui
 
 import android.graphics.BitmapFactory
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animateDpAsState
@@ -142,6 +143,23 @@ val UI_SCALES = listOf(0.75f, 0.9f, 1.0f, 1.15f, 1.3f)
 fun uiScaleFactor(index: Int, screenWidthDp: Int): Float =
     if (index <= 0) (screenWidthDp / 1200f).coerceIn(0.6f, 1.0f)
     else UI_SCALES[(index - 1).coerceIn(0, UI_SCALES.size - 1)]
+
+/** Screen edge margin steps (config.edgeMargin 0..5): share of the screen kept
+ *  free on every side. TVs that overscan crop a percentage of the picture, so
+ *  the margin is a percentage too: left/right of the width, top/bottom of the
+ *  height. */
+val EDGE_MARGINS = listOf(0f, 0.01f, 0.02f, 0.03f, 0.04f, 0.05f)
+
+/** Padding that keeps UI inside the part of the screen the TV actually shows.
+ *  Reads the (scaled) Configuration, so it matches the current [ScaledUi]. */
+@Composable
+fun edgeMarginPadding(index: Int): androidx.compose.foundation.layout.PaddingValues {
+    val share = EDGE_MARGINS[index.coerceIn(0, EDGE_MARGINS.size - 1)]
+    val cfg = androidx.compose.ui.platform.LocalConfiguration.current
+    val h = (cfg.screenWidthDp * share).dp
+    val v = (cfg.screenHeightDp * share).dp
+    return androidx.compose.foundation.layout.PaddingValues(horizontal = h, vertical = v)
+}
 
 /** Global text boost (sp only, not dp): 1 = off. Raise to enlarge every label
  *  without touching icons or layout. */
@@ -735,21 +753,22 @@ fun LauncherApp(rescanTick: Int) {
                 label = "introTop",
             )
 
-            Column(Modifier.fillMaxSize()) {
+            // Edge margin: the whole UI (not the wallpaper) moves in from the
+            // screen edges on TVs that crop the picture.
+            Column(Modifier.fillMaxSize().padding(edgeMarginPadding(config.edgeMargin))) {
                 // The status bar sits ABOVE the content, so Up from the top row
                 // reaches it — and its height IS the content's top inset (the top
                 // padding is a function of the bar's height, nothing hardcoded).
                 // When hidden it collapses to an invisible 4dp strip that is still
                 // focusable: Up from the top row slides it back into view.
                 var statusBarFocused by remember { mutableStateOf(false) }
-                val statusBarHeight by animateDpAsState(
-                    targetValue = if (config.showStatusBar || statusBarFocused) 80.dp else 4.dp,
-                    label = "statusBarHeight",
-                )
+                val statusBarShown = config.showStatusBar || statusBarFocused
                 Box(
                     Modifier
                         .fillMaxWidth()
-                        .height(statusBarHeight)
+                        // Shown: as tall as the bar's own content. Hidden: 4dp.
+                        .animateContentSize()
+                        .then(if (statusBarShown) Modifier else Modifier.height(4.dp))
                         .clipToBounds()
                         .onFocusChanged { statusBarFocused = it.hasFocus }
                         .focusGroup()

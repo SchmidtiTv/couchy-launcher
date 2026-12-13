@@ -170,6 +170,8 @@
     <string name="ui_scale">Skala antarmuka</string>
     <string name="scale_auto">Otomatis</string>
     <string name="ui_scale_auto_sub">Memadatkan TV DPI tinggi agar antarmuka terlihat sama di setiap perangkat</string>
+    <string name="edge_margin">Margin tepi layar</string>
+    <string name="edge_margin_sub">Menggeser antarmuka ke dalam jika TV memotong tepi gambar</string>
     <string name="item_language">Bahasa</string>
     <string name="item_language_sub">Bahasa antarmuka</string>
     <string name="lang_system">Default sistem</string>
