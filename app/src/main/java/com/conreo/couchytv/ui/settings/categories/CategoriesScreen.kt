@@ -177,7 +177,6 @@ internal fun CategoriesScreen(
             modifier = Modifier.padding(bottom = 12.dp, start = 8.dp),
         )
         val f = initialFocus()
-        // Auto-filled "All apps" section: a single toggle, no per-app assignment.
         run {
             val hasAll = config.categories.any { it.id == AppRepository.ALL_APPS_ID }
             val allName = stringResource(R.string.cat_all_apps)
@@ -266,7 +265,6 @@ internal fun CategoriesScreen(
     }
 
     appsFor?.let { cat ->
-        // Keep the dialog's category object in sync with the live config
         val liveCat = config.categories.firstOrNull { it.id == cat.id } ?: cat
         SectionAppsDialog(
             cat = liveCat,
@@ -304,7 +302,6 @@ internal fun CategoriesScreen(
     }
 }
 
-/** Pencil dialog: the ONLY place with a text field, so D-pad browsing never lands in an editor. */
 @Composable
 private fun RenameDialog(
     initial: String,

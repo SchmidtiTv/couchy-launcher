@@ -34,7 +34,6 @@ import androidx.compose.ui.window.DialogWindowProvider
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
-import androidx.tv.material3.Text
 import com.conreo.couchytv.Actions
 import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.data.ConfigEdit
@@ -56,11 +55,6 @@ import kotlinx.coroutines.launch
 
 private enum class SettingsScreen { Main, Wallpaper, Display, StatusBar, Apps, Categories, Profiles, Launcher, About }
 
-/**
- * Settings panel built entirely from focusable rows and buttons — every
- * element is reachable with the D-pad alone. Text entry only ever happens
- * inside a dedicated dialog (opened with the pencil button).
- */
 @Composable
 fun SettingsSheet(
     config: LauncherConfig,
@@ -83,20 +77,7 @@ fun SettingsSheet(
         },
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
-        // Force the dialog window to fill the screen — Compose dialogs otherwise
-        // keep a small platform margin, so the panel wouldn't sit flush against
-        // the right edge.
-        val dialogView = LocalView.current
-        SideEffect {
-            ((dialogView.parent as? DialogWindowProvider)?.window)
-                ?.setLayout(
-                    WindowManager.LayoutParams.MATCH_PARENT,
-                    WindowManager.LayoutParams.MATCH_PARENT,
-                )
-        }
-        // A Dialog spawns its own window that re-provides the platform density,
-        // so the launcher's ScaledUi doesn't reach here — re-apply it. The
-        // dialog's LocalConfiguration is the real (unscaled) device width.
+        FillDialogWindow()
         ScaledUi(uiScaleFactor(config.uiScale, LocalConfiguration.current.screenWidthDp)) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterEnd) {
             Surface(
@@ -106,10 +87,6 @@ fun SettingsSheet(
                     .width(440.dp)
                     .fillMaxHeight(),
             ) {
-                // Slide left when entering a sub-screen, right when going back
-                // to Main (the root); cross-fade so it never looks abrupt.
-                // The panel stays flush with the screen edge; its content moves
-                // in by the edge margin so a cropping TV doesn't cut it off.
                 val edge = edgeMarginPadding(config.edgeMargin)
                 val layoutDir = LocalLayoutDirection.current
                 AnimatedContent(
@@ -186,5 +163,16 @@ fun SettingsSheet(
             }
         }
         }
+    }
+}
+
+@Composable
+private fun FillDialogWindow() {
+    val dialogView = LocalView.current
+    SideEffect {
+        (dialogView.parent as? DialogWindowProvider)?.window?.setLayout(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.MATCH_PARENT,
+        )
     }
 }

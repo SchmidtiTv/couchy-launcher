@@ -105,7 +105,6 @@ internal fun StatusBarScreen(
             val idx = config.dateFormat.coerceIn(0, DATE_FORMATS.size - 1)
             SelectorRow(
                 label = stringResource(R.string.date_label),
-                // Live preview of today's date in the selected format
                 value = if (idx == 0) stringResource(R.string.off)
                 else SimpleDateFormat(DATE_FORMATS[idx], Locale.getDefault())
                     .format(Date()),
@@ -121,7 +120,6 @@ internal fun StatusBarScreen(
             leadingContent = { Icon(AppIcons.Vpn, contentDescription = null) },
             trailingContent = { CheckMark(checked = config.showVpnButton) },
         )
-        // Grayed out (and not focusable) while the VPN button is hidden
         SettingsItem(
             selected = false,
             enabled = config.showVpnButton,

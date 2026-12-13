@@ -20,6 +20,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.Key
@@ -145,14 +146,7 @@ private fun ProfileNameDialog(initial: String, creating: Boolean, busy: Boolean,
                     textStyle = TextStyle(color = MaterialTheme.colorScheme.onSurface, fontSize = 18.sp),
                     cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                     modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp)).padding(12.dp).focusRequester(first).semantics { contentDescription = nameLabel }
-                        .onPreviewKeyEvent { event ->
-                            // Once the TV keyboard is dismissed, Down must leave the editor
-                            // instead of trapping the remote in single-line cursor navigation.
-                            if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) {
-                                focusManager.moveFocus(FocusDirection.Down)
-                                true
-                            } else false
-                        },
+                        .leaveOnDownKey(focusManager),
                 )
                 if (!valid && clean.isNotEmpty()) Text(stringResource(R.string.profile_name_invalid), color = MaterialTheme.colorScheme.error)
                 if (failed) Text(stringResource(R.string.profile_action_failed), color = MaterialTheme.colorScheme.error)
@@ -168,4 +162,11 @@ private fun ProfileNameDialog(initial: String, creating: Boolean, busy: Boolean,
             }
         }
     }
+}
+
+private fun Modifier.leaveOnDownKey(focusManager: FocusManager) = onPreviewKeyEvent { event ->
+    if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) {
+        focusManager.moveFocus(FocusDirection.Down)
+        true
+    } else false
 }

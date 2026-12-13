@@ -44,14 +44,12 @@ internal fun LanguageScreen(
         )
         val f = initialFocus()
         LANGUAGES.forEachIndexed { i, code ->
-            // Endonym: each language named in its own tongue (no per-language strings)
             val label = if (code.isEmpty()) stringResource(R.string.lang_system)
             else Locale(code).let { it.getDisplayName(it) }
                 .replaceFirstChar { it.uppercase() }
             SettingsItem(
                 selected = false,
                 onClick = {
-                    // Just persist it; LauncherApp mirrors it and recreates.
                     if (code != config.language) scope.launch {
                         store.update { it.copy(language = code) }
                     }

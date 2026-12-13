@@ -78,7 +78,6 @@ internal fun AboutScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(start = 8.dp),
         )
-        // Source code
         Text(
             stringResource(R.string.about_source) + "  ·  " + stringResource(R.string.github_url),
             style = MaterialTheme.typography.bodyMedium,
@@ -86,7 +85,6 @@ internal fun AboutScreen(
             modifier = Modifier.padding(start = 8.dp, top = 8.dp),
         )
 
-        // Support — scannable QR to Buy me a coffee (Cookie script font; brand name, not localized)
         Text(
             stringResource(R.string.about_coffee),
             fontFamily = FontFamily(

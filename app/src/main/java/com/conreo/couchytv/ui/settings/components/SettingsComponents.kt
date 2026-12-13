@@ -44,10 +44,6 @@ import androidx.tv.material3.Text
 import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.ui.theme.AppIcons
 
-/**
- * D-pad selector row: Left/Right changes the value directly, OK cycles.
- * The dots show the position within the available steps.
- */
 @Composable
 internal fun SelectorRow(
     label: String,
@@ -81,7 +77,6 @@ internal fun SelectorRow(
     )
 }
 
-/** Small leading artwork for list rows: banner if the app ships one, else icon. */
 @Composable
 internal fun AppThumb(app: AppEntry) {
     when {
@@ -106,24 +101,18 @@ internal fun AppThumb(app: AppEntry) {
     }
 }
 
-/**
- * Every menu focuses its first item on entry (Back on the remote steps out,
- * so there are no on-screen Back buttons).
- */
 @Composable
 internal fun initialFocus(): FocusRequester {
     val fr = remember { FocusRequester() }
-    LaunchedEffect(Unit) {
-        // Claim focus the moment the first item's node is attached (retry per
-        // frame, stop on the first success) instead of after a fixed 300ms delay.
-        // A late request would yank focus back to item 1 if the user had already
-        // navigated down — the "quick navigation resets to the top" bug.
-        repeat(30) {
-            if (runCatching { fr.requestFocus() }.isSuccess) return@LaunchedEffect
-            withFrameNanos {}
-        }
-    }
+    LaunchedEffect(Unit) { fr.requestFocusOnceAttached() }
     return fr
+}
+
+private suspend fun FocusRequester.requestFocusOnceAttached() {
+    repeat(30) {
+        if (runCatching { requestFocus() }.isSuccess) return
+        withFrameNanos {}
+    }
 }
 
 @Composable
@@ -164,11 +153,6 @@ internal fun CheckMark(checked: Boolean) {
     }
 }
 
-/**
- * A settings row with NO focus scale. tv-material's default focusedScale
- * scales the whole row — including its already-rasterized text — which looks
- * blurry on TV; the focused container colour alone signals selection.
- */
 @Composable
 internal fun SettingsItem(
     onClick: () -> Unit,
@@ -219,7 +203,6 @@ internal fun SmallIconButton(
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.15f),
     ) {
         Box(Modifier.size(34.dp), contentAlignment = Alignment.Center) {
-            // label is the accessibility name announced by TalkBack.
             Icon(icon, contentDescription = label, modifier = Modifier.size(18.dp))
         }
     }

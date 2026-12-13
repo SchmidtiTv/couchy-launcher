@@ -48,7 +48,6 @@ internal fun MainScreen(
         )
         val f = initialFocus()
 
-        // ---- Content: what shows on the home screen ----
         SectionLabel(stringResource(R.string.group_content))
         SettingsItem(
             selected = false, onClick = onApps,
@@ -64,7 +63,6 @@ internal fun MainScreen(
             leadingContent = { Icon(AppIcons.Folder, contentDescription = null) },
         )
 
-        // ---- Appearance: how it looks ----
         SettingsItem(
             onClick = onProfiles,
             headlineContent = { Text(stringResource(R.string.profiles_title)) },
@@ -90,7 +88,6 @@ internal fun MainScreen(
             leadingContent = { Icon(AppIcons.Wifi, contentDescription = null) },
         )
 
-        // ---- System ----
         SectionLabel(stringResource(R.string.group_system))
         SettingsItem(
             selected = false, onClick = onLauncher,

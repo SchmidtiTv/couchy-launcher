@@ -64,7 +64,6 @@ internal fun DisplayScreen(
             current = config.layout.coerceIn(0, 2),
             onSelect = { v -> update { it.copy(layout = v) } },
         )
-        // Section names are only drawn in carousel/grid — hide the toggle in dock.
         if (config.layout != LAYOUT_DOCK) {
             SectionLabel(stringResource(R.string.section_elements))
             SettingsItem(

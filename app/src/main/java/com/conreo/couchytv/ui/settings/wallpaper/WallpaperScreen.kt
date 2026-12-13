@@ -1,7 +1,6 @@
 package com.conreo.couchytv.ui.settings.wallpaper
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,7 +13,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
@@ -33,10 +31,6 @@ import com.conreo.couchytv.ui.settings.components.initialFocus
 import com.conreo.couchytv.ui.theme.AppIcons
 import com.conreo.couchytv.ui.theme.WALLPAPERS
 
-/**
- * ONE row per background mode, checkmark = active. Selecting any mode turns
- * the others off. Two groups: Static (color, photo) and Video (aerials, video).
- */
 @Composable
 internal fun WallpaperScreen(
     config: LauncherConfig,
@@ -57,8 +51,6 @@ internal fun WallpaperScreen(
         val staticActive = !config.useBuiltinAerials &&
             !config.useVideoWallpaper && !config.useCustomWallpaper
 
-        // Dimming — how much the wallpaper is darkened for icon readability.
-        // Applies to any background; "Top & bottom" keeps the centre clear.
         run {
             val names = listOf(
                 stringResource(R.string.dim_top_bottom),
@@ -78,11 +70,8 @@ internal fun WallpaperScreen(
             )
         }
 
-        /* ---------------- STATIC: color gradient + your own photo ---------------- */
         SectionLabel(stringResource(R.string.wp_section_static))
 
-        // Color gradient mode — checkmark like every other mode; the picker
-        // below appears once it's active (mirrors the aerial collection row).
         val presetIdx = config.wallpaper.coerceIn(0, WALLPAPERS.size - 1)
         SettingsItem(
             selected = false, onClick = { onEdit { it.withPresetWallpaper(presetIdx) } },
@@ -107,7 +96,6 @@ internal fun WallpaperScreen(
             )
         }
 
-        // A photo of your own
         SettingsItem(
             selected = false, onClick = onPickPhoto,
             headlineContent = { Text(stringResource(R.string.pick_photo)) },
@@ -116,10 +104,8 @@ internal fun WallpaperScreen(
             trailingContent = { CheckMark(checked = config.useCustomWallpaper) },
         )
 
-        /* ---------------- VIDEO: built-in aerials + your own video ---------------- */
         SectionLabel(stringResource(R.string.wp_section_video))
 
-        // Built-in aerial videos
         SettingsItem(
             selected = false, onClick = { onEdit { it.withBuiltinAerials() } },
             headlineContent = { Text(stringResource(R.string.builtin_aerials)) },
@@ -145,7 +131,6 @@ internal fun WallpaperScreen(
             )
         }
 
-        // A video file of your own
         SettingsItem(
             selected = false, onClick = onPickVideo,
             headlineContent = { Text(stringResource(R.string.pick_video)) },
@@ -154,7 +139,6 @@ internal fun WallpaperScreen(
             trailingContent = { CheckMark(checked = config.useVideoWallpaper) },
         )
 
-        // Playback speed — applies to aerials and your own video.
         run {
             val labels = listOf("0.25×", "0.5×", "0.75×", "1×")
             val idx = config.videoSpeed.coerceIn(0, labels.size - 1)

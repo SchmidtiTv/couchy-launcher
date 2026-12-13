@@ -86,13 +86,7 @@ internal fun LauncherSettingsSubscreen(
                     val dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
                     dir.mkdirs()
                     val bytes = ConfigBackup.encode(config).toByteArray(Charsets.UTF_8)
-                    val file = AtomicFile(File(dir, "CouchyBackup.json"))
-                    val output = file.startWrite()
-                    try { output.write(bytes); file.finishWrite(output) }
-                    catch (error: Exception) { file.failWrite(output); throw error }
-                    // AtomicFile logs some rename failures instead of throwing. Only report
-                    // success once the completed file actually contains this configuration.
-                    check(file.openRead().use { it.readBytes().contentEquals(bytes) })
+                    AtomicFile(File(dir, "CouchyBackup.json")).writeVerified(bytes)
                 }.isSuccess
             }
             Actions.toast(context, context.getString(if (saved) R.string.backup_saved else R.string.backup_failed))
@@ -199,10 +193,6 @@ internal fun LauncherSettingsSubscreen(
     )
 }
 
-/**
- * Opens Accessibility settings so the user can switch HomeRedirectService on
- * or off. The checkmark re-reads the real state whenever we come back.
- */
 @Composable
 private fun HomeRedirectItem() {
     val context = LocalContext.current
@@ -225,4 +215,16 @@ private fun HomeRedirectItem() {
         leadingContent = { Icon(AppIcons.Apps, contentDescription = null) },
         trailingContent = { CheckMark(checked = enabled) },
     )
+}
+
+private fun AtomicFile.writeVerified(bytes: ByteArray) {
+    val output = startWrite()
+    try {
+        output.write(bytes)
+        finishWrite(output)
+    } catch (error: Exception) {
+        failWrite(output)
+        throw error
+    }
+    check(openRead().use { it.readBytes().contentEquals(bytes) })
 }
