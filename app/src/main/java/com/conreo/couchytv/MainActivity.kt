@@ -12,6 +12,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.edit
 import com.conreo.couchytv.ui.home.LauncherApp
 import java.util.Locale
 
@@ -77,7 +78,7 @@ class MainActivity : ComponentActivity() {
 
         fun persistLocale(context: Context, lang: String) {
             context.getSharedPreferences(LOCALE_PREFS, MODE_PRIVATE)
-                .edit().putString(LOCALE_KEY, lang).apply()
+                .edit { putString(LOCALE_KEY, lang) }
         }
 
         fun currentLocalePref(context: Context): String =
