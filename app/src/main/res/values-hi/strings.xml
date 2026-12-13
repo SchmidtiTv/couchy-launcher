@@ -128,7 +128,9 @@
     <string name="clock_24h">24-घंटे की घड़ी</string>
     <string name="date_label">दिनांक</string>
     <string name="statusbar_glass">काँच की पृष्ठभूमि</string>
-    <string name="statusbar_glass_sub">डॉक की तरह स्टेटस आइकन के पीछे पैनल — गोलाई सेटिंग का अनुसरण करता है</string>
+    <string name="statusbar_glass_sub">डॉक की तरह स्टेटस आइकन के पीछे पैनल</string>
+    <string name="statusbar_corner">पैनल की गोलाई</string>
+    <string name="statusbar_corner_dock">डॉक जैसा</string>
     <string name="show_vpn_button">VPN बटन दिखाएँ</string>
     <string name="vpn_opens">VPN बटन खोलता है</string>
     <string name="vpn_system">सिस्टम VPN सेटिंग्स</string>

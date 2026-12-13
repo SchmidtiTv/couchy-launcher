@@ -139,8 +139,8 @@ class LocalProfilesTest {
         val prefs = mutablePreferencesOf()
         val guest = LocalProfiles.create(prefs, home, "Home", "Guest", false)
         val other = LocalProfiles.create(prefs, home, "Home", "Other", false)
-        // A value a future build might write (e.g. a 7th wallpaper) must not hide every profile.
-        prefs[LocalProfiles.dataKey(other)] = prefs[LocalProfiles.dataKey(other)]!!.replace("\"wallpaper\":4", "\"wallpaper\":40")
+        val writtenByFutureBuild = prefs[LocalProfiles.dataKey(other)]!!.replace("\"wallpaper\":4", "\"wallpaper\":40")
+        prefs[LocalProfiles.dataKey(other)] = writtenByFutureBuild
         assertEquals(3, LocalProfiles.directory(prefs, "Home")!!.entries.size)
         LocalProfiles.switch(prefs, home, "Home", other)
         assertEquals(40, ConfigChanges.current(prefs, home).wallpaper)
@@ -169,7 +169,6 @@ class LocalProfilesTest {
         LocalProfiles.switch(prefs, withA, "Home", guest)
         ConfigChanges.update(prefs, withA, withA.copy(photoId = b), true)
         ConfigChanges.update(prefs, withA.copy(photoId = b), withA.copy(photoId = c), true)
-        // a: Home (inactive), b: Guest undo, c: Guest current
         assertEquals(setOf(a, b, c), LocalProfiles.referencedPhotoIds(prefs))
         LocalProfiles.switch(prefs, withA.copy(photoId = c), "Home", "default")
         LocalProfiles.delete(prefs, "Home", guest)

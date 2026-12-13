@@ -128,7 +128,9 @@
     <string name="clock_24h">24 saat formatı</string>
     <string name="date_label">Tarih</string>
     <string name="statusbar_glass">Cam arka plan</string>
-    <string name="statusbar_glass_sub">Dock gibi durum simgelerinin arkasındaki panel — yuvarlaklık ayarını takip eder</string>
+    <string name="statusbar_glass_sub">Dock gibi durum simgelerinin arkasındaki panel</string>
+    <string name="statusbar_corner">Panel yuvarlaklığı</string>
+    <string name="statusbar_corner_dock">Dock ile aynı</string>
     <string name="show_vpn_button">VPN düğmesini göster</string>
     <string name="vpn_opens">VPN düğmesi açar</string>
     <string name="vpn_system">Sistem VPN ayarları</string>

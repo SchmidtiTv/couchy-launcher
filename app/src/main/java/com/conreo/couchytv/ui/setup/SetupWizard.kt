@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui
+package com.conreo.couchytv.ui.setup
 
 import android.app.role.RoleManager
 import android.content.Context
@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -36,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -46,25 +46,26 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.conreo.couchytv.Actions
 import com.conreo.couchytv.R
+import com.conreo.couchytv.ui.theme.WALLPAPERS
+import com.conreo.couchytv.ui.theme.brush
 import java.net.Inet4Address
 import java.net.NetworkInterface
+import androidx.compose.runtime.rememberCoroutineScope
+import com.conreo.couchytv.data.ConfigStore
+import com.conreo.couchytv.ui.dimens.ScaledUi
+import com.conreo.couchytv.ui.theme.ACCENTS
+import com.conreo.couchytv.ui.theme.LiteTvTheme
+import kotlinx.coroutines.launch
 
-/**
- * First-launch wizard. Detects the device type and guides the user to set
- * Couchy as the default home — including certified Google TV devices, where
- * the system UI does not allow changing the home app and ADB is required.
- * [onVpnChosen] receives the picked VPN package, or null to hide the VPN icon.
- */
 @Composable
 fun SetupWizard(onDone: () -> Unit, onVpnChosen: (String?) -> Unit) {
     val context = LocalContext.current
     var step by remember { mutableIntStateOf(0) }
-    var gtvPage by remember { mutableIntStateOf(0) } // carousel page on the Google-TV step
+    var googleTvPage by remember { mutableIntStateOf(0) }
     var defaultHome by remember { mutableStateOf(defaultHomePackage(context)) }
     val isDefault = defaultHome == context.packageName
     val isGoogleTv = remember {
-        // "Amati" feature = certified Google TV experience (home app locked by Google)
-        context.packageManager.hasSystemFeature("com.google.android.feature.AMATI_EXPERIENCE")
+        context.packageManager.hasSystemFeature(GOOGLE_TV_FEATURE)
     }
     val ip = remember { deviceIp() }
 
@@ -103,7 +104,6 @@ fun SetupWizard(onDone: () -> Unit, onVpnChosen: (String?) -> Unit) {
                 .padding(horizontal = 36.dp, vertical = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            // Branding: the couch, on every wizard step.
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -135,10 +135,7 @@ fun SetupWizard(onDone: () -> Unit, onVpnChosen: (String?) -> Unit) {
                             nextLabel = stringResource(R.string.next),
                         ) { step = 2 }
                     } else if (isGoogleTv) {
-                        // Carousel: 3 short pages so it fits & stays centered at
-                        // any DPI. Prev/Next moves between pages; on the ends it
-                        // steps out of the wizard.
-                        when (gtvPage) {
+                        when (googleTvPage) {
                             0 -> {
                                 Body(stringResource(R.string.wizard_gtv_intro))
                                 Body(stringResource(R.string.wizard_gtv_adb))
@@ -166,10 +163,10 @@ fun SetupWizard(onDone: () -> Unit, onVpnChosen: (String?) -> Unit) {
                             }
                         }
                         PagerRow(
-                            page = gtvPage,
+                            page = googleTvPage,
                             count = 3,
-                            onPrev = { if (gtvPage > 0) gtvPage-- else step = 0 },
-                            onNext = { if (gtvPage < 2) gtvPage++ else step = 2 },
+                            onPrev = { if (googleTvPage > 0) googleTvPage-- else step = 0 },
+                            onNext = { if (googleTvPage < 2) googleTvPage++ else step = 2 },
                         )
                     } else {
                         Body(stringResource(R.string.wizard_aosp_body))
@@ -222,8 +219,6 @@ fun SetupWizard(onDone: () -> Unit, onVpnChosen: (String?) -> Unit) {
     }
 }
 
-/* ------------------------------ pieces ------------------------------ */
-
 @Composable
 private fun Title(text: String) {
     Text(text, style = MaterialTheme.typography.titleLarge, color = Color.White)
@@ -261,11 +256,9 @@ private fun NavRow(
     nextLabel: String,
     nextAction: () -> Unit,
 ) {
-    // Focus the primary (next) button on entry so every step opens with a
-    // button selected and the D-pad ready.
     val nextFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) {
-        delay(80)
+        delay(FocusDelay)
         runCatching { nextFocus.requestFocus() }
     }
     Row(
@@ -281,12 +274,11 @@ private fun NavRow(
     }
 }
 
-/** Carousel controls: Prev / "n / N" / Next. On the ends they step out. */
 @Composable
 private fun PagerRow(page: Int, count: Int, onPrev: () -> Unit, onNext: () -> Unit) {
     val nextFocus = remember { FocusRequester() }
     LaunchedEffect(page) {
-        delay(80)
+        delay(FocusDelay)
         runCatching { nextFocus.requestFocus() }
     }
     Row(
@@ -308,8 +300,6 @@ private fun PagerRow(page: Int, count: Int, onPrev: () -> Unit, onNext: () -> Un
     }
 }
 
-/* ------------------------------ helpers ------------------------------ */
-
 fun defaultHomePackage(context: Context): String? {
     val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
     return context.packageManager
@@ -324,7 +314,6 @@ private fun deviceIp(): String? = runCatching {
         ?.hostAddress
 }.getOrNull()
 
-/** Installed VPN apps = anything implementing android.net.VpnService. */
 private fun vpnApps(context: Context): List<Pair<String, String>> {
     val pm = context.packageManager
     return pm.queryIntentServices(Intent("android.net.VpnService"), 0)
@@ -337,3 +326,29 @@ private fun vpnApps(context: Context): List<Pair<String, String>> {
         .distinctBy { it.first }
         .sortedBy { it.second.lowercase() }
 }
+
+@Composable
+fun FirstRunSetup(store: ConfigStore, uiScale: Float) {
+    val scope = rememberCoroutineScope()
+    ScaledUi(uiScale) {
+        LiteTvTheme(accent = ACCENTS[0]) {
+            SetupWizard(
+                onDone = {
+                    scope.launch { store.update { it.copy(setupDone = true) } }
+                },
+                onVpnChosen = { pkg ->
+                    scope.launch {
+                        store.update {
+                            if (pkg == null) it.copy(showVpnButton = false, vpnApp = "")
+                            else it.copy(showVpnButton = true, vpnApp = pkg)
+                        }
+                    }
+                },
+            )
+        }
+    }
+}
+
+private const val GOOGLE_TV_FEATURE = "com.google.android.feature.AMATI_EXPERIENCE"
+
+private val FocusDelay = 80.milliseconds

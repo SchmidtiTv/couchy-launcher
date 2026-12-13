@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui
+package com.conreo.couchytv.ui.home.menu
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -20,8 +20,8 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.conreo.couchytv.R
 import androidx.compose.ui.window.Dialog
 import androidx.tv.material3.Icon
 import androidx.tv.material3.ListItem
@@ -29,7 +29,9 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
 import androidx.tv.material3.Text
+import com.conreo.couchytv.R
 import com.conreo.couchytv.data.AppEntry
+import com.conreo.couchytv.ui.theme.AppIcons
 
 data class MenuEntry(
     val label: String,
@@ -37,7 +39,6 @@ data class MenuEntry(
     val action: () -> Unit,
 )
 
-/** Long-press menu: open, move, hide, app info, close, uninstall. */
 @Composable
 fun AppContextMenu(
     app: AppEntry,
@@ -67,9 +68,6 @@ private fun MenuDialog(
     entries: List<MenuEntry>,
     onDismiss: () -> Unit,
 ) {
-    // The menu opens while the OK button is still physically HELD (long-press).
-    // Ignore every OK event — held repeats AND the final release — until the
-    // button has been fully released once. Only a fresh press activates items.
     var released by remember { mutableStateOf(false) }
     Dialog(onDismissRequest = onDismiss) {
         Surface(
@@ -80,9 +78,9 @@ private fun MenuDialog(
                     e.key == Key.NumPadEnter
                 when {
                     !select -> false
-                    released -> false // normal operation after the first release
+                    released -> false
                     e.type == KeyEventType.KeyUp -> { released = true; true }
-                    else -> true // swallow auto-repeats of the initiating hold
+                    else -> true
                 }
             },
         ) {
@@ -90,7 +88,7 @@ private fun MenuDialog(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                    fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                 )
                 val firstFocus = remember { FocusRequester() }

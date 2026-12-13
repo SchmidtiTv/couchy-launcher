@@ -128,7 +128,9 @@
     <string name="clock_24h">ساعة 24 ساعة</string>
     <string name="date_label">التاريخ</string>
     <string name="statusbar_glass">خلفية زجاجية</string>
-    <string name="statusbar_glass_sub">لوحة خلف أيقونات الحالة، مثل الرصيف — تتبع إعداد الاستدارة</string>
+    <string name="statusbar_glass_sub">لوحة خلف أيقونات الحالة، مثل الرصيف</string>
+    <string name="statusbar_corner">استدارة اللوحة</string>
+    <string name="statusbar_corner_dock">مثل الرصيف</string>
     <string name="show_vpn_button">إظهار زر VPN</string>
     <string name="vpn_opens">زر VPN يفتح</string>
     <string name="vpn_system">إعدادات VPN النظام</string>

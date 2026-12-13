@@ -148,7 +148,9 @@
     <string name="clock_24h">Horloge 24 h</string>
     <string name="date_label">Date</string>
     <string name="statusbar_glass">Fond en verre</string>
-    <string name="statusbar_glass_sub">Panneau derrière les icônes d\'état, comme le dock — suit le réglage d\'arrondi</string>
+    <string name="statusbar_glass_sub">Panneau derrière les icônes d\'état, comme le dock</string>
+    <string name="statusbar_corner">Arrondi du panneau</string>
+    <string name="statusbar_corner_dock">Comme le dock</string>
     <string name="show_vpn_button">Afficher le bouton VPN</string>
     <string name="vpn_opens">Le bouton VPN ouvre</string>
     <string name="vpn_system">Paramètres VPN système</string>

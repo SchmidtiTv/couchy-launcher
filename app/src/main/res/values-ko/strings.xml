@@ -128,7 +128,9 @@
     <string name="clock_24h">24시간제</string>
     <string name="date_label">날짜</string>
     <string name="statusbar_glass">유리 배경</string>
-    <string name="statusbar_glass_sub">독과 같은 상태 아이콘 뒤의 패널 — 둥글기 설정을 따릅니다</string>
+    <string name="statusbar_glass_sub">독과 같은 상태 아이콘 뒤의 패널</string>
+    <string name="statusbar_corner">패널 둥글기</string>
+    <string name="statusbar_corner_dock">독과 동일</string>
     <string name="show_vpn_button">VPN 버튼 표시</string>
     <string name="vpn_opens">VPN 버튼으로 열기</string>
     <string name="vpn_system">시스템 VPN 설정</string>

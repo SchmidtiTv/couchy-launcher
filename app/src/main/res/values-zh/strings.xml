@@ -140,7 +140,9 @@
     <string name="clock_24h">24 小时制</string>
     <string name="date_label">日期</string>
     <string name="statusbar_glass">玻璃背景</string>
-    <string name="statusbar_glass_sub">状态图标后面的面板，类似停靠栏 — 跟随圆角设置</string>
+    <string name="statusbar_glass_sub">状态图标后面的面板，类似停靠栏</string>
+    <string name="statusbar_corner">面板圆角</string>
+    <string name="statusbar_corner_dock">与停靠栏相同</string>
     <string name="show_vpn_button">显示 VPN 按钮</string>
     <string name="vpn_opens">VPN 按钮打开</string>
     <string name="vpn_system">系统 VPN 设置</string>

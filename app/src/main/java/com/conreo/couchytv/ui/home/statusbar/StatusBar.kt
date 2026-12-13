@@ -1,18 +1,29 @@
-package com.conreo.couchytv.ui
+package com.conreo.couchytv.ui.home.statusbar
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -23,9 +34,13 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.conreo.couchytv.R
 import com.conreo.couchytv.data.NetStatus
+import com.conreo.couchytv.ui.dimens.LocalCornerRadius
+import com.conreo.couchytv.ui.dimens.statusPillRadius
+import com.conreo.couchytv.ui.home.layout.PREWARM_ALPHA
+import com.conreo.couchytv.ui.theme.AppIcons
+import com.conreo.couchytv.ui.theme.SmoothCornerShape
 
-/** Gap between the status pill and the top / right screen edge. */
-private val StatusBarInset = 28.dp
+private val StatusBarInset = 14.dp
 
 @Composable
 fun StatusBar(
@@ -34,22 +49,19 @@ fun StatusBar(
     date: String,
     showVpn: Boolean,
     glass: Boolean,
+    cornerIndex: Int,
     onVpnClick: () -> Unit,
     onNetworkClick: () -> Unit,
     onSettingsClick: () -> Unit,
 ) {
-    // Optional glass panel behind the icon cluster — same look as the dock
-    // panel, corners follow the roundness setting.
     val cluster = if (glass) {
         Modifier
-            .clip(SmoothCornerShape(LocalCornerRadius.current))
+            .clip(SmoothCornerShape(statusPillRadius(cornerIndex, LocalCornerRadius.current)))
             .background(Color(0xB3121418))
             .background(Color.White.copy(alpha = 0.06f))
             .padding(horizontal = 12.dp, vertical = 4.dp)
     } else Modifier
-    // The pill keeps its natural height and sits the same distance from the
-    // top and the right screen edge. The bar wraps it, so nothing is centered
-    // into a fixed height and nothing overflows.
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -62,7 +74,6 @@ fun StatusBar(
             horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // Order: VPN · network · settings · date · clock (clock far right)
             if (showVpn) {
                 StatusIcon(
                     icon = AppIcons.Vpn,
@@ -96,8 +107,7 @@ fun StatusBar(
                 )
             }
             Text(
-                // Tabular figures: digits keep a fixed width so the clock never jitters.
-                text = time,
+                 text = time,
                 style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
                 color = Color.White,
                 modifier = Modifier.padding(start = 10.dp),
@@ -132,5 +142,27 @@ private fun StatusIcon(
                 modifier = Modifier.size(22.dp),
             )
         }
+    }
+}
+
+@Composable
+internal fun StatusBarSlot(alwaysShown: Boolean, intro: () -> Float, content: @Composable () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .animateContentSize()
+            .then(if (alwaysShown || focused) Modifier else Modifier.height(4.dp))
+            .clipToBounds()
+            .onFocusChanged { focused = it.hasFocus }
+            .focusGroup()
+            .graphicsLayer {
+                val progress = intro()
+                translationY = (progress - 1f) * size.height
+                alpha = progress.coerceAtLeast(PREWARM_ALPHA)
+                compositingStrategy = CompositingStrategy.ModulateAlpha
+            }
+    ) {
+        content()
     }
 }

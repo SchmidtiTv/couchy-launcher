@@ -128,7 +128,9 @@
     <string name="clock_24h">24-Stunden-Uhr</string>
     <string name="date_label">Datum</string>
     <string name="statusbar_glass">Glas-Hintergrund</string>
-    <string name="statusbar_glass_sub">Panel hinter den Statussymbolen, wie das Dock — folgt der Rundungseinstellung</string>
+    <string name="statusbar_glass_sub">Panel hinter den Statussymbolen, wie das Dock</string>
+    <string name="statusbar_corner">Rundung des Panels</string>
+    <string name="statusbar_corner_dock">Wie Dock</string>
     <string name="show_vpn_button">VPN-Taste anzeigen</string>
     <string name="vpn_opens">VPN-Taste öffnet</string>
     <string name="vpn_system">System-VPN-Einstellungen</string>

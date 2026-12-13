@@ -128,7 +128,9 @@
     <string name="clock_24h">Jam 24 jam</string>
     <string name="date_label">Tanggal</string>
     <string name="statusbar_glass">Latar kaca</string>
-    <string name="statusbar_glass_sub">Panel di belakang ikon status, seperti dock — mengikuti pengaturan kelengkungan</string>
+    <string name="statusbar_glass_sub">Panel di belakang ikon status, seperti dock</string>
+    <string name="statusbar_corner">Kelengkungan panel</string>
+    <string name="statusbar_corner_dock">Sama seperti dock</string>
     <string name="show_vpn_button">Tampilkan tombol VPN</string>
     <string name="vpn_opens">Tombol VPN membuka</string>
     <string name="vpn_system">Pengaturan VPN sistem</string>

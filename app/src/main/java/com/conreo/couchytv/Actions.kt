@@ -7,7 +7,6 @@ import android.provider.Settings
 import android.widget.Toast
 
 object Actions {
-
     fun toast(context: Context, msg: String) {
         Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
     }
@@ -39,7 +38,6 @@ object Actions {
         }
     }
 
-    /** Best-effort: clears the app from cached memory. True force-stop is in App info. */
     fun close(context: Context, pkg: String) {
         val am = context.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager
         runCatching { am.killBackgroundProcesses(pkg) }
@@ -67,7 +65,6 @@ object Actions {
         }.onFailure { openSystemSettings(context) }
     }
 
-    /** AerialViews screensaver (github.com/theothernt/AerialViews) */
     const val AERIAL_PKG = "com.neilturner.aerialviews"
 
     fun isInstalled(context: Context, pkg: String): Boolean =

@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui
+package com.conreo.couchytv.ui.settings.profiles
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -19,14 +19,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusManager
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -45,6 +46,11 @@ import com.conreo.couchytv.R
 import com.conreo.couchytv.data.ConfigStore
 import com.conreo.couchytv.data.LocalProfile
 import com.conreo.couchytv.data.LocalProfiles
+import com.conreo.couchytv.ui.settings.components.CheckMark
+import com.conreo.couchytv.ui.settings.components.ConfirmSettingsDialog
+import com.conreo.couchytv.ui.settings.components.SettingsItem
+import com.conreo.couchytv.ui.settings.components.initialFocus
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 @Composable
@@ -63,7 +69,7 @@ internal fun ProfilesScreen(store: ConfigStore, onSwitched: () -> Unit) {
         busy = true
         scope.launch {
             try { action(); failed = false; done() }
-            catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { failed = true }
             finally { busy = false }
         }
@@ -140,14 +146,7 @@ private fun ProfileNameDialog(initial: String, creating: Boolean, busy: Boolean,
                     textStyle = TextStyle(color = MaterialTheme.colorScheme.onSurface, fontSize = 18.sp),
                     cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                     modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp)).padding(12.dp).focusRequester(first).semantics { contentDescription = nameLabel }
-                        .onPreviewKeyEvent { event ->
-                            // Once the TV keyboard is dismissed, Down must leave the editor
-                            // instead of trapping the remote in single-line cursor navigation.
-                            if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) {
-                                focusManager.moveFocus(FocusDirection.Down)
-                                true
-                            } else false
-                        },
+                        .leaveOnDownKey(focusManager),
                 )
                 if (!valid && clean.isNotEmpty()) Text(stringResource(R.string.profile_name_invalid), color = MaterialTheme.colorScheme.error)
                 if (failed) Text(stringResource(R.string.profile_action_failed), color = MaterialTheme.colorScheme.error)
@@ -163,4 +162,11 @@ private fun ProfileNameDialog(initial: String, creating: Boolean, busy: Boolean,
             }
         }
     }
+}
+
+private fun Modifier.leaveOnDownKey(focusManager: FocusManager) = onPreviewKeyEvent { event ->
+    if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) {
+        focusManager.moveFocus(FocusDirection.Down)
+        true
+    } else false
 }

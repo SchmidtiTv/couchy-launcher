@@ -32,7 +32,8 @@ class ConfigBackupTest {
     }
     @Test fun rejectsOutOfRangeOptions() {
         listOf(home.copy(layout = -1), home.copy(uiScale = 6), home.copy(videoSpeed = 4),
-            home.copy(iconScale = 5), home.copy(dateFormat = 7), home.copy(scrimMode = 8)).forEach(::invalid)
+            home.copy(iconScale = 5), home.copy(dateFormat = 7), home.copy(scrimMode = 8),
+            home.copy(statusBarCorner = -1), home.copy(statusBarCorner = 6)).forEach(::invalid)
     }
     @Test fun rejectsUnknownSettingsRatherThanQuietlyDroppingThem() {
         rejects(ConfigBackup.encode(home).replace("\"layout\": 2", "\"futureOption\": 7, \"layout\": 2"))
