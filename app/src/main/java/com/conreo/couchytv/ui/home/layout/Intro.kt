@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui.home
+package com.conreo.couchytv.ui.home.layout
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.withFrameNanos

@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui.home
+package com.conreo.couchytv.ui.home.layout
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -10,6 +10,7 @@ import com.conreo.couchytv.ui.dimens.CORNER_RADII
 import com.conreo.couchytv.ui.dimens.GAP_SIZES
 import com.conreo.couchytv.ui.dimens.ICON_SIZES
 import com.conreo.couchytv.ui.dimens.edgeMargin
+import com.conreo.couchytv.ui.dimens.fitRow
 import com.conreo.couchytv.ui.dimens.scaledWidthDp
 
 @Immutable
@@ -29,3 +30,13 @@ internal fun homeMetrics(config: LauncherConfig, uiScale: Float): HomeMetrics {
         corner = CORNER_RADII[config.cornerRadius.coerceIn(0, CORNER_RADII.size - 1)],
     )
 }
+
+internal val GridMargin = 44.dp
+
+internal val DockPanelPadding = 18.dp
+
+internal fun gridColumns(contentWidth: Dp, cardWidth: Dp, gap: Dp): Int =
+    fitRow(contentWidth - GridMargin * 2, cardWidth, gap).first
+
+internal fun dockRow(contentWidth: Dp, cardWidth: Dp, gap: Dp): Pair<Int, Dp> =
+    fitRow(contentWidth - 80.dp - DockPanelPadding * 2, cardWidth, gap)

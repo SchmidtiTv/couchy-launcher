@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui.home
+package com.conreo.couchytv.ui.home.card
 
 import android.os.SystemClock
 import androidx.compose.foundation.BorderStroke
@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
@@ -28,6 +29,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
 import androidx.tv.material3.ClickableSurfaceDefaults
@@ -46,7 +48,7 @@ fun AppCard(
     isMoving: Boolean,
     isHidden: Boolean,
     accent: Color,
-    cardWidth: androidx.compose.ui.unit.Dp = 190.dp,
+    cardWidth: Dp = 190.dp,
     showLabel: Boolean = true,
     modifier: Modifier = Modifier,
     onLaunch: () -> Unit,
@@ -129,7 +131,7 @@ fun AppCard(
                     Modifier
                         .fillMaxSize()
                         .background(
-                            androidx.compose.ui.graphics.Brush.verticalGradient(
+                            Brush.verticalGradient(
                                 listOf(
                                     Color.White.copy(alpha = 0.10f),
                                     Color.Transparent,

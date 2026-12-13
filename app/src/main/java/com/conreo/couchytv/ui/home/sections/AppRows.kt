@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui.home
+package com.conreo.couchytv.ui.home.sections
 
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
@@ -38,7 +38,6 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.MaterialTheme
@@ -47,7 +46,9 @@ import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.data.LAYOUT_GRID
 import com.conreo.couchytv.data.LauncherConfig
 import com.conreo.couchytv.data.Section
-import com.conreo.couchytv.ui.dimens.fitRow
+import com.conreo.couchytv.ui.home.card.AppCard
+import com.conreo.couchytv.ui.home.layout.GridMargin
+import com.conreo.couchytv.ui.home.layout.HomeMetrics
 import kotlin.math.hypot
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -101,11 +102,6 @@ internal fun rememberPivotSpec(pivotPx: Float): BringIntoViewSpec = remember(piv
             offset - pivotPx
     }
 }
-
-private val GridMargin = 44.dp
-
-internal fun gridColumns(contentWidth: Dp, cardWidth: Dp, gap: Dp): Int =
-    fitRow(contentWidth - GridMargin * 2, cardWidth, gap).first
 
 @Composable
 internal fun GridSection(

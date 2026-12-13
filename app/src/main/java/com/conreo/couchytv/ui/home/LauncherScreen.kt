@@ -48,6 +48,14 @@ import com.conreo.couchytv.ui.dimens.ScaledUi
 import com.conreo.couchytv.ui.dimens.edgeMargin
 import com.conreo.couchytv.ui.dimens.edgeMarginPadding
 import com.conreo.couchytv.ui.dimens.uiScaleFactor
+import com.conreo.couchytv.ui.home.dock.DockArea
+import com.conreo.couchytv.ui.home.layout.awaitFrames
+import com.conreo.couchytv.ui.home.layout.homeMetrics
+import com.conreo.couchytv.ui.home.menu.AppContextMenu
+import com.conreo.couchytv.ui.home.sections.SectionList
+import com.conreo.couchytv.ui.home.statusbar.StatusBar
+import com.conreo.couchytv.ui.home.statusbar.StatusBarSlot
+import com.conreo.couchytv.ui.home.statusbar.rememberClock
 import com.conreo.couchytv.ui.settings.SettingsSheet
 import com.conreo.couchytv.ui.setup.FirstRunSetup
 import com.conreo.couchytv.ui.theme.ACCENTS

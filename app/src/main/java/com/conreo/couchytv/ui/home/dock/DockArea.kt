@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui.home
+package com.conreo.couchytv.ui.home.dock
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -51,13 +51,12 @@ import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.data.LauncherConfig
 import com.conreo.couchytv.ui.dimens.LocalCornerRadius
 import com.conreo.couchytv.ui.dimens.dockPanelRadius
-import com.conreo.couchytv.ui.dimens.fitRow
+import com.conreo.couchytv.ui.home.card.AppCard
+import com.conreo.couchytv.ui.home.layout.DockPanelPadding
+import com.conreo.couchytv.ui.home.layout.HomeMetrics
+import com.conreo.couchytv.ui.home.layout.dockRow
+import com.conreo.couchytv.ui.home.layout.introFade
 import com.conreo.couchytv.ui.theme.SmoothCornerShape
-
-private val DockPanelPadding = 18.dp
-
-internal fun dockRow(contentWidth: Dp, cardWidth: Dp, gap: Dp): Pair<Int, Dp> =
-    fitRow(contentWidth - 80.dp - DockPanelPadding * 2, cardWidth, gap)
 
 @Composable
 internal fun DockArea(

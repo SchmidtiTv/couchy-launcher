@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui.home
+package com.conreo.couchytv.ui.home.statusbar
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect

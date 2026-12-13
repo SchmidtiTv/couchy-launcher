@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui.home
+package com.conreo.couchytv.ui.home.statusbar
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -36,6 +36,7 @@ import com.conreo.couchytv.R
 import com.conreo.couchytv.data.NetStatus
 import com.conreo.couchytv.ui.dimens.LocalCornerRadius
 import com.conreo.couchytv.ui.dimens.statusPillRadius
+import com.conreo.couchytv.ui.home.layout.PREWARM_ALPHA
 import com.conreo.couchytv.ui.theme.AppIcons
 import com.conreo.couchytv.ui.theme.SmoothCornerShape
 
