@@ -170,6 +170,8 @@
     <string name="ui_scale">Scala interfaccia</string>
     <string name="scale_auto">Auto</string>
     <string name="ui_scale_auto_sub">Compatta le TV ad alta densità così l\'interfaccia appare uguale su ogni dispositivo</string>
+    <string name="edge_margin">Margine schermo</string>
+    <string name="edge_margin_sub">Sposta l\'interfaccia verso l\'interno se la TV taglia i bordi dell\'immagine</string>
     <string name="item_language">Lingua</string>
     <string name="item_language_sub">Lingua dell\'interfaccia</string>
     <string name="lang_system">Predefinita di sistema</string>

@@ -170,6 +170,8 @@
     <string name="ui_scale">인터페이스 배율</string>
     <string name="scale_auto">자동</string>
     <string name="ui_scale_auto_sub">고DPI TV에서 인터페이스를 축소해 모든 기기에서 동일하게 보이도록 합니다</string>
+    <string name="edge_margin">화면 가장자리 여백</string>
+    <string name="edge_margin_sub">TV가 화면 가장자리를 잘라내면 인터페이스를 안쪽으로 옮깁니다</string>
     <string name="item_language">언어</string>
     <string name="item_language_sub">인터페이스 언어</string>
     <string name="lang_system">시스템 기본값</string>

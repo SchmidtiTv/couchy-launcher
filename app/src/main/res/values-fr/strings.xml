@@ -90,6 +90,8 @@
     <string name="ui_scale">Échelle de l\'interface</string>
     <string name="scale_auto">Auto</string>
     <string name="ui_scale_auto_sub">Compacte les TV haute densité pour un rendu identique sur chaque appareil</string>
+    <string name="edge_margin">Marge d\'écran</string>
+    <string name="edge_margin_sub">Éloigne l\'interface des bords si votre TV rogne l\'image</string>
     <string name="roundness">Arrondi</string>
     <string name="icon_size">Taille des icônes</string>
     <string name="spacing">Espacement</string>

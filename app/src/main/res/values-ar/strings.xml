@@ -170,6 +170,8 @@
     <string name="ui_scale">حجم الواجهة</string>
     <string name="scale_auto">تلقائي</string>
     <string name="ui_scale_auto_sub">يُصغّر واجهة أجهزة التلفزيون عالية الدقة لتبدو متماثلة على كل جهاز</string>
+    <string name="edge_margin">هامش حافة الشاشة</string>
+    <string name="edge_margin_sub">يحرّك الواجهة إلى الداخل إذا كان التلفزيون يقص حواف الصورة</string>
     <string name="item_language">اللغة</string>
     <string name="item_language_sub">لغة الواجهة</string>
     <string name="lang_system">لغة النظام</string>

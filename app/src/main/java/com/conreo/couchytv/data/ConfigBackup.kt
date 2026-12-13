@@ -70,6 +70,7 @@ object ConfigBackup {
         require(config.wallpaper in 0..4 && config.accent in 0..5 && config.layout in 0..2)
         require(config.scrimMode in 0..4 && config.spacing in 0..4 && config.iconScale in 0..4)
         require(config.cornerRadius in 0..4 && config.uiScale in 0..5 && config.dateFormat in 0..6)
+        require(config.edgeMargin in 0..5)
         require(config.videoSpeed in 0..3 && config.builtinSource in 0..128)
         require(config.language.length <= 35 && config.language.all { it.isLetterOrDigit() || it == '-' })
         require(config.videoUri.length <= 4096 && config.vpnApp.length <= 255)

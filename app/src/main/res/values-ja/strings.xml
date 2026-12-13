@@ -170,6 +170,8 @@
     <string name="ui_scale">インターフェースの倍率</string>
     <string name="scale_auto">自動</string>
     <string name="ui_scale_auto_sub">高DPIのテレビでインターフェースを縮小し、どの端末でも同じ見え方にします</string>
+    <string name="edge_margin">画面端の余白</string>
+    <string name="edge_margin_sub">テレビが画面の端を切り取る場合にインターフェースを内側へ寄せます</string>
     <string name="item_language">言語</string>
     <string name="item_language_sub">インターフェースの言語</string>
     <string name="lang_system">システムのデフォルト</string>

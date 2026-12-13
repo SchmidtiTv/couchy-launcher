@@ -170,6 +170,8 @@
     <string name="ui_scale">Oberflächenskalierung</string>
     <string name="scale_auto">Auto</string>
     <string name="ui_scale_auto_sub">Verkleinert die Oberfläche auf hochauflösenden TVs, damit sie überall gleich aussieht</string>
+    <string name="edge_margin">Bildschirmrand</string>
+    <string name="edge_margin_sub">Rückt die Oberfläche nach innen, wenn dein Fernseher die Bildränder abschneidet</string>
     <string name="item_language">Sprache</string>
     <string name="item_language_sub">Sprache der Oberfläche</string>
     <string name="lang_system">Systemstandard</string>

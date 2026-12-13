@@ -79,6 +79,8 @@ data class LauncherConfig(
     val cornerRadius: Int = 3, // Large
     /** UI scale: 0 = Auto (compact high-DPI TVs), 1..5 = fixed (see UI_SCALES) */
     val uiScale: Int = 0, // Auto
+    /** extra margin for TVs that crop the picture edges (overscan): index into EDGE_MARGINS */
+    val edgeMargin: Int = 0, // Off
     /** language code (e.g. "fr", "de"); empty = system default */
     val language: String = "",
     /** 0 = carousel (fixed selection), 1 = grid, 2 = dock */

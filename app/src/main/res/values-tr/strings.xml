@@ -170,6 +170,8 @@
     <string name="ui_scale">Arayüz ölçeği</string>
     <string name="scale_auto">Otomatik</string>
     <string name="ui_scale_auto_sub">Yüksek DPI\'li TV\'lerde arayüzü küçülterek her cihazda aynı görünmesini sağlar</string>
+    <string name="edge_margin">Ekran kenar boşluğu</string>
+    <string name="edge_margin_sub">TV\'niz görüntünün kenarlarını kesiyorsa arayüzü içeri alır</string>
     <string name="item_language">Dil</string>
     <string name="item_language_sub">Arayüz dili</string>
     <string name="lang_system">Sistem varsayılanı</string>

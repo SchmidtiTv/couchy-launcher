@@ -170,6 +170,8 @@
     <string name="ui_scale">Масштаб интерфейса</string>
     <string name="scale_auto">Авто</string>
     <string name="ui_scale_auto_sub">Уменьшает интерфейс на ТВ с высоким DPI, чтобы он выглядел одинаково на всех устройствах</string>
+    <string name="edge_margin">Отступ от краёв</string>
+    <string name="edge_margin_sub">Сдвигает интерфейс внутрь, если телевизор обрезает края изображения</string>
     <string name="item_language">Язык</string>
     <string name="item_language_sub">Язык интерфейса</string>
     <string name="lang_system">Системный по умолчанию</string>

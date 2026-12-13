@@ -170,6 +170,8 @@
     <string name="ui_scale">Interfaceschaal</string>
     <string name="scale_auto">Auto</string>
     <string name="ui_scale_auto_sub">Verkleint high-dpi-tv\'s zodat de interface op elk apparaat hetzelfde oogt</string>
+    <string name="edge_margin">Schermrand</string>
+    <string name="edge_margin_sub">Schuift de interface naar binnen als je tv de beeldranden afsnijdt</string>
     <string name="item_language">Taal</string>
     <string name="item_language_sub">Taal van de interface</string>
     <string name="lang_system">Systeemstandaard</string>

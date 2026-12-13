@@ -184,6 +184,8 @@
     <string name="ui_scale">界面缩放</string>
     <string name="scale_auto">自动</string>
     <string name="ui_scale_auto_sub">在高 DPI 电视上压缩界面，使其在各设备上显示一致</string>
+    <string name="edge_margin">屏幕边距</string>
+    <string name="edge_margin_sub">如果电视裁掉了画面边缘，将界面向内移动</string>
     <string name="item_language">语言</string>
     <string name="item_language_sub">界面语言</string>
     <string name="lang_system">系统默认</string>
