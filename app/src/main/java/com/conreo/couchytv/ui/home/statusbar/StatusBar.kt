@@ -10,7 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,7 +60,7 @@ fun StatusBar(
             .clip(SmoothCornerShape(statusPillRadius(cornerIndex, LocalCornerRadius.current)))
             .background(Color(0xB3121418))
             .background(Color.White.copy(alpha = 0.06f))
-            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .padding(start = 4.dp, end = 12.dp, top = 4.dp, bottom = 4.dp)
     } else Modifier
 
     Row(
@@ -125,7 +126,7 @@ private fun StatusIcon(
 ) {
     Surface(
         onClick = onClick,
-        shape = ClickableSurfaceDefaults.shape(CircleShape),
+        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(50)),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = Color.Transparent,
             focusedContainerColor = Color.White.copy(alpha = 0.22f),
@@ -134,7 +135,7 @@ private fun StatusIcon(
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = 1.18f),
     ) {
-        Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.height(40.dp).width(52.dp), contentAlignment = Alignment.Center) {
             Icon(
                 imageVector = icon,
                 contentDescription = contentDescription,
