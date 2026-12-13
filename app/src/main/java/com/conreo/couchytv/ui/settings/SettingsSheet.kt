@@ -238,13 +238,22 @@ fun SettingsSheet(
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
-                    // Drawn at the home screen's scale and with the pill's padding, so it sits exactly where the pill's content was.
+                    // Drawn at the home screen's scale. It has more room than in the pill; while the sheet
+                    // is still pill-sized it is shifted back onto the pill's content, so the morph starts seamlessly.
                     ScaledUi(1f / SheetScale) {
                         StatusContent(
                             time = time,
                             date = date,
                             profile = profile,
-                            modifier = Modifier.padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+                            modifier = Modifier
+                                .graphicsLayer {
+                                    if (from != null) {
+                                        val k = 1f - progress.value
+                                        translationX = k * (HeaderPadEnd - PillPad).toPx()
+                                        translationY = -k * (HeaderPadVertical - PillPad).toPx()
+                                    }
+                                }
+                                .padding(start = 16.dp, end = HeaderPadEnd, top = HeaderPadVertical, bottom = HeaderPadVertical),
                         )
                     }
                 }
@@ -366,6 +375,11 @@ private const val OpenMs = 320
 private const val CloseMs = 260
 
 private val SheetWidth = 440.dp
+
+/** Padding around the header's clock and avatar, at the home screen's scale; [PillPad] is the pill's. */
+private val HeaderPadEnd = 16.dp
+private val HeaderPadVertical = 12.dp
+private val PillPad = 4.dp
 private val SheetCorner = 16.dp
 
 /** The sheet is drawn smaller than the home screen so more settings fit. */
