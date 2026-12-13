@@ -116,3 +116,11 @@ class AppArrangement(val config: LauncherConfig, val apps: List<AppEntry>) {
         }
     }
 }
+
+fun LauncherConfig.withNewApps(installed: Set<String>): LauncherConfig {
+    if (knownApps.isEmpty()) return copy(knownApps = installed)
+    if (installed == knownApps) return this
+    val firstSection = categories.first().id
+    val added = installed - knownApps
+    return copy(knownApps = installed, sections = sections + added.associateWith { setOf(firstSection) })
+}

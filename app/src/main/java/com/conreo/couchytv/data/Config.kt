@@ -145,6 +145,13 @@ class ConfigStore(private val context: Context) {
         }
     }
 
+    suspend fun addNewApps(installed: Set<String>, profileId: String) {
+        try {
+            update(recordUndo = false, expectedProfileId = profileId) { it.withNewApps(installed) }
+        } catch (_: IllegalStateException) {
+        }
+    }
+
     suspend fun restore(backup: LauncherConfig, keepWallpaper: Boolean, expectedProfileId: String? = null) = update(expectedProfileId = expectedProfileId) {
         ConfigBackup.forRestore(backup, it, keepWallpaper)
     }

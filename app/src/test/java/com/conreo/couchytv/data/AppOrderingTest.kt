@@ -78,4 +78,17 @@ class AppOrderingTest {
         val down = dock.after("a1", dx = 0, dy = 1, cols = 3)
         assertEquals(listOf("a2", "a3", "a4", "a1", "a5", "b1", "b2"), AppArrangement(down, apps).dock.map { it.pkg })
     }
+
+    @Test fun newAppsLandInTheFirstSection() {
+        val seeded = base.withNewApps(setOf("a1", "b1"))
+        assertEquals(setOf("a1", "b1"), seeded.knownApps)
+        assertEquals(emptyMap<String, Set<String>>(), seeded.sections)
+
+        val added = seeded.withNewApps(setOf("a1", "b1", "x"))
+        assertEquals(setOf("a"), added.sections["x"])
+        assertEquals(setOf("a1", "b1", "x"), added.knownApps)
+
+        assertEquals(added, added.withNewApps(setOf("a1", "b1", "x")))
+        assertEquals(setOf("a1"), added.withNewApps(setOf("a1")).knownApps)
+    }
 }

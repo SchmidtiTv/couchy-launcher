@@ -82,7 +82,6 @@ import com.conreo.couchytv.data.ConfigStore
 import com.conreo.couchytv.data.DATE_FORMATS
 import com.conreo.couchytv.data.LAYOUT_DOCK
 import com.conreo.couchytv.data.LAYOUT_GRID
-import com.conreo.couchytv.data.LauncherConfig
 import com.conreo.couchytv.data.LauncherState
 import com.conreo.couchytv.data.NetStatus
 import com.conreo.couchytv.data.networkStatusFlow
@@ -209,16 +208,7 @@ fun LauncherApp(rescanTick: Int) {
     val time = minuteText(if (config.h24) "HH:mm" else "h:mm a", locale, resumeTick)
     val date = minuteText(DATE_FORMATS.getOrElse(config.dateFormat) { "" }, locale, resumeTick)
 
-    LaunchedEffect(Unit) {
-        delay(10.seconds)
-        runCatching { store.collectUnusedPhotos() }
-    }
-
-    LaunchedEffect(apps, activeProfileId) {
-        if (apps.isEmpty()) return@LaunchedEffect
-        val installed = apps.map { it.pkg }.toSet()
-        store.updateUnlessProfileSwitched(activeProfileId) { it.withNewApps(installed) }
-    }
+    StoreHousekeeping(store, apps, activeProfileId)
 
     var menuFor by remember { mutableStateOf<AppEntry?>(null) }
     val moveMode = rememberMoveMode()
@@ -507,24 +497,6 @@ fun LauncherApp(rescanTick: Int) {
 
 private fun untilNextMinute(): Duration =
     1.minutes - (System.currentTimeMillis() % 60_000).milliseconds + 50.milliseconds
-
-private fun LauncherConfig.withNewApps(installed: Set<String>): LauncherConfig {
-    if (knownApps.isEmpty()) return copy(knownApps = installed)
-    if (installed == knownApps) return this
-    val firstSection = categories.first().id
-    val added = installed - knownApps
-    return copy(knownApps = installed, sections = sections + added.associateWith { setOf(firstSection) })
-}
-
-private suspend fun ConfigStore.updateUnlessProfileSwitched(
-    profileId: String,
-    transform: (LauncherConfig) -> LauncherConfig,
-) {
-    try {
-        update(recordUndo = false, expectedProfileId = profileId, transform = transform)
-    } catch (_: IllegalStateException) {
-    }
-}
 
 @Composable
 private fun minuteText(pattern: String, locale: Locale, refresh: Int): String {
