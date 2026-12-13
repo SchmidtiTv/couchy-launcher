@@ -2,6 +2,7 @@ package com.conreo.couchytv.ui
 
 import android.graphics.BitmapFactory
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animateDpAsState
@@ -742,14 +743,13 @@ fun LauncherApp(rescanTick: Int) {
                 // When hidden it collapses to an invisible 4dp strip that is still
                 // focusable: Up from the top row slides it back into view.
                 var statusBarFocused by remember { mutableStateOf(false) }
-                val statusBarHeight by animateDpAsState(
-                    targetValue = if (config.showStatusBar || statusBarFocused) 80.dp else 4.dp,
-                    label = "statusBarHeight",
-                )
+                val statusBarShown = config.showStatusBar || statusBarFocused
                 Box(
                     Modifier
                         .fillMaxWidth()
-                        .height(statusBarHeight)
+                        // Shown: as tall as the bar's own content. Hidden: 4dp.
+                        .animateContentSize()
+                        .then(if (statusBarShown) Modifier else Modifier.height(4.dp))
                         .clipToBounds()
                         .onFocusChanged { statusBarFocused = it.hasFocus }
                         .focusGroup()
