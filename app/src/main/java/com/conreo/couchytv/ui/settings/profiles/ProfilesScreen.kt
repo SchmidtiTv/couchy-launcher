@@ -80,7 +80,6 @@ internal fun ProfilesScreen(store: ConfigStore, onSwitched: () -> Unit) {
     }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.profiles_title), style = MaterialTheme.typography.titleLarge)
         Text(stringResource(R.string.profiles_notice), style = MaterialTheme.typography.bodySmall)
         if (failed || (state != null && directory == null)) Text(stringResource(R.string.profile_action_failed), color = MaterialTheme.colorScheme.error)
         if (directory != null) {

@@ -57,6 +57,7 @@ import com.conreo.couchytv.ui.home.statusbar.StatusBar
 import com.conreo.couchytv.ui.home.statusbar.StatusBarSlot
 import com.conreo.couchytv.ui.home.statusbar.rememberClock
 import com.conreo.couchytv.ui.settings.SettingsSheet
+import com.conreo.couchytv.ui.settings.SheetAnchor
 import com.conreo.couchytv.ui.setup.FirstRunSetup
 import com.conreo.couchytv.ui.theme.ACCENTS
 import com.conreo.couchytv.ui.theme.LiteTvTheme
@@ -137,25 +138,19 @@ fun LauncherApp(rescanTick: Int) {
             )
 
             val activeProfile = state.profiles?.entries?.find { it.id == activeProfileId }
-            val pillAlpha by animateFloatAsState(
-                targetValue = if (showSettings) 0f else 1f,
-                animationSpec = tween(200),
-                label = "pillAlpha",
-            )
+            val sheetAnchor = remember { SheetAnchor() }
 
             Column(Modifier.fillMaxSize().padding(edgeMarginPadding(config.edgeMargin))) {
                 StatusBarSlot(alwaysShown = config.showStatusBar, intro = { introTop }) {
-                    // The settings sheet shows the same content as its header, so the pill fades out underneath it.
-                    Box(Modifier.graphicsLayer { alpha = pillAlpha }) {
-                        StatusBar(
-                            time = clock.time,
-                            date = clock.date,
-                            profile = activeProfile,
-                            glass = config.statusBarGlass,
-                            cornerIndex = config.statusBarCorner,
-                            onClick = { showSettings = true },
-                        )
-                    }
+                    StatusBar(
+                        time = clock.time,
+                        date = clock.date,
+                        profile = activeProfile,
+                        glass = config.statusBarGlass,
+                        cornerIndex = config.statusBarCorner,
+                        anchor = sheetAnchor,
+                        onClick = { showSettings = true },
+                    )
                 }
                 when (config.layout) {
                     LAYOUT_DOCK -> DockArea(
@@ -209,6 +204,7 @@ fun LauncherApp(rescanTick: Int) {
                     activeProfileId = activeProfileId,
                     apps = apps,
                     store = store,
+                    anchor = sheetAnchor,
                     onDismiss = { showSettings = false },
                     onWallpaperChanged = { wallpaperReloads++ },
                     onRerunWizard = {

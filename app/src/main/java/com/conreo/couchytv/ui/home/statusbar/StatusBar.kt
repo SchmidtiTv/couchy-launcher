@@ -22,6 +22,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -35,6 +37,7 @@ import com.conreo.couchytv.data.LocalProfile
 import com.conreo.couchytv.ui.dimens.LocalCornerRadius
 import com.conreo.couchytv.ui.dimens.statusPillRadius
 import com.conreo.couchytv.ui.home.layout.PREWARM_ALPHA
+import com.conreo.couchytv.ui.settings.SheetAnchor
 import com.conreo.couchytv.ui.settings.profiles.ProfileAvatar
 import com.conreo.couchytv.ui.theme.SmoothCornerShape
 
@@ -50,9 +53,12 @@ fun StatusBar(
     profile: LocalProfile?,
     glass: Boolean,
     cornerIndex: Int,
+    anchor: SheetAnchor,
     onClick: () -> Unit,
 ) {
-    val shape = if (glass) SmoothCornerShape(statusPillRadius(cornerIndex, LocalCornerRadius.current)) else RoundedCornerShape(50)
+    val radius = statusPillRadius(cornerIndex, LocalCornerRadius.current)
+    val radiusPx = with(LocalDensity.current) { radius.toPx() }
+    val shape = if (glass) SmoothCornerShape(radius) else RoundedCornerShape(50)
     val settingsLabel = stringResource(R.string.cd_settings)
     Row(
         modifier = Modifier
@@ -63,6 +69,13 @@ fun StatusBar(
     ) {
         Surface(
             onClick = onClick,
+            // The settings sheet grows out of the pill and draws the same content while open, so the pill hides then.
+            modifier = Modifier
+                .onGloballyPositioned {
+                    anchor.pill = it
+                    anchor.radiusPx = if (glass) radiusPx else it.size.height / 2f
+                }
+                .graphicsLayer { alpha = if (anchor.covering) 0f else 1f },
             shape = ClickableSurfaceDefaults.shape(shape),
             colors = ClickableSurfaceDefaults.colors(
                 containerColor = if (glass) GlassColor else Color.Transparent,

@@ -44,11 +44,6 @@ internal fun DisplayScreen(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(
-            stringResource(R.string.item_display),
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.padding(bottom = 12.dp, start = 8.dp),
-        )
         SectionLabel(stringResource(R.string.section_layout))
         val f = initialFocus()
         SelectorRow(

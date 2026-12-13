@@ -53,21 +53,16 @@ internal fun LauncherSettingsSubscreen(
     apps: List<AppEntry>,
     store: ConfigStore,
     onBack: () -> Unit,
+    onLanguage: () -> Unit,
     onRerunWizard: () -> Unit,
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
-    var langScreen by remember { mutableStateOf(false) }
     var pendingRestore by remember { mutableStateOf<LauncherConfig?>(null) }
     var restoreOwner by remember { mutableStateOf(activeProfileId) }
     var undoConfirm by remember { mutableStateOf(false) }
     val canUndo by store.canUndo.collectAsStateWithLifecycle(initialValue = false)
-
-    if (langScreen) {
-        LanguageScreen(config = config, store = store, onBack = { langScreen = false })
-        return
-    }
 
     fun reviewSavedBackup() {
         restoreOwner = activeProfileId
@@ -122,14 +117,9 @@ internal fun LauncherSettingsSubscreen(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Text(
-            stringResource(R.string.item_launcher_settings),
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.padding(bottom = 12.dp, start = 8.dp),
-        )
         SettingsItem(
             selected = false,
-            onClick = { langScreen = true },
+            onClick = onLanguage,
             headlineContent = { Text(stringResource(R.string.item_language)) },
             supportingContent = { Text(stringResource(R.string.item_language_sub)) },
             leadingContent = { Icon(AppIcons.Language, contentDescription = null) },

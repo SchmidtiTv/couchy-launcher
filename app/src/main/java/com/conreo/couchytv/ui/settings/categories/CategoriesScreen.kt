@@ -171,11 +171,6 @@ internal fun CategoriesScreen(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(
-            stringResource(R.string.item_sections),
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.padding(bottom = 12.dp, start = 8.dp),
-        )
         val f = initialFocus()
         run {
             val hasAll = config.categories.any { it.id == AppRepository.ALL_APPS_ID }
