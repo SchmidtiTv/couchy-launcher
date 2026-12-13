@@ -2,9 +2,7 @@ package com.conreo.couchytv.ui.home
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
@@ -12,22 +10,14 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -38,34 +28,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.focus.focusRestorer
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.key.key
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.conreo.couchytv.Actions
 import com.conreo.couchytv.R
 import com.conreo.couchytv.data.AppArrangement
 import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.data.ConfigStore
 import com.conreo.couchytv.data.LAYOUT_DOCK
-import com.conreo.couchytv.data.LAYOUT_GRID
 import com.conreo.couchytv.data.hasVideoWallpaper
+import com.conreo.couchytv.data.withHiddenToggled
 import com.conreo.couchytv.ui.dimens.LocalCornerRadius
 import com.conreo.couchytv.ui.dimens.ScaledUi
 import com.conreo.couchytv.ui.dimens.edgeMargin
@@ -75,13 +52,11 @@ import com.conreo.couchytv.ui.settings.SettingsSheet
 import com.conreo.couchytv.ui.setup.FirstRunSetup
 import com.conreo.couchytv.ui.theme.ACCENTS
 import com.conreo.couchytv.ui.theme.LiteTvTheme
-import com.conreo.couchytv.ui.theme.brush
 import com.conreo.couchytv.ui.wallpaper.Wallpaper
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun LauncherApp(rescanTick: Int) {
     val context = LocalContext.current
@@ -157,22 +132,7 @@ fun LauncherApp(rescanTick: Int) {
             )
 
             Column(Modifier.fillMaxSize().padding(edgeMarginPadding(config.edgeMargin))) {
-                var statusBarFocused by remember { mutableStateOf(false) }
-                val statusBarShown = config.showStatusBar || statusBarFocused
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .animateContentSize()
-                        .then(if (statusBarShown) Modifier else Modifier.height(4.dp))
-                        .clipToBounds()
-                        .onFocusChanged { statusBarFocused = it.hasFocus }
-                        .focusGroup()
-                        .graphicsLayer {
-                            translationY = (introTop - 1f) * size.height
-                            alpha = introTop.coerceAtLeast(PREWARM_ALPHA)
-                            compositingStrategy = CompositingStrategy.ModulateAlpha
-                        }
-                ) {
+                StatusBarSlot(alwaysShown = config.showStatusBar, intro = { introTop }) {
                     StatusBar(
                         net = net,
                         time = clock.time,
@@ -203,92 +163,17 @@ fun LauncherApp(rescanTick: Int) {
                         onLaunch = launchApp,
                         onMenu = openMenu,
                     )
-                    else -> {
-                        val density = LocalDensity.current
-                        val cardHeightPx = with(density) { metrics.cardHeight.toPx() }
-                        val peekPx = cardHeightPx * 0.15f
-                        val labelPx = with(density) {
-                            if (config.showCategoryNames) 34.dp.toPx() else 0f
-                        }
-                        val pivotPx = peekPx + labelPx
-                        val vPivot = rememberPivotSpec(pivotPx)
-                        val fadePx = peekPx
-                        val fadeBrush = remember(fadePx) {
-                            Brush.verticalGradient(
-                                colors = listOf(Color.Transparent, Color.Black),
-                                startY = 0f,
-                                endY = fadePx,
-                            )
-                        }
-                        CompositionLocalProvider(
-                            LocalBringIntoViewSpec provides vPivot
-                        ) {
-                            LazyColumn(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .focusRestorer()
-                                    .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                                    .drawWithContent {
-                                        drawContent()
-                                        drawRect(brush = fadeBrush, blendMode = BlendMode.DstIn)
-                                    },
-                                contentPadding = PaddingValues(
-                                    top = with(density) { pivotPx.toDp() },
-                                    bottom = with(density) { peekPx.toDp() } + 16.dp,
-                                ),
-                                verticalArrangement = Arrangement.spacedBy(18.dp),
-                            ) {
-                        items(arrangement.sections.size, key = { arrangement.sections[it].first.id }) { rowIndex ->
-                            val (cat, catApps) = arrangement.sections[rowIndex]
-                            val isGrid = config.layout == LAYOUT_GRID
-                            val rowEnter by animateFloatAsState(
-                                targetValue = if (introShown) 1f else 0f,
-                                animationSpec = tween(500, easing = LinearOutSlowInEasing),
-                                label = "rowEnter",
-                            )
-                            val labelAlpha by animateFloatAsState(
-                                targetValue = if (introShown) 1f else 0f,
-                                animationSpec = tween(280, delayMillis = 320),
-                                label = "labelFade",
-                            )
-                            val slideDir = if (rowIndex % 2 == 0) 1f else -1f
-                            Column(
-                                modifier = if (!isGrid) Modifier.graphicsLayer {
-                                    translationX = (1f - rowEnter) * slideDir * size.width
-                                    alpha = rowEnter
-                                } else Modifier
-                            ) {
-                                if (config.showCategoryNames) {
-                                    Text(
-                                        text = cat.name.uppercase(),
-                                        style = MaterialTheme.typography.labelLarge,
-                                        color = Color.White.copy(alpha = 0.6f),
-                                        letterSpacing = 1.5.sp,
-                                        modifier = Modifier
-                                            .graphicsLayer { alpha = labelAlpha }
-                                            .padding(start = 44.dp, bottom = 10.dp),
-                                    )
-                                }
-                                if (isGrid) {
-                                    GridSection(
-                                        catApps, config, accent, moveMode.pkg, moveMode.focus,
-                                        metrics, introShown,
-                                        onLaunch = launchApp,
-                                        onMenu = openMenu,
-                                    )
-                                } else {
-                                    CarouselSection(
-                                        catApps, config, accent, moveMode.pkg, moveMode.focus,
-                                        metrics,
-                                        onLaunch = launchApp,
-                                        onMenu = openMenu,
-                                    )
-                                }
-                            }
-                        }
-                            }
-                        }
-                    }
+                    else -> SectionList(
+                        sections = arrangement.sections,
+                        config = config,
+                        accent = accent,
+                        movePkg = moveMode.pkg,
+                        moveFocus = moveMode.focus,
+                        metrics = metrics,
+                        intro = introShown,
+                        onLaunch = launchApp,
+                        onMenu = openMenu,
+                    )
                 }
             }
 
@@ -301,14 +186,7 @@ fun LauncherApp(rescanTick: Int) {
                     onMove = { menuFor = null; moveMode.start(app.pkg) },
                     onToggleHide = {
                         menuFor = null
-                        scope.launch {
-                            store.update {
-                                it.copy(
-                                    hidden = if (app.pkg in it.hidden) it.hidden - app.pkg
-                                    else it.hidden + app.pkg
-                                )
-                            }
-                        }
+                        scope.launch { store.update { it.withHiddenToggled(app.pkg) } }
                     },
                     onAppInfo = { menuFor = null; Actions.openAppInfo(context, app.pkg) },
                     onClose = { menuFor = null; Actions.close(context, app.pkg) },

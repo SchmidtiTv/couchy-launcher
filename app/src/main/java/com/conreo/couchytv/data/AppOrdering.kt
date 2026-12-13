@@ -124,3 +124,6 @@ fun LauncherConfig.withNewApps(installed: Set<String>): LauncherConfig {
     val added = installed - knownApps
     return copy(knownApps = installed, sections = sections + added.associateWith { setOf(firstSection) })
 }
+
+fun LauncherConfig.withHiddenToggled(pkg: String): LauncherConfig =
+    copy(hidden = if (pkg in hidden) hidden - pkg else hidden + pkg)

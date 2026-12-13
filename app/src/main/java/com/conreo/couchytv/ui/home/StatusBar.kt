@@ -1,18 +1,29 @@
 package com.conreo.couchytv.ui.home
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -130,5 +141,27 @@ private fun StatusIcon(
                 modifier = Modifier.size(22.dp),
             )
         }
+    }
+}
+
+@Composable
+internal fun StatusBarSlot(alwaysShown: Boolean, intro: () -> Float, content: @Composable () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .animateContentSize()
+            .then(if (alwaysShown || focused) Modifier else Modifier.height(4.dp))
+            .clipToBounds()
+            .onFocusChanged { focused = it.hasFocus }
+            .focusGroup()
+            .graphicsLayer {
+                val progress = intro()
+                translationY = (progress - 1f) * size.height
+                alpha = progress.coerceAtLeast(PREWARM_ALPHA)
+                compositingStrategy = CompositingStrategy.ModulateAlpha
+            }
+    ) {
+        content()
     }
 }
