@@ -1,0 +1,113 @@
+package com.conreo.couchytv.ui.settings
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.tv.material3.Icon
+import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Text
+import com.conreo.couchytv.R
+import com.conreo.couchytv.ui.settings.components.SectionLabel
+import com.conreo.couchytv.ui.settings.components.SettingsItem
+import com.conreo.couchytv.ui.settings.components.initialFocus
+import com.conreo.couchytv.ui.theme.AppIcons
+
+@Composable
+internal fun MainScreen(
+    onWallpaper: () -> Unit,
+    onDisplay: () -> Unit,
+    onStatusBar: () -> Unit,
+    onApps: () -> Unit,
+    onCategories: () -> Unit,
+    onProfiles: () -> Unit,
+    onLauncher: () -> Unit,
+    onAndroidSettings: () -> Unit,
+    onAbout: () -> Unit,
+) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(
+            stringResource(R.string.settings_title),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.padding(bottom = 12.dp, start = 8.dp),
+        )
+        val f = initialFocus()
+
+        // ---- Content: what shows on the home screen ----
+        SectionLabel(stringResource(R.string.group_content))
+        SettingsItem(
+            selected = false, onClick = onApps,
+            headlineContent = { Text(stringResource(R.string.item_app)) },
+            supportingContent = { Text(stringResource(R.string.item_app_sub)) },
+            leadingContent = { Icon(AppIcons.Apps, contentDescription = null) },
+            modifier = Modifier.focusRequester(f),
+        )
+        SettingsItem(
+            selected = false, onClick = onCategories,
+            headlineContent = { Text(stringResource(R.string.item_sections)) },
+            supportingContent = { Text(stringResource(R.string.item_sections_sub)) },
+            leadingContent = { Icon(AppIcons.Folder, contentDescription = null) },
+        )
+
+        // ---- Appearance: how it looks ----
+        SettingsItem(
+            onClick = onProfiles,
+            headlineContent = { Text(stringResource(R.string.profiles_title)) },
+            supportingContent = { Text(stringResource(R.string.profiles_sub)) },
+        )
+        SectionLabel(stringResource(R.string.group_appearance))
+        SettingsItem(
+            selected = false, onClick = onDisplay,
+            headlineContent = { Text(stringResource(R.string.item_display)) },
+            supportingContent = { Text(stringResource(R.string.item_display_sub)) },
+            leadingContent = { Icon(AppIcons.Display, contentDescription = null) },
+        )
+        SettingsItem(
+            selected = false, onClick = onWallpaper,
+            headlineContent = { Text(stringResource(R.string.item_wallpaper)) },
+            supportingContent = { Text(stringResource(R.string.item_wallpaper_sub)) },
+            leadingContent = { Icon(AppIcons.Image, contentDescription = null) },
+        )
+        SettingsItem(
+            selected = false, onClick = onStatusBar,
+            headlineContent = { Text(stringResource(R.string.item_statusbar)) },
+            supportingContent = { Text(stringResource(R.string.item_statusbar_sub)) },
+            leadingContent = { Icon(AppIcons.Wifi, contentDescription = null) },
+        )
+
+        // ---- System ----
+        SectionLabel(stringResource(R.string.group_system))
+        SettingsItem(
+            selected = false, onClick = onLauncher,
+            headlineContent = { Text(stringResource(R.string.item_launcher_settings)) },
+            supportingContent = { Text(stringResource(R.string.item_launcher_settings_sub)) },
+            leadingContent = { Icon(painter = painterResource(R.drawable.ic_couch), contentDescription = null, modifier = Modifier.size(24.dp)) },
+        )
+        SettingsItem(
+            selected = false, onClick = onAndroidSettings,
+            headlineContent = { Text(stringResource(R.string.item_android_settings)) },
+            supportingContent = { Text(stringResource(R.string.item_android_settings_sub)) },
+            leadingContent = { Icon(AppIcons.Gear, contentDescription = null) },
+        )
+        SettingsItem(
+            selected = false, onClick = onAbout,
+            headlineContent = { Text(stringResource(R.string.item_about)) },
+            leadingContent = { Icon(AppIcons.Info, contentDescription = null) },
+        )
+    }
+}

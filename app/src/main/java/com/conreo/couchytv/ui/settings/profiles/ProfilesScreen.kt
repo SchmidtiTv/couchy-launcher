@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui.settings
+package com.conreo.couchytv.ui.settings.profiles
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -45,6 +45,10 @@ import com.conreo.couchytv.R
 import com.conreo.couchytv.data.ConfigStore
 import com.conreo.couchytv.data.LocalProfile
 import com.conreo.couchytv.data.LocalProfiles
+import com.conreo.couchytv.ui.settings.components.CheckMark
+import com.conreo.couchytv.ui.settings.components.ConfirmSettingsDialog
+import com.conreo.couchytv.ui.settings.components.SettingsItem
+import com.conreo.couchytv.ui.settings.components.initialFocus
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
