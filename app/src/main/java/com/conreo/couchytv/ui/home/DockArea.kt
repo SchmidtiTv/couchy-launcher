@@ -49,10 +49,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.data.LauncherConfig
-import com.conreo.couchytv.ui.theme.SmoothCornerShape
 import com.conreo.couchytv.ui.dimens.LocalCornerRadius
 import com.conreo.couchytv.ui.dimens.dockPanelRadius
 import com.conreo.couchytv.ui.dimens.fitRow
+import com.conreo.couchytv.ui.theme.SmoothCornerShape
 
 private val DockPanelPadding = 18.dp
 
@@ -67,9 +67,7 @@ internal fun DockArea(
     accent: Color,
     movePkg: String?,
     moveFocus: FocusRequester,
-    contentWidth: Dp,
-    cardWidth: Dp,
-    gap: Dp,
+    metrics: HomeMetrics,
     intro: Boolean,
     expanded: Boolean,
     onExpandChange: (Boolean) -> Unit,
@@ -89,8 +87,9 @@ internal fun DockArea(
     }
 
     Box(modifier) {
+        val (cardWidth, gap, contentWidth) = metrics
         val (cols, gapUsed) = dockRow(contentWidth, cardWidth, gap)
-        val cardHeight = cardWidth * 9f / 16f
+        val cardHeight = metrics.cardHeight
         val rows = apps.chunked(cols)
         val targetCol = expandFromCol.coerceIn(0, (rows.firstOrNull()?.size ?: 1) - 1)
         val blockWidth = cardWidth * cols + gapUsed * (cols - 1)

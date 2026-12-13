@@ -44,11 +44,11 @@ internal fun CarouselSection(
     accent: Color,
     movePkg: String?,
     moveFocus: FocusRequester,
-    cardWidth: Dp,
-    gap: Dp,
+    metrics: HomeMetrics,
     onLaunch: (AppEntry) -> Unit,
     onMenu: (AppEntry) -> Unit,
 ) {
+    val (cardWidth, gap) = metrics
     val state = rememberLazyListState()
     val padPx = with(LocalDensity.current) { 44.dp.toPx() }
     val pivotSpec = rememberPivotSpec(padPx)
@@ -100,9 +100,7 @@ internal fun GridSection(
     accent: Color,
     movePkg: String?,
     moveFocus: FocusRequester,
-    contentWidth: Dp,
-    cardWidth: Dp,
-    gap: Dp,
+    metrics: HomeMetrics,
     intro: Boolean,
     onLaunch: (AppEntry) -> Unit,
     onMenu: (AppEntry) -> Unit,
@@ -111,8 +109,9 @@ internal fun GridSection(
         Modifier.fillMaxWidth().padding(horizontal = GridMargin, vertical = 8.dp),
         contentAlignment = Alignment.TopStart,
     ) {
+        val (cardWidth, gap, contentWidth) = metrics
         val width = contentWidth - GridMargin * 2
-        val cols = gridColumns(contentWidth, cardWidth, gap)
+        val cols = metrics.gridCols
         val gapUsed = if (cols > 1) (width - cardWidth * cols) / (cols - 1) else 0.dp
         val blockWidth = cardWidth * cols + gapUsed * (cols - 1)
         val rows = catApps.chunked(cols)

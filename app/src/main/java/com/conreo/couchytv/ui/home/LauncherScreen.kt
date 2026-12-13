@@ -55,7 +55,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -73,14 +72,10 @@ import com.conreo.couchytv.data.LauncherState
 import com.conreo.couchytv.data.NetStatus
 import com.conreo.couchytv.data.hasVideoWallpaper
 import com.conreo.couchytv.data.networkStatusFlow
-import com.conreo.couchytv.ui.dimens.CORNER_RADII
-import com.conreo.couchytv.ui.dimens.GAP_SIZES
-import com.conreo.couchytv.ui.dimens.ICON_SIZES
 import com.conreo.couchytv.ui.dimens.LocalCornerRadius
 import com.conreo.couchytv.ui.dimens.ScaledUi
 import com.conreo.couchytv.ui.dimens.edgeMargin
 import com.conreo.couchytv.ui.dimens.edgeMarginPadding
-import com.conreo.couchytv.ui.dimens.scaledWidthDp
 import com.conreo.couchytv.ui.dimens.uiScaleFactor
 import com.conreo.couchytv.ui.settings.SettingsSheet
 import com.conreo.couchytv.ui.setup.SetupWizard
@@ -162,13 +157,7 @@ fun LauncherApp(rescanTick: Int) {
     val arrangement = remember(apps, config) { AppArrangement(config, apps) }
     val accent = ACCENTS[config.accent.coerceIn(0, ACCENTS.size - 1)]
 
-    val cardWidth: Dp = ICON_SIZES[config.iconScale.coerceIn(0, ICON_SIZES.size - 1)]
-    val gap: Dp = GAP_SIZES[config.spacing.coerceIn(0, GAP_SIZES.size - 1)]
-
-    val screenW = scaledWidthDp(LocalConfiguration.current.screenWidthDp, uiScale)
-    val contentWidth: Dp = screenW.dp - edgeMargin(config.edgeMargin, screenW) * 2
-    val gridCols = gridColumns(contentWidth, cardWidth, gap)
-    val dockCols = dockRow(contentWidth, cardWidth, gap).first
+    val metrics = homeMetrics(config, uiScale)
 
     var dockExpanded by remember { mutableStateOf(false) }
     LaunchedEffect(config.layout) { if (config.layout != LAYOUT_DOCK) dockExpanded = false }
@@ -184,16 +173,15 @@ fun LauncherApp(rescanTick: Int) {
         if (moveMode.isActive) runCatching { moveMode.focus.requestFocus() }
     }
 
-    val corner: Dp = CORNER_RADII[config.cornerRadius.coerceIn(0, CORNER_RADII.size - 1)]
     Box(Modifier.fillMaxSize()) {
     ScaledUi(uiScale) {
-    CompositionLocalProvider(LocalCornerRadius provides corner) {
+    CompositionLocalProvider(LocalCornerRadius provides metrics.corner) {
     LiteTvTheme(accent = accent) {
         Box(
             Modifier
                 .fillMaxSize()
                 .launcherKeys(moveMode, onMenuKey = { showSettings = true }) { pkg, dx, dy ->
-                    val edit = arrangement.move(pkg, dx, dy, gridCols, dockCols)
+                    val edit = arrangement.move(pkg, dx, dy, metrics.gridCols, metrics.dockCols)
                     if (edit != null) scope.launch { store.update(transform = edit) }
                 }
         ) {
@@ -247,9 +235,7 @@ fun LauncherApp(rescanTick: Int) {
                         accent = accent,
                         movePkg = moveMode.pkg,
                         moveFocus = moveMode.focus,
-                        contentWidth = contentWidth,
-                        cardWidth = cardWidth,
-                        gap = gap,
+                        metrics = metrics,
                         intro = introShown,
                         expanded = dockExpanded,
                         onExpandChange = { dockExpanded = it },
@@ -258,7 +244,7 @@ fun LauncherApp(rescanTick: Int) {
                     )
                     else -> {
                         val density = LocalDensity.current
-                        val cardHeightPx = with(density) { (cardWidth * 9f / 16f).toPx() }
+                        val cardHeightPx = with(density) { metrics.cardHeight.toPx() }
                         val peekPx = cardHeightPx * 0.15f
                         val labelPx = with(density) {
                             if (config.showCategoryNames) 34.dp.toPx() else 0f
@@ -325,14 +311,14 @@ fun LauncherApp(rescanTick: Int) {
                                 if (isGrid) {
                                     GridSection(
                                         catApps, config, accent, moveMode.pkg, moveMode.focus,
-                                        contentWidth, cardWidth, gap, introShown,
+                                        metrics, introShown,
                                         onLaunch = launchApp,
                                         onMenu = openMenu,
                                     )
                                 } else {
                                     CarouselSection(
                                         catApps, config, accent, moveMode.pkg, moveMode.focus,
-                                        cardWidth, gap,
+                                        metrics,
                                         onLaunch = launchApp,
                                         onMenu = openMenu,
                                     )
