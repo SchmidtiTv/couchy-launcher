@@ -128,7 +128,9 @@
     <string name="clock_24h">24-uursklok</string>
     <string name="date_label">Datum</string>
     <string name="statusbar_glass">Glazen achtergrond</string>
-    <string name="statusbar_glass_sub">Paneel achter de statuspictogrammen, zoals het dock — volgt de rondingsinstelling</string>
+    <string name="statusbar_glass_sub">Paneel achter de statuspictogrammen, zoals het dock</string>
+    <string name="statusbar_corner">Ronding van het paneel</string>
+    <string name="statusbar_corner_dock">Zoals het dock</string>
     <string name="show_vpn_button">Toon VPN-knop</string>
     <string name="vpn_opens">VPN-knop opent</string>
     <string name="vpn_system">Systeem VPN-instellingen</string>

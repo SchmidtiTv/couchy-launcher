@@ -1089,6 +1089,21 @@ private fun StatusBarScreen(
             supportingContent = { Text(stringResource(R.string.statusbar_glass_sub)) },
             trailingContent = { CheckMark(checked = config.statusBarGlass) },
         )
+        if (config.statusBarGlass) {
+            val labels = listOf(
+                stringResource(R.string.statusbar_corner_dock),
+                stringResource(R.string.size_xs), stringResource(R.string.size_s), stringResource(R.string.size_n),
+                stringResource(R.string.size_l), stringResource(R.string.size_xl),
+            )
+            val idx = config.statusBarCorner.coerceIn(0, labels.size - 1)
+            SelectorRow(
+                label = stringResource(R.string.statusbar_corner),
+                value = labels[idx],
+                steps = labels.size,
+                current = idx,
+                onSelect = { v -> scope.launch { store.update { it.copy(statusBarCorner = v) } } },
+            )
+        }
         SettingsItem(
             selected = false,
             onClick = { scope.launch { store.update { it.copy(h24 = !it.h24) } } },

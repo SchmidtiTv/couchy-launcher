@@ -33,13 +33,14 @@ fun StatusBar(
     date: String,
     showVpn: Boolean,
     glass: Boolean,
+    cornerIndex: Int,
     onVpnClick: () -> Unit,
     onNetworkClick: () -> Unit,
     onSettingsClick: () -> Unit,
 ) {
     val cluster = if (glass) {
         Modifier
-            .clip(SmoothCornerShape(LocalCornerRadius.current))
+            .clip(SmoothCornerShape(statusPillRadius(cornerIndex, LocalCornerRadius.current)))
             .background(Color(0xB3121418))
             .background(Color.White.copy(alpha = 0.06f))
             .padding(horizontal = 12.dp, vertical = 4.dp)

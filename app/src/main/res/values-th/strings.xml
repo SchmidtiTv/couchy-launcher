@@ -128,7 +128,9 @@
     <string name="clock_24h">นาฬิกา 24 ชม.</string>
     <string name="date_label">วันที่</string>
     <string name="statusbar_glass">พื้นหลังแบบกระจก</string>
-    <string name="statusbar_glass_sub">แผงด้านหลังไอคอนสถานะ เช่นเดียวกับ dock — ตามการตั้งค่าความมน</string>
+    <string name="statusbar_glass_sub">แผงด้านหลังไอคอนสถานะ เช่นเดียวกับ dock</string>
+    <string name="statusbar_corner">ความมนของแผง</string>
+    <string name="statusbar_corner_dock">เหมือน dock</string>
     <string name="show_vpn_button">แสดงปุ่ม VPN</string>
     <string name="vpn_opens">ปุ่ม VPN เปิด</string>
     <string name="vpn_system">การตั้งค่า VPN ของระบบ</string>

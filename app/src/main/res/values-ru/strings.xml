@@ -128,7 +128,9 @@
     <string name="clock_24h">24-часовой формат</string>
     <string name="date_label">Дата</string>
     <string name="statusbar_glass">Стеклянный фон</string>
-    <string name="statusbar_glass_sub">Панель за значками состояния, как док — следует настройке скругления</string>
+    <string name="statusbar_glass_sub">Панель за значками состояния, как док</string>
+    <string name="statusbar_corner">Скругление панели</string>
+    <string name="statusbar_corner_dock">Как у дока</string>
     <string name="show_vpn_button">Показать кнопку VPN</string>
     <string name="vpn_opens">Кнопка VPN открывает</string>
     <string name="vpn_system">Системные настройки VPN</string>

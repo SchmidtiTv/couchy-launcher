@@ -134,6 +134,15 @@ val GAP_SIZES = listOf(4.dp, 10.dp, 16.dp, 24.dp, 32.dp)
 val VIDEO_SPEEDS = listOf(0.25f, 0.5f, 0.75f, 1f)
 /** Icon corner roundness steps (index stored in config.cornerRadius). */
 val CORNER_RADII = listOf(0.dp, 4.dp, 10.dp, 18.dp, 28.dp)
+
+/** Corner radius of the dock's glass panel: a bit rounder than the icons it holds. */
+fun dockPanelRadius(iconCorner: Dp): Dp = iconCorner + 14.dp
+
+/** Corner radius of the status pill (config.statusBarCorner): 0 mirrors the
+ *  dock panel, 1..5 pick a fixed step from [CORNER_RADII]. */
+fun statusPillRadius(index: Int, iconCorner: Dp): Dp =
+    if (index <= 0) dockPanelRadius(iconCorner)
+    else CORNER_RADII[(index - 1).coerceIn(0, CORNER_RADII.size - 1)]
 /** Manual whole-UI scale steps (config.uiScale 1..5). <1 = more compact. */
 val UI_SCALES = listOf(0.75f, 0.9f, 1.0f, 1.15f, 1.3f)
 
@@ -785,6 +794,7 @@ fun LauncherApp(rescanTick: Int) {
                         date = date,
                         showVpn = config.showVpnButton,
                         glass = config.statusBarGlass,
+                        cornerIndex = config.statusBarCorner,
                         onVpnClick = {
                             if (config.vpnApp.isNotEmpty()) Actions.launchApp(context, config.vpnApp)
                             else Actions.openVpnSettings(context)
@@ -1354,7 +1364,7 @@ private fun DockGlassPanel(
                 Modifier
                     .fillMaxSize()
                     .introFade(panelIntro, slideUp = true)
-                    .clip(SmoothCornerShape(LocalCornerRadius.current + 14.dp))
+                    .clip(SmoothCornerShape(dockPanelRadius(LocalCornerRadius.current)))
                     .background(Color(0xB3121418))
                     .background(Color.White.copy(alpha = 0.06f))
             )
@@ -1701,7 +1711,7 @@ private fun decodeDownsampled(file: File, maxWidth: Int): android.graphics.Bitma
     if (bounds.outWidth <= 0) return null
     var sample = 1
     while (bounds.outWidth / (sample * 2) >= maxWidth) sample *= 2
-    val opts = BitmapFactory.Options().apply {
+    val opts = BitmapFactory.Options().apply { 
         inSampleSize = sample
         inPreferredConfig = android.graphics.Bitmap.Config.RGB_565
     }

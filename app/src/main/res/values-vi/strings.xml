@@ -128,7 +128,9 @@
     <string name="clock_24h">Đồng hồ 24h</string>
     <string name="date_label">Ngày</string>
     <string name="statusbar_glass">Nền kính</string>
-    <string name="statusbar_glass_sub">Bảng sau biểu tượng trạng thái, như dock — theo cài đặt độ bo tròn</string>
+    <string name="statusbar_glass_sub">Bảng sau biểu tượng trạng thái, như dock</string>
+    <string name="statusbar_corner">Độ bo tròn bảng</string>
+    <string name="statusbar_corner_dock">Giống dock</string>
     <string name="show_vpn_button">Hiện nút VPN</string>
     <string name="vpn_opens">Nút VPN mở</string>
     <string name="vpn_system">Cài đặt VPN hệ thống</string>
