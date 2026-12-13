@@ -114,6 +114,13 @@ fun SettingsSheet(
                         onApps = { screen = SettingsScreen.Apps },
                         onCategories = { screen = SettingsScreen.Categories },
                         onProfiles = { screen = SettingsScreen.Profiles },
+                        onWifi = { Actions.openNetworkSettings(context) },
+                        onBluetooth = { Actions.openBluetoothSettings(context) },
+                        showVpn = config.showVpnButton,
+                        onVpn = {
+                            if (config.vpnApp.isNotEmpty()) Actions.launchApp(context, config.vpnApp)
+                            else Actions.openVpnSettings(context)
+                        },
                         onLauncher = { screen = SettingsScreen.Launcher },
                         onAndroidSettings = { Actions.openSystemSettings(context) },
                         onAbout = { screen = SettingsScreen.About },
@@ -131,7 +138,6 @@ fun SettingsSheet(
                     )
                     SettingsScreen.StatusBar -> StatusBarScreen(
                         config = config,
-                        apps = apps,
                         store = store,
                         onBack = { screen = SettingsScreen.Main },
                     )
@@ -154,6 +160,7 @@ fun SettingsSheet(
                     SettingsScreen.Launcher -> LauncherSettingsSubscreen(
                         config = config,
                         activeProfileId = activeProfileId,
+                        apps = apps,
                         store = store,
                         onBack = { screen = SettingsScreen.Main },
                         onRerunWizard = onRerunWizard,

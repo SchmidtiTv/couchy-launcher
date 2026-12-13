@@ -21,8 +21,6 @@
     <string name="off">オフ</string>
     <string name="minutes_short">%1$d分</string>
 
-    <string name="cd_vpn">VPN</string>
-    <string name="cd_network">ネットワーク</string>
     <string name="cd_settings">設定</string>
 
     <string name="menu_open">開く</string>
@@ -45,7 +43,7 @@
     <string name="item_app">アプリ</string>
     <string name="item_app_sub">アプリを起動、情報ページを開く</string>
     <string name="item_launcher_settings">ランチャー設定</string>
-    <string name="item_launcher_settings_sub">言語、設定の保存と復元</string>
+    <string name="item_launcher_settings_sub">言語、VPNボタン、保存と復元</string>
     <string name="item_save_config">設定を保存</string>
     <string name="item_save_config_sub">設定、カテゴリ、レイアウトをファイルにエクスポート</string>
     <string name="item_load_config">設定を読み込む</string>
@@ -55,6 +53,9 @@
     <string name="toast_config_bad">無効または破損したバックアップファイル</string>
     <string name="item_android_settings">Android設定</string>
     <string name="item_android_settings_sub">このデバイスのシステム設定を開く</string>
+    <string name="item_wifi">Wi-Fi</string>
+    <string name="item_bluetooth">Bluetooth</string>
+    <string name="item_vpn">VPN</string>
     <string name="item_sections">セクション</string>
     <string name="item_sections_sub">セクションごとにアプリを選択、名前変更、並べ替え</string>
     <string name="item_display">表示</string>
@@ -62,7 +63,7 @@
     <string name="item_wallpaper">壁紙</string>
     <string name="item_wallpaper_sub">静止画の色や写真、または動画</string>
     <string name="item_statusbar">ステータスバー</string>
-    <string name="item_statusbar_sub">表示、時計形式、VPNアプリ</string>
+    <string name="item_statusbar_sub">表示、時計と日付の形式</string>
     <string name="item_about">について</string>
 
     <string name="section_layout">レイアウト</string>
@@ -132,6 +133,7 @@
     <string name="statusbar_corner">パネルの丸み</string>
     <string name="statusbar_corner_dock">ドックと同じ</string>
     <string name="show_vpn_button">VPNボタンを表示</string>
+    <string name="show_vpn_button_sub">Wi-FiとBluetoothの横にVPNボタンを追加</string>
     <string name="vpn_opens">VPNボタンで開く</string>
     <string name="vpn_system">システムVPN設定</string>
     <string name="vpn_dialog_title">VPNボタンで開く…</string>
@@ -145,7 +147,7 @@
     <string name="rerun_wizard_sub">デフォルトランチャーの設定と初回ヒント</string>
 
     <string name="wizard_welcome_title">Couchy Launcherへようこそ</string>
-    <string name="wizard_welcome_body">軽量シングルスクリーンランチャー：アプリをセクション別に整理、お好みの壁紙、時計・ネットワーク・VPN付きのクリーンなステータスバー。</string>
+    <string name="wizard_welcome_body">軽量シングルスクリーンランチャー：アプリをセクション別に整理、お好みの壁紙、時計と日付付きのクリーンなステータスバー。</string>
     <string name="wizard_privacy_body">プライバシーについて — 許可は不要：Couchyは位置情報、マイクを要求せず、バックグラウンドサービスも実行しません。必要なものはすべてインストール時に許可済みです。</string>
     <string name="wizard_home_title">ホーム画面に設定</string>
     <string name="wizard_already_default">✓ 完了 — Couchyは既にこのデバイスのデフォルトランチャーです。</string>
@@ -161,11 +163,11 @@
     <string name="wizard_set_default">デフォルトランチャーに設定</string>
     <string name="wizard_no_dialog_hint">ダイアログが表示されない場合：Android設定 &gt; アプリ &gt; デフォルトアプリ &gt; ホームアプリ &gt; Couchy Launcher。またはホームボタンを押すだけ — Androidがどのランチャーを使うか尋ねます。</string>
     <string name="wizard_vpn_title">VPNボタン</string>
-    <string name="wizard_vpn_body">VPNアプリを使用している場合は選択してください — ステータスバーのVPNボタンがそれを開きます。スキップするとVPNボタンは非表示のままです（後で設定 › ステータスバーで有効化できます）。</string>
+    <string name="wizard_vpn_body">VPNアプリを使用している場合は選択してください — 設定の上部にあるVPNボタンがそれを開きます。スキップするとVPNボタンは非表示のままです（後で設定 › ランチャー設定で有効化できます）。</string>
     <string name="wizard_vpn_none">このデバイスにVPNアプリは検出されませんでした。</string>
     <string name="wizard_vpn_skip">スキップ — VPNボタンを非表示</string>
     <string name="wizard_done_title">準備完了</string>
-    <string name="wizard_tips">ヒント:\n• アプリ上でOK長押しでオプション — 移動、非表示、アプリ情報、強制停止、アンインストール\n• 最上段から上キーでVPN、ネットワーク、時計、設定にアクセス\n• 歯車アイコンでランチャー設定を開く：壁紙、セクション、表示など</string>
+    <string name="wizard_tips">ヒント:\n• アプリ上でOK長押しでオプション — 移動、非表示、アプリ情報、強制停止、アンインストール\n• 最上段から上キーで時計と設定にアクセス\n• 歯車アイコンで設定を開く：Wi-Fi、Bluetooth、壁紙、セクション、表示など</string>
     <string name="wizard_rerun_note">このウィザードは設定 &gt; についてからいつでも再実行できます。</string>
     <string name="wizard_start">Couchyを使い始める</string>
     <string name="wizard_no_chooser">このデバイスにはホーム選択機能がありません — 上記のADB方法を使用してください</string>

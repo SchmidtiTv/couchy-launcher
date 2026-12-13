@@ -52,6 +52,15 @@ object Actions {
             .onFailure { openSystemSettings(context) }
     }
 
+    // Google TV has no Bluetooth settings screen. Its pairing screen (CONNECT_INPUT)
+    // needs BLUETOOTH_CONNECT on Android 12+, so there it falls back to the main
+    // settings, which list "Remotes & accessories".
+    fun openBluetoothSettings(context: Context) {
+        runCatching { context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS)) }
+            .recoverCatching { context.startActivity(Intent("com.google.android.intent.action.CONNECT_INPUT")) }
+            .onFailure { openSystemSettings(context) }
+    }
+
     fun openVpnSettings(context: Context) {
         runCatching { context.startActivity(Intent("android.settings.VPN_SETTINGS")) }
             .onFailure { openSystemSettings(context) }

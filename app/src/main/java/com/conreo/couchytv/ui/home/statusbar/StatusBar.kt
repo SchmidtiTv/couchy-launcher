@@ -34,7 +34,6 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.conreo.couchytv.R
-import com.conreo.couchytv.data.NetStatus
 import com.conreo.couchytv.ui.dimens.LocalCornerRadius
 import com.conreo.couchytv.ui.dimens.statusPillRadius
 import com.conreo.couchytv.ui.home.layout.PREWARM_ALPHA
@@ -45,14 +44,10 @@ private val StatusBarInset = 14.dp
 
 @Composable
 fun StatusBar(
-    net: NetStatus,
     time: String,
     date: String,
-    showVpn: Boolean,
     glass: Boolean,
     cornerIndex: Int,
-    onVpnClick: () -> Unit,
-    onNetworkClick: () -> Unit,
     onSettingsClick: () -> Unit,
 ) {
     val cluster = if (glass) {
@@ -75,24 +70,6 @@ fun StatusBar(
             horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (showVpn) {
-                StatusIcon(
-                    icon = AppIcons.Vpn,
-                    active = net.vpn,
-                    contentDescription = stringResource(R.string.cd_vpn),
-                    onClick = onVpnClick,
-                )
-            }
-            StatusIcon(
-                icon = when {
-                    net.ethernet -> AppIcons.Ethernet
-                    net.wifi -> AppIcons.Wifi
-                    else -> AppIcons.WifiOff
-                },
-                active = net.connected,
-                contentDescription = stringResource(R.string.cd_network),
-                onClick = onNetworkClick,
-            )
             StatusIcon(
                 icon = AppIcons.Gear,
                 active = true,

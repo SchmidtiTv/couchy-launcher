@@ -21,8 +21,6 @@
     <string name="off">Wył.</string>
     <string name="minutes_short">%1$d min</string>
 
-    <string name="cd_vpn">VPN</string>
-    <string name="cd_network">Sieć</string>
     <string name="cd_settings">Ustawienia</string>
 
     <string name="menu_open">Otwórz</string>
@@ -45,7 +43,7 @@
     <string name="item_app">Aplikacje</string>
     <string name="item_app_sub">Uruchom dowolną aplikację, otwórz jej stronę informacyjną</string>
     <string name="item_launcher_settings">Ustawienia launchera</string>
-    <string name="item_launcher_settings_sub">Język, zapisz i przywróć konfigurację</string>
+    <string name="item_launcher_settings_sub">Język, przycisk VPN, zapisz i przywróć</string>
     <string name="item_save_config">Zapisz konfigurację</string>
     <string name="item_save_config_sub">Eksportuj ustawienia, kategorie i układ do pliku</string>
     <string name="item_load_config">Wczytaj konfigurację</string>
@@ -55,6 +53,9 @@
     <string name="toast_config_bad">Nieprawidłowy plik kopii zapasowej</string>
     <string name="item_android_settings">Ustawienia Androida</string>
     <string name="item_android_settings_sub">Otwórz ustawienia systemowe tego urządzenia</string>
+    <string name="item_wifi">Wi-Fi</string>
+    <string name="item_bluetooth">Bluetooth</string>
+    <string name="item_vpn">VPN</string>
     <string name="item_sections">Sekcje</string>
     <string name="item_sections_sub">Wybierz aplikacje według sekcji, zmień nazwy, zmień kolejność</string>
     <string name="item_display">Ekran</string>
@@ -62,7 +63,7 @@
     <string name="item_wallpaper">Tapeta</string>
     <string name="item_wallpaper_sub">Statyczny kolor lub zdjęcie albo wideo na żywo</string>
     <string name="item_statusbar">Pasek stanu</string>
-    <string name="item_statusbar_sub">Widoczność, format zegara, aplikacja VPN</string>
+    <string name="item_statusbar_sub">Widoczność, format zegara i daty</string>
     <string name="item_about">O aplikacji</string>
 
     <string name="section_layout">Układ</string>
@@ -132,6 +133,7 @@
     <string name="statusbar_corner">Zaokrąglenie panelu</string>
     <string name="statusbar_corner_dock">Jak dok</string>
     <string name="show_vpn_button">Pokaż przycisk VPN</string>
+    <string name="show_vpn_button_sub">Dodaje przycisk VPN obok Wi-Fi i Bluetooth</string>
     <string name="vpn_opens">Przycisk VPN otwiera</string>
     <string name="vpn_system">Systemowe ustawienia VPN</string>
     <string name="vpn_dialog_title">Przycisk VPN otwiera…</string>
@@ -145,7 +147,7 @@
     <string name="rerun_wizard_sub">Konfiguracja domyślnego launchera i wskazówki na początek</string>
 
     <string name="wizard_welcome_title">Witamy w Couchy Launcher</string>
-    <string name="wizard_welcome_body">Lekki, jednoekranowy launcher: Twoje aplikacje pogrupowane według sekcji, własna tapeta i czysty pasek stanu z zegarem, siecią i VPN.</string>
+    <string name="wizard_welcome_body">Lekki, jednoekranowy launcher: Twoje aplikacje pogrupowane według sekcji, własna tapeta i czysty pasek stanu z zegarem i datą.</string>
     <string name="wizard_privacy_body">Uwaga o prywatności — nic do przyznania: Couchy nie żąda lokalizacji, mikrofonu i nie uruchamia usług w tle. Wszystko, czego potrzebuje, zostało przyznane podczas instalacji.</string>
     <string name="wizard_home_title">Ustaw jako ekran główny</string>
     <string name="wizard_already_default">✓ Gotowe — Couchy jest już domyślnym launcherem na tym urządzeniu.</string>
@@ -161,11 +163,11 @@
     <string name="wizard_set_default">Ustaw jako domyślny launcher</string>
     <string name="wizard_no_dialog_hint">Jeśli nie pojawi się okno dialogowe: Ustawienia Androida &gt; Aplikacje &gt; Aplikacje domyślne &gt; Aplikacja główna &gt; Couchy Launcher. Lub po prostu naciśnij przycisk Home — Android zapyta, którego launchera użyć.</string>
     <string name="wizard_vpn_title">Przycisk VPN</string>
-    <string name="wizard_vpn_body">Jeśli używasz aplikacji VPN, wybierz ją — przycisk VPN na pasku stanu ją otworzy. Pomiń, a przycisk VPN pozostanie ukryty (możesz go włączyć później w Ustawienia › Pasek stanu).</string>
+    <string name="wizard_vpn_body">Jeśli używasz aplikacji VPN, wybierz ją — przycisk VPN u góry ustawień ją otworzy. Pomiń, a przycisk VPN pozostanie ukryty (możesz go włączyć później w Ustawienia › Ustawienia launchera).</string>
     <string name="wizard_vpn_none">Nie wykryto aplikacji VPN na tym urządzeniu.</string>
     <string name="wizard_vpn_skip">Pomiń — ukryj przycisk VPN</string>
     <string name="wizard_done_title">Wszystko gotowe</string>
-    <string name="wizard_tips">Wskazówki:\n• Przytrzymaj OK na dowolnej aplikacji, aby zobaczyć opcje — przenieś, ukryj, informacje o aplikacji, wymuś zatrzymanie, odinstaluj\n• Naciśnij W górę z górnego wiersza, aby uzyskać dostęp do VPN, sieci, zegara i ustawień\n• Koło zębate otwiera ustawienia launchera: tapeta, sekcje, ekran i więcej</string>
+    <string name="wizard_tips">Wskazówki:\n• Przytrzymaj OK na dowolnej aplikacji, aby zobaczyć opcje — przenieś, ukryj, informacje o aplikacji, wymuś zatrzymanie, odinstaluj\n• Naciśnij W górę z górnego wiersza, aby uzyskać dostęp do zegara i ustawień\n• Koło zębate otwiera ustawienia: Wi-Fi, Bluetooth, tapeta, sekcje, ekran i więcej</string>
     <string name="wizard_rerun_note">Możesz ponownie uruchomić tego kreatora w dowolnym momencie z Ustawienia &gt; O aplikacji.</string>
     <string name="wizard_start">Zacznij korzystać z Couchy</string>
     <string name="wizard_no_chooser">To urządzenie nie ma selektora ekranu głównego — użyj metody ADB pokazanej powyżej</string>

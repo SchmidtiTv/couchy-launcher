@@ -3,6 +3,8 @@ package com.conreo.couchytv.ui.settings
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -20,6 +22,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.conreo.couchytv.R
+import com.conreo.couchytv.ui.settings.components.QuickActionButton
 import com.conreo.couchytv.ui.settings.components.SectionLabel
 import com.conreo.couchytv.ui.settings.components.SettingsItem
 import com.conreo.couchytv.ui.settings.components.initialFocus
@@ -33,6 +36,10 @@ internal fun MainScreen(
     onApps: () -> Unit,
     onCategories: () -> Unit,
     onProfiles: () -> Unit,
+    onWifi: () -> Unit,
+    onBluetooth: () -> Unit,
+    showVpn: Boolean,
+    onVpn: () -> Unit,
     onLauncher: () -> Unit,
     onAndroidSettings: () -> Unit,
     onAbout: () -> Unit,
@@ -48,13 +55,38 @@ internal fun MainScreen(
         )
         val f = initialFocus()
 
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            QuickActionButton(
+                icon = AppIcons.Wifi,
+                label = stringResource(R.string.item_wifi),
+                onClick = onWifi,
+                modifier = Modifier.weight(1f).focusRequester(f),
+            )
+            QuickActionButton(
+                icon = AppIcons.Bluetooth,
+                label = stringResource(R.string.item_bluetooth),
+                onClick = onBluetooth,
+                modifier = Modifier.weight(1f),
+            )
+            if (showVpn) {
+                QuickActionButton(
+                    icon = AppIcons.Vpn,
+                    label = stringResource(R.string.item_vpn),
+                    onClick = onVpn,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+
         SectionLabel(stringResource(R.string.group_content))
         SettingsItem(
             selected = false, onClick = onApps,
             headlineContent = { Text(stringResource(R.string.item_app)) },
             supportingContent = { Text(stringResource(R.string.item_app_sub)) },
             leadingContent = { Icon(AppIcons.Apps, contentDescription = null) },
-            modifier = Modifier.focusRequester(f),
         )
         SettingsItem(
             selected = false, onClick = onCategories,
@@ -67,6 +99,7 @@ internal fun MainScreen(
             onClick = onProfiles,
             headlineContent = { Text(stringResource(R.string.profiles_title)) },
             supportingContent = { Text(stringResource(R.string.profiles_sub)) },
+            leadingContent = { Icon(AppIcons.Profiles, contentDescription = null) },
         )
         SectionLabel(stringResource(R.string.group_appearance))
         SettingsItem(

@@ -21,8 +21,6 @@
     <string name="off">Выкл</string>
     <string name="minutes_short">%1$d мин</string>
 
-    <string name="cd_vpn">VPN</string>
-    <string name="cd_network">Сеть</string>
     <string name="cd_settings">Настройки</string>
 
     <string name="menu_open">Открыть</string>
@@ -45,7 +43,7 @@
     <string name="item_app">Приложения</string>
     <string name="item_app_sub">Запустить любое приложение, открыть его страницу информации</string>
     <string name="item_launcher_settings">Настройки лаунчера</string>
-    <string name="item_launcher_settings_sub">Язык, сохранение и восстановление</string>
+    <string name="item_launcher_settings_sub">Язык, кнопка VPN, сохранение и восстановление</string>
     <string name="item_save_config">Сохранить конфигурацию</string>
     <string name="item_save_config_sub">Экспорт настроек, категорий и раскладки в файл</string>
     <string name="item_load_config">Загрузить конфигурацию</string>
@@ -55,6 +53,9 @@
     <string name="toast_config_bad">Неверный файл резервной копии</string>
     <string name="item_android_settings">Настройки Android</string>
     <string name="item_android_settings_sub">Открыть системные настройки устройства</string>
+    <string name="item_wifi">Wi-Fi</string>
+    <string name="item_bluetooth">Bluetooth</string>
+    <string name="item_vpn">VPN</string>
     <string name="item_sections">Разделы</string>
     <string name="item_sections_sub">Выбрать приложения по разделам, переименовать, упорядочить</string>
     <string name="item_display">Экран</string>
@@ -62,7 +63,7 @@
     <string name="item_wallpaper">Обои</string>
     <string name="item_wallpaper_sub">Статичный цвет или фото, или живое видео</string>
     <string name="item_statusbar">Строка состояния</string>
-    <string name="item_statusbar_sub">Видимость, формат часов, VPN-приложение</string>
+    <string name="item_statusbar_sub">Видимость, формат часов и даты</string>
     <string name="item_about">О программе</string>
 
     <string name="section_layout">Раскладка</string>
@@ -132,6 +133,7 @@
     <string name="statusbar_corner">Скругление панели</string>
     <string name="statusbar_corner_dock">Как у дока</string>
     <string name="show_vpn_button">Показать кнопку VPN</string>
+    <string name="show_vpn_button_sub">Добавляет кнопку VPN рядом с Wi-Fi и Bluetooth</string>
     <string name="vpn_opens">Кнопка VPN открывает</string>
     <string name="vpn_system">Системные настройки VPN</string>
     <string name="vpn_dialog_title">Кнопка VPN открывает…</string>
@@ -145,7 +147,7 @@
     <string name="rerun_wizard_sub">Настройка лаунчера по умолчанию и советы для начала</string>
 
     <string name="wizard_welcome_title">Добро пожаловать в Couchy Launcher</string>
-    <string name="wizard_welcome_body">Лёгкий одноэкранный лаунчер: ваши приложения сгруппированы по разделам, собственные обои и чистая строка состояния с часами, сетью и VPN.</string>
+    <string name="wizard_welcome_body">Лёгкий одноэкранный лаунчер: ваши приложения сгруппированы по разделам, собственные обои и чистая строка состояния с часами и датой.</string>
     <string name="wizard_privacy_body">Конфиденциальность — ничего предоставлять не нужно: Couchy не запрашивает геолокацию, микрофон и не запускает фоновых служб. Всё необходимое было предоставлено при установке.</string>
     <string name="wizard_home_title">Установить как домашний экран</string>
     <string name="wizard_already_default">✓ Готово — Couchy уже является вашим лаунчером по умолчанию на этом устройстве.</string>
@@ -161,11 +163,11 @@
     <string name="wizard_set_default">Установить лаунчером по умолчанию</string>
     <string name="wizard_no_dialog_hint">Если диалог не появляется: Настройки Android &gt; Приложения &gt; Приложения по умолчанию &gt; Домашнее приложение &gt; Couchy Launcher. Или просто нажмите кнопку «Домой» — Android спросит, какой лаунчер использовать.</string>
     <string name="wizard_vpn_title">Кнопка VPN</string>
-    <string name="wizard_vpn_body">Если вы используете VPN-приложение, выберите его — кнопка VPN в строке состояния будет открывать его. Пропустите, и кнопка VPN останется скрытой (можно включить позже в Настройки › Строка состояния).</string>
+    <string name="wizard_vpn_body">Если вы используете VPN-приложение, выберите его — кнопка VPN вверху настроек будет открывать его. Пропустите, и кнопка VPN останется скрытой (можно включить позже в Настройки › Настройки лаунчера).</string>
     <string name="wizard_vpn_none">VPN-приложений на этом устройстве не обнаружено.</string>
     <string name="wizard_vpn_skip">Пропустить — скрыть кнопку VPN</string>
     <string name="wizard_done_title">Всё готово</string>
-    <string name="wizard_tips">Советы:\n• Удерживайте OK на любом приложении для опций — переместить, скрыть, о приложении, остановить, удалить\n• Нажмите Вверх из верхнего ряда для доступа к VPN, сети, часам и настройкам\n• Шестерёнка открывает настройки лаунчера: обои, разделы, экран и другое</string>
+    <string name="wizard_tips">Советы:\n• Удерживайте OK на любом приложении для опций — переместить, скрыть, о приложении, остановить, удалить\n• Нажмите Вверх из верхнего ряда для доступа к часам и настройкам\n• Шестерёнка открывает настройки: Wi-Fi, Bluetooth, обои, разделы, экран и другое</string>
     <string name="wizard_rerun_note">Вы можете перезапустить этот мастер в любое время через Настройки &gt; О программе.</string>
     <string name="wizard_start">Начать использовать Couchy</string>
     <string name="wizard_no_chooser">На этом устройстве нет выбора домашнего экрана — используйте метод ADB, показанный выше</string>

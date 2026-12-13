@@ -21,8 +21,6 @@
     <string name="off">Kapalı</string>
     <string name="minutes_short">%1$d dk</string>
 
-    <string name="cd_vpn">VPN</string>
-    <string name="cd_network">Ağ</string>
     <string name="cd_settings">Ayarlar</string>
 
     <string name="menu_open">Aç</string>
@@ -45,7 +43,7 @@
     <string name="item_app">Uygulamalar</string>
     <string name="item_app_sub">Herhangi bir uygulamayı başlat, bilgi sayfasını aç</string>
     <string name="item_launcher_settings">Başlatıcı Ayarları</string>
-    <string name="item_launcher_settings_sub">Dil, yapılandırmayı kaydet ve geri yükle</string>
+    <string name="item_launcher_settings_sub">Dil, VPN düğmesi, kaydet ve geri yükle</string>
     <string name="item_save_config">Yapılandırmayı kaydet</string>
     <string name="item_save_config_sub">Ayarları, kategorileri ve düzeni dosyaya aktar</string>
     <string name="item_load_config">Yapılandırmayı yükle</string>
@@ -55,6 +53,9 @@
     <string name="toast_config_bad">Geçersiz yedek dosyası</string>
     <string name="item_android_settings">Android ayarları</string>
     <string name="item_android_settings_sub">Bu cihazın sistem ayarlarını aç</string>
+    <string name="item_wifi">Wi-Fi</string>
+    <string name="item_bluetooth">Bluetooth</string>
+    <string name="item_vpn">VPN</string>
     <string name="item_sections">Bölümler</string>
     <string name="item_sections_sub">Bölüm başına uygulama seç, yeniden adlandır, sırala</string>
     <string name="item_display">Ekran</string>
@@ -62,7 +63,7 @@
     <string name="item_wallpaper">Duvar kağıdı</string>
     <string name="item_wallpaper_sub">Sabit renk veya fotoğraf, ya da canlı video</string>
     <string name="item_statusbar">Durum çubuğu</string>
-    <string name="item_statusbar_sub">Görünürlük, saat formatı, VPN uygulaması</string>
+    <string name="item_statusbar_sub">Görünürlük, saat ve tarih formatı</string>
     <string name="item_about">Hakkında</string>
 
     <string name="section_layout">Düzen</string>
@@ -132,6 +133,7 @@
     <string name="statusbar_corner">Panel yuvarlaklığı</string>
     <string name="statusbar_corner_dock">Dock ile aynı</string>
     <string name="show_vpn_button">VPN düğmesini göster</string>
+    <string name="show_vpn_button_sub">Wi-Fi ve Bluetooth\'un yanına bir VPN düğmesi ekler</string>
     <string name="vpn_opens">VPN düğmesi açar</string>
     <string name="vpn_system">Sistem VPN ayarları</string>
     <string name="vpn_dialog_title">VPN düğmesi açar…</string>
@@ -145,7 +147,7 @@
     <string name="rerun_wizard_sub">Varsayılan başlatıcı kurulumu ve ilk çalıştırma ipuçları</string>
 
     <string name="wizard_welcome_title">Couchy Launcher\'a hoş geldiniz</string>
-    <string name="wizard_welcome_body">Hafif, tek ekranlı bir başlatıcı: uygulamalarınız bölümlere göre gruplanmış, kendi duvar kağıdınız ve saat, ağ ve VPN içeren temiz bir durum çubuğu.</string>
+    <string name="wizard_welcome_body">Hafif, tek ekranlı bir başlatıcı: uygulamalarınız bölümlere göre gruplanmış, kendi duvar kağıdınız ve saat ile tarih içeren temiz bir durum çubuğu.</string>
     <string name="wizard_privacy_body">Gizlilik notu — hiçbir izin gerekmez: Couchy konum, mikrofon istemez ve arka plan hizmeti çalıştırmaz. İhtiyacı olan her şey kurulumda verilmiştir.</string>
     <string name="wizard_home_title">Ana ekran olarak ayarla</string>
     <string name="wizard_already_default">✓ Tamam — Couchy zaten bu cihazda varsayılan başlatıcınız.</string>
@@ -161,11 +163,11 @@
     <string name="wizard_set_default">Varsayılan başlatıcı olarak ayarla</string>
     <string name="wizard_no_dialog_hint">İletişim kutusu görünmezse: Android ayarları &gt; Uygulamalar &gt; Varsayılan uygulamalar &gt; Ana uygulama &gt; Couchy Launcher. Veya sadece Ana Sayfa düğmesine basın — Android hangi başlatıcıyı kullanacağınızı soracaktır.</string>
     <string name="wizard_vpn_title">VPN düğmesi</string>
-    <string name="wizard_vpn_body">Bir VPN uygulaması kullanıyorsanız onu seçin — durum çubuğundaki VPN düğmesi onu açacaktır. Atla ve VPN düğmesi gizli kalır (daha sonra Ayarlar › Durum çubuğu\'ndan etkinleştirebilirsiniz).</string>
+    <string name="wizard_vpn_body">Bir VPN uygulaması kullanıyorsanız onu seçin — ayarların en üstündeki VPN düğmesi onu açacaktır. Atla ve VPN düğmesi gizli kalır (daha sonra Ayarlar › Başlatıcı Ayarları\'ndan etkinleştirebilirsiniz).</string>
     <string name="wizard_vpn_none">Bu cihazda VPN uygulaması algılanmadı.</string>
     <string name="wizard_vpn_skip">Atla — VPN düğmesini gizle</string>
     <string name="wizard_done_title">Her şey hazır</string>
-    <string name="wizard_tips">İpuçları:\n• Seçenekler için herhangi bir uygulamada OK\'ye basılı tutun — taşı, gizle, uygulama bilgisi, zorla durdur, kaldır\n• VPN, ağ, saat ve ayarlara ulaşmak için üst satırdan Yukarı basın\n• Dişli çark, başlatıcı ayarlarını açar: duvar kağıdı, bölümler, ekran ve daha fazlası</string>
+    <string name="wizard_tips">İpuçları:\n• Seçenekler için herhangi bir uygulamada OK\'ye basılı tutun — taşı, gizle, uygulama bilgisi, zorla durdur, kaldır\n• Saat ve ayarlara ulaşmak için üst satırdan Yukarı basın\n• Dişli çark ayarları açar: Wi-Fi, Bluetooth, duvar kağıdı, bölümler, ekran ve daha fazlası</string>
     <string name="wizard_rerun_note">Bu sihirbazı istediğiniz zaman Ayarlar &gt; Hakkında\'dan tekrar çalıştırabilirsiniz.</string>
     <string name="wizard_start">Couchy\'yi kullanmaya başla</string>
     <string name="wizard_no_chooser">Bu cihazda ana ekran seçici yok — yukarıda gösterilen ADB yöntemini kullanın</string>

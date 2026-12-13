@@ -6,8 +6,8 @@ Features
 
 • Carousel, Grid, or Dock layout  
 • Video wallpapers from Apple/Amazon aerials (opt-in)  
-• VPN status icon with quick-launch  
-• Clock, date, network, and VPN in the status bar  
+• Wi-Fi, Bluetooth and optional VPN quick buttons at the top of the settings  
+• Clock and date in the status bar  
 • Organize apps into custom sections  
 • Hide apps, toggle labels and category names  
 • UI scaling and wallpaper dimming  

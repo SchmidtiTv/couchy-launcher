@@ -21,8 +21,6 @@
     <string name="off">Spento</string>
     <string name="minutes_short">%1$d min</string>
 
-    <string name="cd_vpn">VPN</string>
-    <string name="cd_network">Rete</string>
     <string name="cd_settings">Impostazioni</string>
 
     <string name="menu_open">Apri</string>
@@ -45,7 +43,7 @@
     <string name="item_app">App</string>
     <string name="item_app_sub">Avvia qualsiasi app, apri la sua pagina info</string>
     <string name="item_launcher_settings">Impostazioni Launcher</string>
-    <string name="item_launcher_settings_sub">Lingua, salva e ripristina configurazione</string>
+    <string name="item_launcher_settings_sub">Lingua, pulsante VPN, salva e ripristina</string>
     <string name="item_save_config">Salva configurazione</string>
     <string name="item_save_config_sub">Esporta impostazioni, categorie e layout come file</string>
     <string name="item_load_config">Carica configurazione</string>
@@ -55,6 +53,9 @@
     <string name="toast_config_bad">File di backup non valido o corrotto</string>
     <string name="item_android_settings">Impostazioni Android</string>
     <string name="item_android_settings_sub">Apri le impostazioni di sistema del dispositivo</string>
+    <string name="item_wifi">Wi-Fi</string>
+    <string name="item_bluetooth">Bluetooth</string>
+    <string name="item_vpn">VPN</string>
     <string name="item_sections">Sezioni</string>
     <string name="item_sections_sub">Scegli le app per sezione, rinomina, riordina</string>
     <string name="item_display">Schermo</string>
@@ -62,7 +63,7 @@
     <string name="item_wallpaper">Sfondo</string>
     <string name="item_wallpaper_sub">Colore statico o foto, o un video in tempo reale</string>
     <string name="item_statusbar">Barra di stato</string>
-    <string name="item_statusbar_sub">Visibilità, formato orologio, app VPN</string>
+    <string name="item_statusbar_sub">Visibilità, formato di orologio e data</string>
     <string name="item_about">Informazioni</string>
 
     <string name="section_layout">Layout</string>
@@ -132,6 +133,7 @@
     <string name="statusbar_corner">Arrotondamento del pannello</string>
     <string name="statusbar_corner_dock">Come il dock</string>
     <string name="show_vpn_button">Mostra pulsante VPN</string>
+    <string name="show_vpn_button_sub">Aggiunge un pulsante VPN accanto a Wi-Fi e Bluetooth</string>
     <string name="vpn_opens">Il pulsante VPN apre</string>
     <string name="vpn_system">Impostazioni VPN di sistema</string>
     <string name="vpn_dialog_title">Il pulsante VPN apre…</string>
@@ -145,7 +147,7 @@
     <string name="rerun_wizard_sub">Configurazione launcher predefinito e suggerimenti iniziali</string>
 
     <string name="wizard_welcome_title">Benvenuto in Couchy Launcher</string>
-    <string name="wizard_welcome_body">Un launcher leggero a schermo singolo: le tue app raggruppate per sezione, il tuo sfondo e una barra di stato pulita con orologio, rete e VPN.</string>
+    <string name="wizard_welcome_body">Un launcher leggero a schermo singolo: le tue app raggruppate per sezione, il tuo sfondo e una barra di stato pulita con orologio e data.</string>
     <string name="wizard_privacy_body">Nota sulla privacy — nulla da concedere: Couchy non richiede posizione, microfono e non esegue servizi in background. Tutto ciò di cui ha bisogno è stato concesso all\'installazione.</string>
     <string name="wizard_home_title">Imposta come schermata Home</string>
     <string name="wizard_already_default">✓ Fatto — Couchy è già il tuo launcher predefinito su questo dispositivo.</string>
@@ -161,11 +163,11 @@
     <string name="wizard_set_default">Imposta come launcher predefinito</string>
     <string name="wizard_no_dialog_hint">Se non appare alcun dialogo: Impostazioni Android &gt; App &gt; App predefinite &gt; App Home &gt; Couchy Launcher. Oppure premi semplicemente il tasto Home — Android chiederà quale launcher usare.</string>
     <string name="wizard_vpn_title">Pulsante VPN</string>
-    <string name="wizard_vpn_body">Se usi un\'app VPN, sceglila — il pulsante VPN nella barra di stato la aprirà. Salta e il pulsante VPN rimane nascosto (puoi attivarlo dopo in Impostazioni › Barra di stato).</string>
+    <string name="wizard_vpn_body">Se usi un\'app VPN, sceglila — il pulsante VPN in cima alle impostazioni la aprirà. Salta e il pulsante VPN rimane nascosto (puoi attivarlo dopo in Impostazioni › Impostazioni Launcher).</string>
     <string name="wizard_vpn_none">Nessuna app VPN rilevata su questo dispositivo.</string>
     <string name="wizard_vpn_skip">Salta — nascondi pulsante VPN</string>
     <string name="wizard_done_title">Tutto pronto</string>
-    <string name="wizard_tips">Suggerimenti:\n• Tieni premuto OK su qualsiasi app per le opzioni — sposta, nascondi, info app, forza arresto, disinstalla\n• Premi Su dalla prima riga per accedere a VPN, rete, orologio e impostazioni\n• L\'ingranaggio apre le impostazioni del launcher: sfondo, sezioni, schermo e altro</string>
+    <string name="wizard_tips">Suggerimenti:\n• Tieni premuto OK su qualsiasi app per le opzioni — sposta, nascondi, info app, forza arresto, disinstalla\n• Premi Su dalla prima riga per accedere a orologio e impostazioni\n• L\'ingranaggio apre le impostazioni: Wi-Fi, Bluetooth, sfondo, sezioni, schermo e altro</string>
     <string name="wizard_rerun_note">Puoi eseguire di nuovo questa procedura guidata in qualsiasi momento da Impostazioni &gt; Informazioni.</string>
     <string name="wizard_start">Inizia a usare Couchy</string>
     <string name="wizard_no_chooser">Questo dispositivo non ha un selettore Home — usa il metodo ADB mostrato sopra</string>
