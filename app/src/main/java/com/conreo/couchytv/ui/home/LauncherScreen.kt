@@ -43,13 +43,11 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.BlendMode
@@ -58,11 +56,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -80,6 +74,7 @@ import androidx.tv.material3.Text
 import com.conreo.couchytv.Actions
 import com.conreo.couchytv.MainActivity
 import com.conreo.couchytv.R
+import com.conreo.couchytv.data.AppArrangement
 import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.data.AppRepository
 import com.conreo.couchytv.data.BuiltinAerials
@@ -91,11 +86,6 @@ import com.conreo.couchytv.data.LauncherConfig
 import com.conreo.couchytv.data.LauncherState
 import com.conreo.couchytv.data.NetStatus
 import com.conreo.couchytv.data.networkStatusFlow
-import com.conreo.couchytv.ui.theme.ACCENTS
-import com.conreo.couchytv.ui.theme.LiteTvTheme
-import com.conreo.couchytv.ui.settings.SettingsSheet
-import com.conreo.couchytv.ui.setup.SetupWizard
-import com.conreo.couchytv.ui.theme.brush
 import com.conreo.couchytv.ui.dimens.CORNER_RADII
 import com.conreo.couchytv.ui.dimens.GAP_SIZES
 import com.conreo.couchytv.ui.dimens.ICON_SIZES
@@ -105,6 +95,11 @@ import com.conreo.couchytv.ui.dimens.edgeMargin
 import com.conreo.couchytv.ui.dimens.edgeMarginPadding
 import com.conreo.couchytv.ui.dimens.scaledWidthDp
 import com.conreo.couchytv.ui.dimens.uiScaleFactor
+import com.conreo.couchytv.ui.settings.SettingsSheet
+import com.conreo.couchytv.ui.setup.SetupWizard
+import com.conreo.couchytv.ui.theme.ACCENTS
+import com.conreo.couchytv.ui.theme.LiteTvTheme
+import com.conreo.couchytv.ui.theme.brush
 import com.conreo.couchytv.ui.wallpaper.WallpaperBackground
 import com.conreo.couchytv.ui.wallpaper.photoWallpaper
 import java.text.SimpleDateFormat
@@ -226,16 +221,11 @@ fun LauncherApp(rescanTick: Int) {
     }
 
     var menuFor by remember { mutableStateOf<AppEntry?>(null) }
-    var movePkg by remember { mutableStateOf<String?>(null) }
+    val moveMode = rememberMoveMode()
     var showSettings by remember { mutableStateOf(false) }
     var wallpaperVersion by remember { mutableIntStateOf(0) }
 
-    val categorized = remember(apps, config) {
-        AppRepository.categorize(apps, config).filter { it.second.isNotEmpty() }
-    }
-    val dockApps = remember(categorized) {
-        categorized.flatMap { it.second }.distinctBy { it.pkg }
-    }
+    val arrangement = remember(apps, config) { AppArrangement(config, apps) }
     val accent = ACCENTS[config.accent.coerceIn(0, ACCENTS.size - 1)]
 
     val cardWidth: Dp = ICON_SIZES[config.iconScale.coerceIn(0, ICON_SIZES.size - 1)]
@@ -250,130 +240,14 @@ fun LauncherApp(rescanTick: Int) {
     LaunchedEffect(config.layout) { if (config.layout != LAYOUT_DOCK) dockExpanded = false }
     LaunchedEffect(activeProfileId) {
         menuFor = null
-        movePkg = null
+        moveMode.stop()
         dockExpanded = false
     }
 
-    fun findMoving(): Triple<Int, List<AppEntry>, Int>? {
-        val pkg = movePkg ?: return null
-        categorized.forEachIndexed { catIndex, (_, list) ->
-            val i = list.indexOfFirst { it.pkg == pkg }
-            if (i >= 0) return Triple(catIndex, list, i)
-        }
-        return null
-    }
-
-    fun moveWithinRow(delta: Int) {
-        val (catIndex, list, i) = findMoving() ?: return
-        val j = i + delta
-        if (j < 0 || j >= list.size) return
-        val catId = categorized[catIndex].first.id
-        val newOrder = list.map { it.pkg }.toMutableList().also { l ->
-            val tmp = l[i]; l[i] = l[j]; l[j] = tmp
-        }
-        scope.launch { store.update { it.copy(order = it.order + (catId to newOrder)) } }
-    }
-
-    fun moveAcrossRows(delta: Int) {
-        val (catIndex, list, i) = findMoving() ?: return
-        val target = catIndex + delta
-        if (target < 0 || target >= categorized.size) return
-        val pkg = movePkg ?: return
-        val app = apps.firstOrNull { it.pkg == pkg } ?: return
-        val sourceId = categorized[catIndex].first.id
-        val targetId = categorized[target].first.id
-        val targetList = categorized[target].second
-        if (targetList.any { it.pkg == pkg }) return
-        val insertAt = i.coerceAtMost(targetList.size)
-        val newTargetOrder = targetList.map { it.pkg }.toMutableList().also { it.add(insertAt, pkg) }
-        val newSourceOrder = list.map { it.pkg }.filter { it != pkg }
-        scope.launch {
-            store.update { cfg ->
-                val effective = AppRepository.sectionsOf(app, cfg)
-                cfg.copy(
-                    sections = cfg.sections + (pkg to (effective - sourceId + targetId)),
-                    order = cfg.order + (sourceId to newSourceOrder) + (targetId to newTargetOrder),
-                )
-            }
-        }
-    }
-
-    fun reorderWithin(catIndex: Int, list: List<AppEntry>, from: Int, to: Int) {
-        if (from == to) return
-        val catId = categorized[catIndex].first.id
-        val seq = list.map { it.pkg }.toMutableList()
-        val p = seq.removeAt(from)
-        seq.add(to.coerceIn(0, seq.size), p)
-        scope.launch { store.update { it.copy(order = it.order + (catId to seq)) } }
-    }
-
-    fun moveGridVertical(delta: Int, cols: Int) {
-        val (catIndex, list, i) = findMoving() ?: return
-        val size = list.size
-        if (delta < 0) {
-            if (i < cols) moveAcrossRows(-1) else reorderWithin(catIndex, list, i, i - cols)
-        } else {
-            val lastRowStart = ((size - 1) / cols) * cols
-            if (i >= lastRowStart) moveAcrossRows(1)
-            else reorderWithin(catIndex, list, i, minOf(i + cols, size - 1))
-        }
-    }
-
-    fun moveDock(delta: Int) {
-        val pkg = movePkg ?: return
-        val fi = dockApps.indexOfFirst { it.pkg == pkg }
-        if (fi < 0) return
-        val target = fi + delta
-        if (target < 0 || target >= dockApps.size) return
-        val flat = dockApps.map { it.pkg }.toMutableList()
-        flat.removeAt(fi)
-        flat.add(target, pkg)
-
-        val orderCats = config.categories.map { it.id }
-        fun dockCatOf(p: String): String {
-            val app = apps.firstOrNull { it.pkg == p } ?: return orderCats.last()
-            val secs = AppRepository.sectionsOf(app, config)
-            return orderCats.firstOrNull { it in secs } ?: orderCats.last()
-        }
-        val sourceCat = dockCatOf(pkg)
-        val targetCat = flat.getOrNull(target - 1)?.let { dockCatOf(it) }
-            ?: flat.getOrNull(target + 1)?.let { dockCatOf(it) }
-            ?: sourceCat
-        val movedApp = apps.firstOrNull { it.pkg == pkg }
-
-        scope.launch {
-            store.update { cfg ->
-                val newSections = if (movedApp != null && sourceCat != targetCat) {
-                    val eff = AppRepository.sectionsOf(movedApp, cfg)
-                    cfg.sections + (pkg to (eff - sourceCat + targetCat))
-                } else cfg.sections
-                val catOf = { p: String -> if (p == pkg) targetCat else dockCatOf(p) }
-                val newOrder = cfg.order.toMutableMap()
-                for (cid in orderCats) {
-                    val seq = flat.filter { catOf(it) == cid }
-                    if (seq.isEmpty()) continue
-                    val extras = cfg.order[cid].orEmpty().filter { it !in seq }
-                    newOrder[cid] = seq + extras
-                }
-                cfg.copy(sections = newSections, order = newOrder)
-            }
-        }
-    }
-
-    fun moveHorizontal(delta: Int) =
-        if (config.layout == LAYOUT_DOCK) moveDock(delta) else moveWithinRow(delta)
-
-    fun moveVertical(delta: Int) = when (config.layout) {
-        LAYOUT_GRID -> moveGridVertical(delta, gridCols)
-        LAYOUT_DOCK -> moveDock(if (delta < 0) -dockCols else dockCols)
-        else -> moveAcrossRows(delta)
-    }
-
-    val moveFocus = remember { FocusRequester() }
-    val launchApp = { app: AppEntry -> if (movePkg == null) Actions.launchApp(context, app.pkg) }
-    val openMenu = { app: AppEntry -> if (movePkg == null) menuFor = app }
-    LaunchedEffect(categorized, movePkg) {
-        if (movePkg != null) runCatching { moveFocus.requestFocus() }
+    val launchApp = { app: AppEntry -> if (!moveMode.isActive) Actions.launchApp(context, app.pkg) }
+    val openMenu = { app: AppEntry -> if (!moveMode.isActive) menuFor = app }
+    LaunchedEffect(arrangement, moveMode.pkg) {
+        if (moveMode.isActive) runCatching { moveMode.focus.requestFocus() }
     }
 
     val (wallpaperSharp, wallpaperBlurred) = photoWallpaper(
@@ -415,28 +289,9 @@ fun LauncherApp(rescanTick: Int) {
         Box(
             Modifier
                 .fillMaxSize()
-                .onPreviewKeyEvent { event ->
-                    if (event.type == KeyEventType.KeyDown && event.key == Key.Menu) {
-                        showSettings = true
-                        return@onPreviewKeyEvent true
-                    }
-                    if (movePkg == null) return@onPreviewKeyEvent false
-                    if (event.type == KeyEventType.KeyUp) {
-                        when (event.key) {
-                            Key.DirectionCenter, Key.Enter, Key.NumPadEnter,
-                            Key.Back, Key.Escape,
-                            -> movePkg = null
-                            else -> {}
-                        }
-                        return@onPreviewKeyEvent true
-                    }
-                    when (event.key) {
-                        Key.DirectionLeft -> { moveHorizontal(-1); true }
-                        Key.DirectionRight -> { moveHorizontal(1); true }
-                        Key.DirectionUp -> { moveVertical(-1); true }
-                        Key.DirectionDown -> { moveVertical(1); true }
-                        else -> true
-                    }
+                .launcherKeys(moveMode, onMenuKey = { showSettings = true }) { pkg, dx, dy ->
+                    val edit = arrangement.move(pkg, dx, dy, gridCols, dockCols)
+                    if (edit != null) scope.launch { store.update(transform = edit) }
                 }
         ) {
             WallpaperBackground(
@@ -494,11 +349,11 @@ fun LauncherApp(rescanTick: Int) {
                 when (config.layout) {
                     LAYOUT_DOCK -> DockArea(
                         modifier = Modifier.weight(1f).fillMaxWidth(),
-                        apps = dockApps,
+                        apps = arrangement.dock,
                         config = config,
                         accent = accent,
-                        movePkg = movePkg,
-                        moveFocus = moveFocus,
+                        movePkg = moveMode.pkg,
+                        moveFocus = moveMode.focus,
                         contentWidth = contentWidth,
                         cardWidth = cardWidth,
                         gap = gap,
@@ -543,8 +398,8 @@ fun LauncherApp(rescanTick: Int) {
                                 ),
                                 verticalArrangement = Arrangement.spacedBy(18.dp),
                             ) {
-                        items(categorized.size, key = { categorized[it].first.id }) { rowIndex ->
-                            val (cat, catApps) = categorized[rowIndex]
+                        items(arrangement.sections.size, key = { arrangement.sections[it].first.id }) { rowIndex ->
+                            val (cat, catApps) = arrangement.sections[rowIndex]
                             val isGrid = config.layout == LAYOUT_GRID
                             val rowEnter by animateFloatAsState(
                                 targetValue = if (introShown) 1f else 0f,
@@ -576,14 +431,14 @@ fun LauncherApp(rescanTick: Int) {
                                 }
                                 if (isGrid) {
                                     GridSection(
-                                        catApps, config, accent, movePkg, moveFocus,
+                                        catApps, config, accent, moveMode.pkg, moveMode.focus,
                                         contentWidth, cardWidth, gap, introShown,
                                         onLaunch = launchApp,
                                         onMenu = openMenu,
                                     )
                                 } else {
                                     CarouselSection(
-                                        catApps, config, accent, movePkg, moveFocus,
+                                        catApps, config, accent, moveMode.pkg, moveMode.focus,
                                         cardWidth, gap,
                                         onLaunch = launchApp,
                                         onMenu = openMenu,
@@ -603,7 +458,7 @@ fun LauncherApp(rescanTick: Int) {
                     isHidden = app.pkg in config.hidden,
                     onDismiss = { menuFor = null },
                     onOpen = { menuFor = null; Actions.launchApp(context, app.pkg) },
-                    onMove = { menuFor = null; movePkg = app.pkg },
+                    onMove = { menuFor = null; moveMode.start(app.pkg) },
                     onToggleHide = {
                         menuFor = null
                         scope.launch {
