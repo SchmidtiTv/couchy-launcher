@@ -14,6 +14,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import com.conreo.couchytv.Actions
 import com.conreo.couchytv.R
 import com.conreo.couchytv.data.ConfigStore
@@ -34,13 +35,14 @@ internal fun rememberWallpaperPickers(
     onWallpaperChanged: () -> Unit,
 ): WallpaperPickers {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     var mediaOwner by rememberSaveable { mutableStateOf(activeProfileId) }
 
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
             if (store.importPhoto(context, uri, mediaOwner)) onWallpaperChanged()
-            else Actions.toast(context, context.getString(R.string.profile_action_failed))
+            else Actions.toast(context, resources.getString(R.string.profile_action_failed))
             store.collectUnusedPhotos()
         }
     }
@@ -51,7 +53,7 @@ internal fun rememberWallpaperPickers(
             }
             scope.launch {
                 runCatching { store.update(expectedProfileId = mediaOwner) { it.withVideoWallpaper(uri.toString()) } }
-                    .onFailure { Actions.toast(context, context.getString(R.string.profile_action_failed)) }
+                    .onFailure { Actions.toast(context, resources.getString(R.string.profile_action_failed)) }
             }
         }
     }

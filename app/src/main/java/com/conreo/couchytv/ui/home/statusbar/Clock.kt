@@ -8,8 +8,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.core.os.ConfigurationCompat
+import androidx.compose.ui.platform.LocalLocale
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -28,7 +27,7 @@ internal data class ClockText(val time: String, val date: String)
 @Composable
 internal fun rememberClock(h24: Boolean, dateFormat: Int): ClockText {
     val resumes = rememberResumeCount()
-    val locale = ConfigurationCompat.getLocales(LocalConfiguration.current).get(0) ?: Locale.getDefault()
+    val locale = LocalLocale.current.platformLocale
     val time = minuteText(if (h24) "HH:mm" else "h:mm a", locale, resumes)
     val date = minuteText(DATE_FORMATS.getOrElse(dateFormat) { "" }, locale, resumes)
     return ClockText(time, date)

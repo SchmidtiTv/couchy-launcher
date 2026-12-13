@@ -19,6 +19,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -53,6 +54,7 @@ internal fun LauncherSettingsSubscreen(
     onRerunWizard: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     var langScreen by remember { mutableStateOf(false) }
     var pendingRestore by remember { mutableStateOf<LauncherConfig?>(null) }
@@ -75,7 +77,7 @@ internal fun LauncherSettingsSubscreen(
                 }.getOrNull()
             }
             if (loaded != null) pendingRestore = loaded
-            else Actions.toast(context, context.getString(R.string.saved_backup_unavailable))
+            else Actions.toast(context, resources.getString(R.string.saved_backup_unavailable))
         }
     }
 
@@ -89,7 +91,7 @@ internal fun LauncherSettingsSubscreen(
                     AtomicFile(File(dir, "CouchyBackup.json")).writeVerified(bytes)
                 }.isSuccess
             }
-            Actions.toast(context, context.getString(if (saved) R.string.backup_saved else R.string.backup_failed))
+            Actions.toast(context, resources.getString(if (saved) R.string.backup_saved else R.string.backup_failed))
         }
     }
 
@@ -108,7 +110,7 @@ internal fun LauncherSettingsSubscreen(
                 if (loaded != null) {
                     pendingRestore = loaded
                 } else {
-                    Actions.toast(context, context.getString(R.string.toast_config_bad))
+                    Actions.toast(context, resources.getString(R.string.toast_config_bad))
                 }
             }
         }
@@ -142,7 +144,7 @@ internal fun LauncherSettingsSubscreen(
             selected = false,
             onClick = {
                 restoreOwner = activeProfileId
-                runCatching { loadPicker.launch(arrayOf("application/json", "*/*")) }.onFailure { Actions.toast(context, context.getString(R.string.toast_no_picker)) }
+                runCatching { loadPicker.launch(arrayOf("application/json", "*/*")) }.onFailure { Actions.toast(context, resources.getString(R.string.toast_no_picker)) }
             },
             headlineContent = { Text(stringResource(R.string.item_load_config)) },
             supportingContent = { Text(stringResource(R.string.item_load_config_sub)) },
@@ -174,9 +176,9 @@ internal fun LauncherSettingsSubscreen(
                 runCatching { store.restore(backup, keepWallpaper, restoreOwner) }
                     .onSuccess {
                         pendingRestore = null
-                        Actions.toast(context, context.getString(R.string.toast_config_loaded))
+                        Actions.toast(context, resources.getString(R.string.toast_config_loaded))
                     }
-                    .onFailure { Actions.toast(context, context.getString(R.string.toast_config_bad)) }
+                    .onFailure { Actions.toast(context, resources.getString(R.string.toast_config_bad)) }
             }
         })
     }
@@ -186,7 +188,7 @@ internal fun LauncherSettingsSubscreen(
         onConfirm = {
             scope.launch {
                 runCatching { store.undo() }
-                    .onFailure { Actions.toast(context, context.getString(R.string.toast_config_bad)) }
+                    .onFailure { Actions.toast(context, resources.getString(R.string.toast_config_bad)) }
                 undoConfirm = false
             }
         },

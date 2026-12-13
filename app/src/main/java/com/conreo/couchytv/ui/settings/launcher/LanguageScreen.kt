@@ -45,7 +45,7 @@ internal fun LanguageScreen(
         val f = initialFocus()
         LANGUAGES.forEachIndexed { i, code ->
             val label = if (code.isEmpty()) stringResource(R.string.lang_system)
-            else Locale(code).let { it.getDisplayName(it) }
+            else Locale.forLanguageTag(code).let { it.getDisplayName(it) }
                 .replaceFirstChar { it.uppercase() }
             SettingsItem(
                 selected = false,

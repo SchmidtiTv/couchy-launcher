@@ -19,6 +19,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -41,7 +42,6 @@ import com.conreo.couchytv.ui.settings.components.initialFocus
 import com.conreo.couchytv.ui.theme.AppIcons
 import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
 import kotlinx.coroutines.launch
 
 @Composable
@@ -106,7 +106,7 @@ internal fun StatusBarScreen(
             SelectorRow(
                 label = stringResource(R.string.date_label),
                 value = if (idx == 0) stringResource(R.string.off)
-                else SimpleDateFormat(DATE_FORMATS[idx], Locale.getDefault())
+                else SimpleDateFormat(DATE_FORMATS[idx], LocalLocale.current.platformLocale)
                     .format(Date()),
                 steps = DATE_FORMATS.size,
                 current = idx,

@@ -38,6 +38,7 @@ import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -60,6 +61,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun SetupWizard(onDone: () -> Unit, onVpnChosen: (String?) -> Unit) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     var step by remember { mutableIntStateOf(0) }
     var googleTvPage by remember { mutableIntStateOf(0) }
     var defaultHome by remember { mutableStateOf(defaultHomePackage(context)) }
@@ -87,7 +89,7 @@ fun SetupWizard(onDone: () -> Unit, onVpnChosen: (String?) -> Unit) {
         }
         runCatching { context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) }
             .onFailure {
-                Actions.toast(context, context.getString(R.string.wizard_no_chooser))
+                Actions.toast(context, resources.getString(R.string.wizard_no_chooser))
             }
     }
 
