@@ -9,6 +9,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,10 +40,12 @@ import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.data.ConfigEdit
 import com.conreo.couchytv.data.ConfigStore
 import com.conreo.couchytv.data.LauncherConfig
+import com.conreo.couchytv.data.LocalProfile
 import com.conreo.couchytv.ui.dimens.ScaledUi
 import com.conreo.couchytv.ui.dimens.edgeMarginPadding
 import com.conreo.couchytv.ui.dimens.uiScaleFactor
 import com.conreo.couchytv.ui.dimens.windowWidthDp
+import com.conreo.couchytv.ui.home.statusbar.StatusContent
 import com.conreo.couchytv.ui.settings.about.AboutScreen
 import com.conreo.couchytv.ui.settings.apps.AppsScreen
 import com.conreo.couchytv.ui.settings.categories.CategoriesScreen
@@ -65,6 +68,9 @@ fun SettingsSheet(
     onDismiss: () -> Unit,
     onWallpaperChanged: () -> Unit,
     onRerunWizard: () -> Unit,
+    time: String,
+    date: String,
+    profile: LocalProfile?,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -81,7 +87,7 @@ fun SettingsSheet(
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         FillDialogWindow()
-        ScaledUi(uiScale) {
+        ScaledUi(uiScale * SheetScale) {
         val edge = edgeMarginPadding(config.edgeMargin)
         val layoutDir = LocalLayoutDirection.current
         Box(
@@ -101,7 +107,17 @@ fun SettingsSheet(
                     .width(440.dp)
                     .fillMaxHeight(),
             ) {
+                Column {
+                StatusContent(
+                    time = time,
+                    date = date,
+                    profile = profile,
+                    modifier = Modifier
+                        .align(Alignment.End)
+                        .padding(top = 16.dp, end = 16.dp),
+                )
                 AnimatedContent(
+                    modifier = Modifier.weight(1f),
                     targetState = screen,
                     transitionSpec = {
                         val forward = targetState != SettingsScreen.Main
@@ -175,6 +191,7 @@ fun SettingsSheet(
                     )
                 }
                 }
+                }
             }
         }
         }
@@ -191,6 +208,9 @@ private fun FillDialogWindow() {
         )
     }
 }
+
+/** The sheet is drawn smaller than the home screen so more settings fit. */
+private const val SheetScale = 0.8f
 
 /** Space between the settings sheet and the screen edges, on top of the edge margin. */
 private val SheetGap = 14.dp

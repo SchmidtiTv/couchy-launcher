@@ -136,16 +136,26 @@ fun LauncherApp(rescanTick: Int) {
                 label = "introTop",
             )
 
+            val activeProfile = state.profiles?.entries?.find { it.id == activeProfileId }
+            val pillAlpha by animateFloatAsState(
+                targetValue = if (showSettings) 0f else 1f,
+                animationSpec = tween(200),
+                label = "pillAlpha",
+            )
+
             Column(Modifier.fillMaxSize().padding(edgeMarginPadding(config.edgeMargin))) {
                 StatusBarSlot(alwaysShown = config.showStatusBar, intro = { introTop }) {
-                    StatusBar(
-                        time = clock.time,
-                        date = clock.date,
-                        profile = state.profiles?.entries?.find { it.id == activeProfileId },
-                        glass = config.statusBarGlass,
-                        cornerIndex = config.statusBarCorner,
-                        onClick = { showSettings = true },
-                    )
+                    // The settings sheet shows the same content as its header, so the pill fades out underneath it.
+                    Box(Modifier.graphicsLayer { alpha = pillAlpha }) {
+                        StatusBar(
+                            time = clock.time,
+                            date = clock.date,
+                            profile = activeProfile,
+                            glass = config.statusBarGlass,
+                            cornerIndex = config.statusBarCorner,
+                            onClick = { showSettings = true },
+                        )
+                    }
                 }
                 when (config.layout) {
                     LAYOUT_DOCK -> DockArea(
@@ -205,6 +215,9 @@ fun LauncherApp(rescanTick: Int) {
                         showSettings = false
                         scope.launch { store.update { it.copy(setupDone = false) } }
                     },
+                    time = clock.time,
+                    date = clock.date,
+                    profile = activeProfile,
                 )
             }
         }

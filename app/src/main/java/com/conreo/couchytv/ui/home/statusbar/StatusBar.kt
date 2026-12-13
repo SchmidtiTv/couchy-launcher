@@ -72,33 +72,44 @@ fun StatusBar(
             ),
             scale = ClickableSurfaceDefaults.scale(focusedScale = 1.06f),
         ) {
-            Row(
+            StatusContent(
+                time = time,
+                date = date,
+                profile = profile,
                 modifier = Modifier
                     .clearAndSetSemantics { contentDescription = settingsLabel }
                     .padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                if (date.isNotEmpty()) {
-                    Text(
-                        text = date,
-                        style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
-                        color = Color.White.copy(alpha = 0.75f),
-                    )
-                }
-                Text(
-                    text = time,
-                    style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
-                    color = Color.White,
-                )
-                ProfileAvatar(
-                    name = profile?.name.orEmpty(),
-                    avatar = profile?.avatar.orEmpty(),
-                    size = AvatarSize,
-                    modifier = Modifier.padding(start = 4.dp),
-                )
-            }
+            )
         }
+    }
+}
+
+/** Date, clock and avatar: the pill's content, also shown as the settings sheet's header. */
+@Composable
+fun StatusContent(time: String, date: String, profile: LocalProfile?, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (date.isNotEmpty()) {
+            Text(
+                text = date,
+                style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
+                color = Color.White.copy(alpha = 0.75f),
+            )
+        }
+        Text(
+            text = time,
+            style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
+            color = Color.White,
+        )
+        ProfileAvatar(
+            name = profile?.name.orEmpty(),
+            avatar = profile?.avatar.orEmpty(),
+            size = AvatarSize,
+            modifier = Modifier.padding(start = 4.dp),
+        )
     }
 }
 
