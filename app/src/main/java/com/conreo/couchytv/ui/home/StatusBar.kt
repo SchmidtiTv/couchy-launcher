@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui
+package com.conreo.couchytv.ui.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +25,8 @@ import com.conreo.couchytv.R
 import com.conreo.couchytv.data.NetStatus
 import com.conreo.couchytv.ui.dimens.LocalCornerRadius
 import com.conreo.couchytv.ui.dimens.statusPillRadius
+import com.conreo.couchytv.ui.theme.AppIcons
+import com.conreo.couchytv.ui.theme.SmoothCornerShape
 
 private val StatusBarInset = 14.dp
 

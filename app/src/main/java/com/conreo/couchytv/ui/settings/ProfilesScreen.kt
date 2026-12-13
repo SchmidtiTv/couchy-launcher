@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui
+package com.conreo.couchytv.ui.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement

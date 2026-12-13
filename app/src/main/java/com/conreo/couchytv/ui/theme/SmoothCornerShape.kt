@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui
+package com.conreo.couchytv.ui.theme
 
 import android.os.Build
 import androidx.compose.ui.geometry.CornerRadius

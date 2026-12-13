@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui
+package com.conreo.couchytv.ui.setup
 
 import android.app.role.RoleManager
 import android.content.Context
@@ -46,6 +46,8 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.conreo.couchytv.Actions
 import com.conreo.couchytv.R
+import com.conreo.couchytv.ui.theme.WALLPAPERS
+import com.conreo.couchytv.ui.theme.brush
 import java.net.Inet4Address
 import java.net.NetworkInterface
 

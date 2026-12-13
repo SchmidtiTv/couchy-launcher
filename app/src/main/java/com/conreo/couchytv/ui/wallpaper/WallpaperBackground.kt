@@ -22,8 +22,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import com.conreo.couchytv.data.ConfigStore
 import com.conreo.couchytv.data.LauncherConfig
-import com.conreo.couchytv.ui.WALLPAPERS
-import com.conreo.couchytv.ui.brush
+import com.conreo.couchytv.ui.theme.WALLPAPERS
+import com.conreo.couchytv.ui.theme.brush
 import com.conreo.couchytv.ui.dimens.VIDEO_SPEEDS
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers

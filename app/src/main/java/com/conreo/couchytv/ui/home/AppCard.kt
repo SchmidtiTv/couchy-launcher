@@ -1,4 +1,4 @@
-package com.conreo.couchytv.ui
+package com.conreo.couchytv.ui.home
 
 import android.os.SystemClock
 import androidx.compose.foundation.BorderStroke
@@ -37,6 +37,7 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.ui.dimens.LocalCornerRadius
+import com.conreo.couchytv.ui.theme.SmoothCornerShape
 
 
 @Composable

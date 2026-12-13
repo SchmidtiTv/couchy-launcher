@@ -49,8 +49,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.conreo.couchytv.data.AppEntry
 import com.conreo.couchytv.data.LauncherConfig
-import com.conreo.couchytv.ui.AppCard
-import com.conreo.couchytv.ui.SmoothCornerShape
+import com.conreo.couchytv.ui.theme.SmoothCornerShape
 import com.conreo.couchytv.ui.dimens.LocalCornerRadius
 import com.conreo.couchytv.ui.dimens.dockPanelRadius
 import com.conreo.couchytv.ui.dimens.fitRow
