@@ -23,7 +23,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
@@ -42,6 +41,7 @@ import com.conreo.couchytv.data.LauncherConfig
 import com.conreo.couchytv.ui.dimens.ScaledUi
 import com.conreo.couchytv.ui.dimens.edgeMarginPadding
 import com.conreo.couchytv.ui.dimens.uiScaleFactor
+import com.conreo.couchytv.ui.dimens.windowWidthDp
 import com.conreo.couchytv.ui.settings.about.AboutScreen
 import com.conreo.couchytv.ui.settings.apps.AppsScreen
 import com.conreo.couchytv.ui.settings.categories.CategoriesScreen
@@ -71,6 +71,7 @@ fun SettingsSheet(
     val stockHome = remember { Actions.stockHome(context) }
     val pickers = rememberWallpaperPickers(store, activeProfileId, onWallpaperChanged)
     val edit: (ConfigEdit) -> Unit = { transform -> scope.launch { store.update(transform = transform) } }
+    val uiScale = uiScaleFactor(config.uiScale, windowWidthDp())
 
     Dialog(
         onDismissRequest = {
@@ -79,7 +80,7 @@ fun SettingsSheet(
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         FillDialogWindow()
-        ScaledUi(uiScaleFactor(config.uiScale, LocalConfiguration.current.screenWidthDp)) {
+        ScaledUi(uiScale) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterEnd) {
             Surface(
                 shape = RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp),

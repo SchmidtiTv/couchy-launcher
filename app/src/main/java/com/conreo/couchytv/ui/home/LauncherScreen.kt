@@ -31,7 +31,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
@@ -48,6 +47,7 @@ import com.conreo.couchytv.ui.dimens.ScaledUi
 import com.conreo.couchytv.ui.dimens.edgeMargin
 import com.conreo.couchytv.ui.dimens.edgeMarginPadding
 import com.conreo.couchytv.ui.dimens.uiScaleFactor
+import com.conreo.couchytv.ui.dimens.windowWidthDp
 import com.conreo.couchytv.ui.home.dock.DockArea
 import com.conreo.couchytv.ui.home.layout.awaitFrames
 import com.conreo.couchytv.ui.home.layout.homeMetrics
@@ -77,10 +77,7 @@ fun LauncherApp(rescanTick: Int) {
     val config = state.config
     val activeProfileId = state.activeProfileId
 
-    val uiScale = uiScaleFactor(
-        config.uiScale,
-        LocalConfiguration.current.screenWidthDp,
-    )
+    val uiScale = uiScaleFactor(config.uiScale, windowWidthDp())
 
     SystemEffects(language = config.language, transparentWindow = config.hasVideoWallpaper)
 

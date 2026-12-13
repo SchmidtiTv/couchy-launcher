@@ -2,7 +2,6 @@ package com.conreo.couchytv.ui.home.layout
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.conreo.couchytv.data.LauncherConfig
@@ -12,6 +11,7 @@ import com.conreo.couchytv.ui.dimens.ICON_SIZES
 import com.conreo.couchytv.ui.dimens.edgeMargin
 import com.conreo.couchytv.ui.dimens.fitRow
 import com.conreo.couchytv.ui.dimens.scaledWidthDp
+import com.conreo.couchytv.ui.dimens.windowWidthDp
 
 @Immutable
 internal data class HomeMetrics(val cardWidth: Dp, val gap: Dp, val contentWidth: Dp, val corner: Dp) {
@@ -22,7 +22,7 @@ internal data class HomeMetrics(val cardWidth: Dp, val gap: Dp, val contentWidth
 
 @Composable
 internal fun homeMetrics(config: LauncherConfig, uiScale: Float): HomeMetrics {
-    val screenWidth = scaledWidthDp(LocalConfiguration.current.screenWidthDp, uiScale)
+    val screenWidth = scaledWidthDp(windowWidthDp(), uiScale)
     return HomeMetrics(
         cardWidth = ICON_SIZES[config.iconScale.coerceIn(0, ICON_SIZES.size - 1)],
         gap = GAP_SIZES[config.spacing.coerceIn(0, GAP_SIZES.size - 1)],
